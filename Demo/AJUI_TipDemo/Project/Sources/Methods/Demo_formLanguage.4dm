@@ -6,4 +6,4 @@
 #DECLARE($form : Text)
 // à appeler sur On Load de chaque exemple : titre de fenêtre dans la langue courante.
 // Les libellés du formulaire sont des références « :xliff:... », traduites par 4D à l'ouverture du formulaire.
-SET WINDOW TITLE(Demo_tr($form+"_window"))
+SET WINDOW TITLE(Demo_tr(Lowercase(Substring($form; 1; 4))+"_window"))  // "Ex01_Minimal" -> clé ex01_window

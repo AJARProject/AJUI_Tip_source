@@ -21,10 +21,10 @@ OBJECT SET TITLE(*; "go_SelfTest"; Demo_tr("demo_selftest"))
 var $i : Integer
 var $name : Text
 For ($i; 1; 11)
-	$name:="Ex"+String($i; "00")
-	OBJECT SET TITLE(*; "go_"+$name; Demo_tr($name+"_title"))
+	$name:="ex"+String($i; "00")  // clés XLIFF en minuscules : ex01_title, demo_tip_ex01
+	OBJECT SET TITLE(*; "go_Ex"+String($i; "00"); Demo_tr($name+"_title"))
 	If (Form.tips#Null)
-		Form.tips.find("go_"+$name).text.value:=Demo_tr("demo_tip_"+$name)
+		Form.tips.find("go_Ex"+String($i; "00")).text.value:=Demo_tr("demo_tip_"+$name)
 	End if 
 End for 
 var $code : Text
