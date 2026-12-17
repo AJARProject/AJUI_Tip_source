@@ -18,7 +18,8 @@ property _onStep : 4D.Function
 Class constructor($steps : Collection; $options : Object)
 	This.steps:=$steps
 	This.index:=-1
-	This.labels:={previous: "‹ Précédent"; next: "Suivant ›"; done: "Terminer"; counter: "{n} / {count}"}
+	// libellés par défaut dans la langue courante (Resources/<langue>.lproj/AJUI_Tip.xlf) ; anglais si la traduction manque
+	This.labels:={previous: This._localized("ajui_tip_tour_previous"; "‹ Previous"); next: This._localized("ajui_tip_tour_next"; "Next ›"); done: This._localized("ajui_tip_tour_done"; "Done"); counter: "{n} / {count}"}
 	This.tip:=cs.Tip.new({name: "tour"; theme: "modern"; closeBox: True; maxWidth: 260; autoPosition: True})
 	If ($options#Null)
 		If (Value type($options.labels)=Is object)
@@ -110,3 +111,11 @@ Function _onAction($id : Text; $tip : cs.Tip)
 				This._onEnd.call(Null; This)
 			End if 
 	End case 
+
+Function _localized($key : Text; $fallback : Text) : Text
+	var $s : Text
+	$s:=Localized string($key)
+	If ($s="")
+		$s:=$fallback
+	End if 
+	return $s

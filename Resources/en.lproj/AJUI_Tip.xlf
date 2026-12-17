@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.0">
+  <file source-language="en" target-language="en" datatype="plaintext" original="AJUI_Tip">
+    <body>
+      <trans-unit id="1" resname="ajui_tip_tour_previous">
+        <source>‹ Previous</source>
+        <target>‹ Previous</target>
+      </trans-unit>
+      <trans-unit id="2" resname="ajui_tip_tour_next">
+        <source>Next ›</source>
+        <target>Next ›</target>
+      </trans-unit>
+      <trans-unit id="3" resname="ajui_tip_tour_done">
+        <source>Done</source>
+        <target>Done</target>
+      </trans-unit>
+      <trans-unit id="4" resname="ajui_tip_placeholder_missing">
+        <source>AJUI_Tip: the form must contain a subform object named “{name}” (page 1, in front).</source>
+        <target>AJUI_Tip: the form must contain a subform object named “{name}” (page 1, in front).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

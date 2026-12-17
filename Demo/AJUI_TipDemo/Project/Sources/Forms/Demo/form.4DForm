@@ -2,7 +2,7 @@
 	"destination": "detailScreen",
 	"width": 800,
 	"height": 560,
-	"windowTitle": "AJUI_Tip 2.0 - exemples",
+	"windowTitle": ":xliff:demo_window",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
 	"events": [
@@ -29,7 +29,7 @@
 					"top": 14,
 					"width": 600,
 					"height": 30,
-					"text": "AJUI_Tip 2.0 - exemples",
+					"text": ":xliff:demo_title",
 					"fontSize": 20,
 					"fontFamily": "Helvetica Neue",
 					"fontWeight": "bold"
@@ -40,7 +40,7 @@
 					"top": 46,
 					"width": 700,
 					"height": 20,
-					"text": "Du plus simple au plus complexe. Chaque exemple explique son code en bas de sa fenêtre.",
+					"text": ":xliff:demo_sub",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue",
 					"stroke": "#555555"
@@ -51,7 +51,7 @@
 					"top": 80,
 					"width": 380,
 					"height": 30,
-					"text": "1. Minimal : une bulle en 2 lignes",
+					"text": ":xliff:ex01_title",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -67,7 +67,7 @@
 					"top": 116,
 					"width": 380,
 					"height": 30,
-					"text": "2. Style : thèmes et réglages à plat",
+					"text": ":xliff:ex02_title",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -83,7 +83,7 @@
 					"top": 152,
 					"width": 380,
 					"height": 30,
-					"text": "3. Positions, flèches et repli automatique",
+					"text": ":xliff:ex03_title",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -99,7 +99,7 @@
 					"top": 188,
 					"width": 380,
 					"height": 30,
-					"text": "4. Contenu riche : titre, balises, icône, largeur, actions",
+					"text": ":xliff:ex04_title",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -115,7 +115,7 @@
 					"top": 224,
 					"width": 380,
 					"height": 30,
-					"text": "5. Animations : fondu, clignotement, saut, durée",
+					"text": ":xliff:ex05_title",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -131,7 +131,7 @@
 					"top": 260,
 					"width": 380,
 					"height": 30,
-					"text": "6. Listbox ORDA : une bulle par ligne survolée",
+					"text": ":xliff:ex06_title",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -147,7 +147,7 @@
 					"top": 296,
 					"width": 380,
 					"height": 30,
-					"text": "7. Validation de saisie : messages d'erreur près des champs",
+					"text": ":xliff:ex07_title",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -163,7 +163,7 @@
 					"top": 332,
 					"width": 380,
 					"height": 30,
-					"text": "8. Visite guidée (TipTour)",
+					"text": ":xliff:ex08_title",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -179,7 +179,7 @@
 					"top": 368,
 					"width": 380,
 					"height": 30,
-					"text": "9. Mode aide : toutes les bulles d'un coup (TipGroup)",
+					"text": ":xliff:ex09_title",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -195,7 +195,7 @@
 					"top": 404,
 					"width": 380,
 					"height": 30,
-					"text": "10. Modèles JSON et thème maison",
+					"text": ":xliff:ex10_title",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -211,7 +211,7 @@
 					"top": 440,
 					"width": 380,
 					"height": 30,
-					"text": "11. Code 1.8 existant : New AJUI_Tip",
+					"text": ":xliff:ex11_title",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -227,7 +227,7 @@
 					"top": 486,
 					"width": 380,
 					"height": 30,
-					"text": "Test automatique (SelfTest)",
+					"text": ":xliff:demo_selftest",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -246,6 +246,82 @@
 					"visibility": "hidden",
 					"focusable": false,
 					"borderStyle": "none"
+				},
+				"lblLang": {
+					"type": "text",
+					"left": 470,
+					"top": 84,
+					"width": 280,
+					"height": 20,
+					"text": ":xliff:demo_language",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 13,
+					"fontWeight": "bold"
+				},
+				"lang_en": {
+					"type": "button",
+					"left": 470,
+					"top": 112,
+					"width": 200,
+					"height": 30,
+					"text": "English",
+					"events": [
+						"onClick"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/lang_en.4dm"
+				},
+				"lang_fr": {
+					"type": "button",
+					"left": 470,
+					"top": 148,
+					"width": 200,
+					"height": 30,
+					"text": "Français",
+					"events": [
+						"onClick"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/lang_fr.4dm"
+				},
+				"lang_de": {
+					"type": "button",
+					"left": 470,
+					"top": 184,
+					"width": 200,
+					"height": 30,
+					"text": "Deutsch",
+					"events": [
+						"onClick"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/lang_de.4dm"
+				},
+				"lang_it": {
+					"type": "button",
+					"left": 470,
+					"top": 220,
+					"width": 200,
+					"height": 30,
+					"text": "Italiano",
+					"events": [
+						"onClick"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/lang_it.4dm"
+				},
+				"lang_es": {
+					"type": "button",
+					"left": 470,
+					"top": 256,
+					"width": 200,
+					"height": 30,
+					"text": "Español",
+					"events": [
+						"onClick"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/lang_es.4dm"
 				}
 			}
 		}

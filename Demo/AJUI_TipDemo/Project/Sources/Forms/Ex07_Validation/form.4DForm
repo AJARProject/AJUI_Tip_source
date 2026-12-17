@@ -2,7 +2,7 @@
 	"destination": "detailScreen",
 	"width": 800,
 	"height": 620,
-	"windowTitle": "AJUI_Tip - 7. Validation de saisie : messages d'erreur près des champs",
+	"windowTitle": ":xliff:ex07_window",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
 	"events": [
@@ -29,7 +29,7 @@
 					"top": 90,
 					"width": 120,
 					"height": 20,
-					"text": "E-mail",
+					"text": ":xliff:ex07_email",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue"
 				},
@@ -55,7 +55,7 @@
 					"top": 130,
 					"width": 120,
 					"height": 20,
-					"text": "Âge",
+					"text": ":xliff:ex07_age",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue"
 				},
@@ -81,7 +81,7 @@
 					"top": 170,
 					"width": 120,
 					"height": 20,
-					"text": "NPA (CH)",
+					"text": ":xliff:ex07_zip",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue"
 				},
@@ -107,7 +107,7 @@
 					"top": 220,
 					"width": 120,
 					"height": 26,
-					"text": "Valider",
+					"text": ":xliff:ex07_validate",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -141,7 +141,7 @@
 					"top": 12,
 					"width": 760,
 					"height": 26,
-					"text": "7. Validation de saisie : messages d'erreur près des champs",
+					"text": ":xliff:ex07_title",
 					"fontSize": 18,
 					"fontFamily": "Helvetica Neue",
 					"fontWeight": "bold"
@@ -152,7 +152,7 @@
 					"top": 38,
 					"width": 760,
 					"height": 20,
-					"text": "Cliquez « Valider » avec des champs vides ou faux. Chaque erreur s'affiche à côté de son champ et disparaît dès la correction.",
+					"text": ":xliff:ex07_sub",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue",
 					"stroke": "#555555"
@@ -167,10 +167,10 @@
 					"enterable": false,
 					"scrollbarVertical": "automatic",
 					"fontFamily": "Menlo",
-					"fontSize": 11,
-					"fill": "#F6F7F9",
+					"fontSize": 12,
+					"fill": "#000000",
 					"borderStyle": "solid",
-					"stroke": "#333333",
+					"stroke": "#FFFFFF",
 					"multiline": "yes",
 					"wordwrap": "normal",
 					"focusable": false
@@ -181,7 +181,7 @@
 					"top": 580,
 					"width": 90,
 					"height": 26,
-					"text": "Fermer",
+					"text": ":xliff:common_close",
 					"events": [
 						"onClick",
 						"onMouseEnter",

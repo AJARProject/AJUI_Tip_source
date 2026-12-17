@@ -1,0 +1,10 @@
+CE QUE MONTRE L'EXEMPLE
+Un « mode aide » : un bouton affiche toutes les bulles d'aide de l'écran, un second clic les cache.
+
+LE CODE
+  Form.help:=cs.AJUI_Tip.TipGroup.new([{target: "name"; text: "..."}; {target: "iban"; text: "..."}; ...]; {theme: "info"; position: "right"; maxWidth: 240; fade: True})
+  Bouton ? :  Form.help.toggle()      // aussi : showAll(), hideAll(), theme("dark"), add(...)
+
+À RETENIR
+- fade: True = fondu de 250 ms à l'entrée et à la sortie (fade: 500 pour 500 ms).
+- Chaque bulle a son propre objet dans le formulaire : elles sont indépendantes (positions, textes, animations).

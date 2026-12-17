@@ -1,13 +1,13 @@
-CE QUE MONTRE L'EXEMPLE
-Deux façons de définir un style une fois pour toute l'application : un thème maison et un modèle JSON.
+WHAT THIS EXAMPLE SHOWS
+Two ways to define a style once for the whole application: a custom theme and a JSON template.
 
-LE CODE
+THE CODE
   cs.AJUI_Tip.TipThemes.me.add("ajar"; {background: "#003B5C"; border: "#00A3E0"; borderSize: 2; color: "#FFFFFF"; radius: 4; shadow: True})
   cs.AJUI_Tip.Tip.new({target: "..."; text: "..."; theme: "ajar"})
-  $tip.export("demo_modele"; $cheminDossier)                       // écrit demo_modele.json (format 1.8)
-  cs.AJUI_Tip.Tip.new({templateName: "demo_modele"; templatePath: $cheminDossier})   // le relit ; failImport = True s'il manque
+  $tip.export("demo_modele"; $folderPath)                       // writes demo_modele.json (1.8 format)
+  cs.AJUI_Tip.Tip.new({templateName: "demo_modele"; templatePath: $folderPath})   // reads it back; failImport = True if it is missing
 
-À RETENIR
-- Sans templatePath, les modèles sont lus et écrits dans Resources/AJUI_Tip_Templates de l'application hôte (règles 1.8, y compris le préfixe "#" et un sous-dossier par modèle).
-- AJUI_Tip_loadTemplates charge tous les modèles d'un dossier d'un coup.
-- Les thèmes vivent le temps du process (singleton de process) : déclarez-les au démarrage de chaque process d'interface.
+KEY POINTS
+- Without templatePath, templates are read and written in Resources/AJUI_Tip_Templates of the host application (1.8 rules, including the "#" prefix and one subfolder per template).
+- AJUI_Tip_loadTemplates loads all the templates of a folder at once.
+- Themes live for the lifetime of the process (process singleton): declare them when each interface process starts.

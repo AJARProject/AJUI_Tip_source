@@ -2,7 +2,7 @@
 	"destination": "detailScreen",
 	"width": 800,
 	"height": 620,
-	"windowTitle": "AJUI_Tip - 6. Listbox ORDA : une bulle par ligne survolée",
+	"windowTitle": ":xliff:ex06_window",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
 	"events": [
@@ -42,22 +42,22 @@
 					"columns": [
 						{
 							"name": "cName",
-							"dataSource": "This.name",
+							"dataSource": "This.displayName",
 							"width": 200,
 							"enterable": false,
 							"header": {
 								"name": "hName",
-								"text": "Produit"
+								"text": ":xliff:ex06_h_name"
 							}
 						},
 						{
 							"name": "cCat",
-							"dataSource": "This.category",
+							"dataSource": "This.displayCategory",
 							"width": 130,
 							"enterable": false,
 							"header": {
 								"name": "hCat",
-								"text": "Catégorie"
+								"text": ":xliff:ex06_h_cat"
 							}
 						},
 						{
@@ -68,7 +68,7 @@
 							"numberFormat": "### ##0.00",
 							"header": {
 								"name": "hPrice",
-								"text": "Prix"
+								"text": ":xliff:ex06_h_price"
 							}
 						},
 						{
@@ -78,7 +78,7 @@
 							"enterable": false,
 							"header": {
 								"name": "hStock",
-								"text": "Stock"
+								"text": ":xliff:ex06_h_stock"
 							}
 						}
 					]
@@ -89,7 +89,7 @@
 					"top": 70,
 					"width": 180,
 					"height": 26,
-					"text": "Stock faible",
+					"text": ":xliff:ex06_low",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -104,7 +104,7 @@
 					"top": 104,
 					"width": 180,
 					"height": 26,
-					"text": "Tous",
+					"text": ":xliff:ex06_all",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -119,7 +119,7 @@
 					"top": 12,
 					"width": 760,
 					"height": 26,
-					"text": "6. Listbox ORDA : une bulle par ligne survolée",
+					"text": ":xliff:ex06_title",
 					"fontSize": 18,
 					"fontFamily": "Helvetica Neue",
 					"fontWeight": "bold"
@@ -130,7 +130,7 @@
 					"top": 38,
 					"width": 760,
 					"height": 20,
-					"text": "Survolez une ligne : la bulle se place sur la cellule (at()) et son texte vient de l'entité (ProductEntity.tipText()).",
+					"text": ":xliff:ex06_sub",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue",
 					"stroke": "#555555"
@@ -145,10 +145,10 @@
 					"enterable": false,
 					"scrollbarVertical": "automatic",
 					"fontFamily": "Menlo",
-					"fontSize": 11,
-					"fill": "#F6F7F9",
+					"fontSize": 12,
+					"fill": "#000000",
 					"borderStyle": "solid",
-					"stroke": "#333333",
+					"stroke": "#FFFFFF",
 					"multiline": "yes",
 					"wordwrap": "normal",
 					"focusable": false
@@ -159,7 +159,7 @@
 					"top": 580,
 					"width": 90,
 					"height": 26,
-					"text": "Fermer",
+					"text": ":xliff:common_close",
 					"events": [
 						"onClick",
 						"onMouseEnter",

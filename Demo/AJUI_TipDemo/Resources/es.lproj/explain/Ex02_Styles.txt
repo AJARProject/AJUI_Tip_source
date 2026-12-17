@@ -1,0 +1,12 @@
+QUÉ MUESTRA ESTE EJEMPLO
+Ocho temas incluidos (classic = aspecto 1.8, light, dark, info, success, warning, error, modern) y un estilo personalizado.
+
+EL CÓDIGO
+  cs.AJUI_Tip.Tip.new({target: "th_dark"; title: "Tema dark"; text: "..."; theme: "dark"; position: "bottom"})
+  cs.AJUI_Tip.Tip.new("th_custom"; "...").style({background: "#5B2C83"; color: "white"; font: "Georgia"; fontSize: 14; radius: 12; shadow: True; arrowCurved: True})
+
+PARA RECORDAR
+- La configuración se hace por objeto: una sola llamada en lugar de diez setters.
+- style() acepta claves «planas»: background, backgroundOpacity, border, borderSize, borderOpacity, radius, color, font, fontSize, textOpacity, align, padding, shadow, shadowOffset, maxWidth, maxHeight, arrowWidth, arrowHeight, arrowCurved, linkColor, opacity.
+- Las funciones devuelven el aviso: se pueden encadenar (.style(...).position("right").show()).
+- Un tema por defecto para toda la aplicación: cs.AJUI_Tip.TipThemes.me.setDefault("light") (al iniciar el proceso).

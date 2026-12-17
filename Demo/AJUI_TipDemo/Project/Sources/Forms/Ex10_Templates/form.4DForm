@@ -2,7 +2,7 @@
 	"destination": "detailScreen",
 	"width": 800,
 	"height": 620,
-	"windowTitle": "AJUI_Tip - 10. Modèles JSON et thème maison",
+	"windowTitle": ":xliff:ex10_window",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
 	"events": [
@@ -29,7 +29,7 @@
 					"top": 90,
 					"width": 220,
 					"height": 26,
-					"text": "Déclarer le thème « ajar »",
+					"text": ":xliff:ex10_add",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -44,7 +44,7 @@
 					"top": 130,
 					"width": 220,
 					"height": 26,
-					"text": "Bulle avec le thème « ajar »",
+					"text": ":xliff:ex10_use",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -58,7 +58,7 @@
 					"top": 90,
 					"width": 220,
 					"height": 26,
-					"text": "Exporter un modèle JSON",
+					"text": ":xliff:ex10_export",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -73,7 +73,7 @@
 					"top": 130,
 					"width": 220,
 					"height": 26,
-					"text": "Bulle depuis le modèle",
+					"text": ":xliff:ex10_load",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -107,7 +107,7 @@
 					"top": 12,
 					"width": 760,
 					"height": 26,
-					"text": "10. Modèles JSON et thème maison",
+					"text": ":xliff:ex10_title",
 					"fontSize": 18,
 					"fontFamily": "Helvetica Neue",
 					"fontWeight": "bold"
@@ -118,7 +118,7 @@
 					"top": 38,
 					"width": 760,
 					"height": 20,
-					"text": "Définissez un style une fois (thème maison ou modèle JSON) et réutilisez-le partout, comme en 1.8.",
+					"text": ":xliff:ex10_sub",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue",
 					"stroke": "#555555"
@@ -133,10 +133,10 @@
 					"enterable": false,
 					"scrollbarVertical": "automatic",
 					"fontFamily": "Menlo",
-					"fontSize": 11,
-					"fill": "#F6F7F9",
+					"fontSize": 12,
+					"fill": "#000000",
 					"borderStyle": "solid",
-					"stroke": "#333333",
+					"stroke": "#FFFFFF",
 					"multiline": "yes",
 					"wordwrap": "normal",
 					"focusable": false
@@ -147,7 +147,7 @@
 					"top": 580,
 					"width": 90,
 					"height": 26,
-					"text": "Fermer",
+					"text": ":xliff:common_close",
 					"events": [
 						"onClick",
 						"onMouseEnter",

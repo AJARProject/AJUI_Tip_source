@@ -1,0 +1,12 @@
+WAS DIESES BEISPIEL ZEIGT
+Ein- und Ausblenden, Blinken, Springen und ein Tipp, der von selbst verschwindet.
+
+DER CODE
+  .fade(True; True; 400; 400)      // ein, aus, Dauer in ms
+  .blink(3; 300)                   // 3-mal Blinken à 300 ms
+  .jump(3; 8; 250)                 // 3 Sprünge von 8 Punkten, je 250 ms
+  .showFor(2000)                   // = duration(2000).show()
+
+ZU BEACHTEN
+- In 1.8 startete jede Animation einen Worker (CALL WORKER + DELAY PROCESS + CALL FORM). In 2.0 ist es der Timer des Unterformulars des Tipps (SET TIMER): Nichts läuft, solange der Tipp unbewegt ist.
+- Ein Tipp, der während des Ausblendens verborgen wird, wird erst am Ende des Ausblendens wirklich verborgen (der Handler on("hide") wird dann aufgerufen).

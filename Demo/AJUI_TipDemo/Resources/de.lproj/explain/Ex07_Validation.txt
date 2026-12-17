@@ -1,0 +1,12 @@
+WAS DIESES BEISPIEL ZEIGT
+Fehlermeldungen neben den fehlerhaften Feldern, die verschwinden, sobald das Feld korrigiert ist.
+
+DER CODE
+  Form.errors:=cs.AJUI_Tip.TipGroup.new([{target: "email"}; {target: "age"}; {target: "zip"}]; {theme: "error"; position: "right"; maxWidth: 260})
+  Schaltfläche Prüfen:  $errors:=Ex07_check(Form)       // reine Regeln, ohne Formular testbar
+                        Form.errors.find("email").configure({text: $errors.email}).show()
+  On Data Change :      Form.errors.find($e.objectName).hide()
+
+ZU BEACHTEN
+- TipGroup fasst Tipps zusammen, die Einstellungen teilen (2. Parameter), find(Ziel) findet einen Tipp wieder.
+- Trennen Sie die Regeln (Ex07_check liefert {Feld: Meldung}) von der Anzeige: Sie können sie per Unit-Test prüfen.

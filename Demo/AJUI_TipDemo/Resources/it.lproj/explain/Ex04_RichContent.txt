@@ -1,0 +1,14 @@
+COSA MOSTRA QUESTO ESEMPIO
+Cosa si può mettere in un suggerimento: un titolo, testo ricco, un'icona, una larghezza massima, una casella di chiusura e pulsanti di azione.
+
+IL CODICE
+  {title: "Testo ricco"; text: "Del <b>grassetto</b>, del <i>corsivo</i>,<br>e del <span style="color:#D64545">colore</span>."}
+  {icon: $picture; maxWidth: 220; text: "Un testo lungo..."}
+  {closeBox: True; actions: [{id: "cancel"; label: "Annulla"; align: "left"}; {id: "ok"; label: "Elimina"; align: "right"; primary: True}]}
+  Form.act.on("action"; Formula(Ex04_onAction($1; $2)))   // $1 = id dell'azione, $2 = il suggerimento
+  Form.act.on("close"; Formula(...))                      // clic sulla casella di chiusura
+
+DA RICORDARE
+- Tag accettati: <b> <i> <u> <br> <span style="color:...;font-size:..;font-weight:..;font-style:..">, e il testo con stile 4D (<SPAN STYLE=...>). Un testo mal formato viene mostrato così com'è, senza errore.
+- maxWidth manda a capo le righe alla larghezza voluta (in punti). Senza maxWidth, una riga = un ritorno a capo.
+- I clic (casella, azioni) arrivano nel contesto del formulario (CALL FORM): Form, OBJECT SET..., ecc. funzionano nei tuoi gestori.

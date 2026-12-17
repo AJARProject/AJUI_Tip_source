@@ -2,7 +2,7 @@
 	"destination": "detailScreen",
 	"width": 800,
 	"height": 620,
-	"windowTitle": "AJUI_Tip - 2. Style : thèmes et réglages à plat",
+	"windowTitle": ":xliff:ex02_window",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
 	"events": [
@@ -141,7 +141,7 @@
 					"top": 150,
 					"width": 120,
 					"height": 26,
-					"text": "Perso",
+					"text": ":xliff:ex02_custom",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -155,7 +155,7 @@
 					"top": 12,
 					"width": 760,
 					"height": 26,
-					"text": "2. Style : thèmes et réglages à plat",
+					"text": ":xliff:ex02_title",
 					"fontSize": 18,
 					"fontFamily": "Helvetica Neue",
 					"fontWeight": "bold"
@@ -166,7 +166,7 @@
 					"top": 38,
 					"width": 760,
 					"height": 20,
-					"text": "Chaque bouton montre un thème fourni. « Perso » montre style() avec des clés à plat.",
+					"text": ":xliff:ex02_sub",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue",
 					"stroke": "#555555"
@@ -181,10 +181,10 @@
 					"enterable": false,
 					"scrollbarVertical": "automatic",
 					"fontFamily": "Menlo",
-					"fontSize": 11,
-					"fill": "#F6F7F9",
+					"fontSize": 12,
+					"fill": "#000000",
 					"borderStyle": "solid",
-					"stroke": "#333333",
+					"stroke": "#FFFFFF",
 					"multiline": "yes",
 					"wordwrap": "normal",
 					"focusable": false
@@ -195,7 +195,7 @@
 					"top": 580,
 					"width": 90,
 					"height": 26,
-					"text": "Fermer",
+					"text": ":xliff:common_close",
 					"events": [
 						"onClick",
 						"onMouseEnter",

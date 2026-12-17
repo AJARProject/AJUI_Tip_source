@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.0">
+  <file source-language="en" target-language="fr" datatype="plaintext" original="AJUI_Tip">
+    <body>
+      <trans-unit id="1" resname="ajui_tip_tour_previous">
+        <source>‹ Previous</source>
+        <target>‹ Précédent</target>
+      </trans-unit>
+      <trans-unit id="2" resname="ajui_tip_tour_next">
+        <source>Next ›</source>
+        <target>Suivant ›</target>
+      </trans-unit>
+      <trans-unit id="3" resname="ajui_tip_tour_done">
+        <source>Done</source>
+        <target>Terminer</target>
+      </trans-unit>
+      <trans-unit id="4" resname="ajui_tip_placeholder_missing">
+        <source>AJUI_Tip: the form must contain a subform object named “{name}” (page 1, in front).</source>
+        <target>AJUI_Tip : le formulaire doit contenir un objet sous-formulaire nommé « {name} » (page 1, au premier plan).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

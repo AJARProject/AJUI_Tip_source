@@ -1,0 +1,10 @@
+WHAT THIS EXAMPLE SHOWS
+A "help mode": one button shows all the help tips of the screen, a second click hides them.
+
+THE CODE
+  Form.help:=cs.AJUI_Tip.TipGroup.new([{target: "name"; text: "..."}; {target: "iban"; text: "..."}; ...]; {theme: "info"; position: "right"; maxWidth: 240; fade: True})
+  ? button:  Form.help.toggle()      // also: showAll(), hideAll(), theme("dark"), add(...)
+
+KEY POINTS
+- fade: True = 250 ms fade in and fade out (fade: 500 for 500 ms).
+- Each tip has its own object in the form: they are independent (positions, texts, animations).

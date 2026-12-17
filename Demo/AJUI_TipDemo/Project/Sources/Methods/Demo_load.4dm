@@ -6,7 +6,15 @@
 #DECLARE($id : Text)
 // texte d'explication de l'exemple (Resources/explain/<id>.txt)
 var $f : 4D.File
-$f:=Folder(fk resources folder).file("explain/"+$id+".txt")
+// fichier localisé : Resources/<langue>.lproj/explain/<id>.txt (Localized document path, doc commands-legacy/localized-document-path.md)
+// repli : Resources/explain/<id>.txt (anglais, langue de base)
+var $path : Text
+$path:=Localized document path("explain/"+$id+".txt")
+If ($path#"")
+	$f:=File($path; fk platform path)
+Else 
+	$f:=Folder(fk resources folder).file("explain/"+$id+".txt")
+End if 
 Form.explain:=""
 If ($f.exists)
 	Form.explain:=$f.getText()

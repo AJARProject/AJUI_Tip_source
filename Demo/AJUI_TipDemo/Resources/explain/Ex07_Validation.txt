@@ -1,12 +1,12 @@
-CE QUE MONTRE L'EXEMPLE
-Des messages d'erreur à côté des champs fautifs, qui disparaissent dès que le champ est corrigé.
+WHAT THIS EXAMPLE SHOWS
+Error messages next to the faulty fields, which disappear as soon as the field is corrected.
 
-LE CODE
+THE CODE
   Form.errors:=cs.AJUI_Tip.TipGroup.new([{target: "email"}; {target: "age"}; {target: "zip"}]; {theme: "error"; position: "right"; maxWidth: 260})
-  Bouton Valider :  $errors:=Ex07_check(Form)       // règles pures, testables sans formulaire
+  Validate button:  $errors:=Ex07_check(Form)       // pure rules, testable without a form
                     Form.errors.find("email").configure({text: $errors.email}).show()
   On Data Change :  Form.errors.find($e.objectName).hide()
 
-À RETENIR
-- TipGroup regroupe des bulles qui partagent des réglages (2e paramètre), find(cible) retrouve une bulle.
-- Séparez les règles (Ex07_check renvoie {champ: message}) de l'affichage : vous pouvez les tester en unitaire.
+KEY POINTS
+- TipGroup groups tips that share settings (2nd parameter), find(target) finds a tip.
+- Separate the rules (Ex07_check returns {field: message}) from the display: you can unit test them.

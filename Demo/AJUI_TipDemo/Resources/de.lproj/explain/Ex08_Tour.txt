@@ -1,0 +1,14 @@
+WAS DIESES BEISPIEL ZEIGT
+Eine geführte Tour durch den Bildschirm: Ein Tipp geht von Objekt zu Objekt mit „Zurück“, „Weiter“, „Fertig“ und dem Zähler.
+
+DER CODE
+  Form.tour:=cs.AJUI_Tip.TipTour.new([{target: "search"; title: "Suchen"; text: "..."; position: "bottom"}; ...])
+  Form.tour.onStep(Formula(...))   // $1 = Schrittnummer (0..n-1), $2 = der Schritt
+  Form.tour.onEnd(Formula(...))
+  Form.tour.start()                // auch: next(), previous(), goTo(n), stop()
+  Beschriftungen: cs.AJUI_Tip.TipTour.new($steps; {labels: {previous: "‹ Back"; next: "Next ›"; done: "Done"; counter: "{n}/{count}"}})
+
+ZU BEACHTEN
+- Der Tipp der Tour hat das Thema modern, ein Schließfeld, autoPosition und maxWidth 260; der 2. Parameter von new() akzeptiert alle Einstellungen von configure().
+- Standardmäßig folgen die Beschriftungen Zurück / Weiter / Fertig der Sprache der Anwendung (XLIFF der Komponente, en, fr, de, it, es).
+- Bieten Sie die Tour beim ersten Öffnen eines Bildschirms an, danach über eine Schaltfläche „?“.

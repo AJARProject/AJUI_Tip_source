@@ -2,7 +2,7 @@
 	"destination": "detailScreen",
 	"width": 800,
 	"height": 620,
-	"windowTitle": "AJUI_Tip - 11. Code 1.8 existant : New AJUI_Tip",
+	"windowTitle": ":xliff:ex11_window",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
 	"events": [
@@ -57,7 +57,7 @@
 					"top": 12,
 					"width": 760,
 					"height": 26,
-					"text": "11. Code 1.8 existant : New AJUI_Tip",
+					"text": ":xliff:ex11_title",
 					"fontSize": 18,
 					"fontFamily": "Helvetica Neue",
 					"fontWeight": "bold"
@@ -68,7 +68,7 @@
 					"top": 38,
 					"width": 760,
 					"height": 20,
-					"text": "Le code écrit pour AJUI_Tip 1.8 continue de fonctionner. Comparez avec l'écriture 2.0 juste à côté.",
+					"text": ":xliff:ex11_sub",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue",
 					"stroke": "#555555"
@@ -83,10 +83,10 @@
 					"enterable": false,
 					"scrollbarVertical": "automatic",
 					"fontFamily": "Menlo",
-					"fontSize": 11,
-					"fill": "#F6F7F9",
+					"fontSize": 12,
+					"fill": "#000000",
 					"borderStyle": "solid",
-					"stroke": "#333333",
+					"stroke": "#FFFFFF",
 					"multiline": "yes",
 					"wordwrap": "normal",
 					"focusable": false
@@ -97,7 +97,7 @@
 					"top": 580,
 					"width": 90,
 					"height": 26,
-					"text": "Fermer",
+					"text": ":xliff:common_close",
 					"events": [
 						"onClick",
 						"onMouseEnter",

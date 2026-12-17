@@ -1,0 +1,10 @@
+WAS DIESES BEISPIEL ZEIGT
+Ein „Hilfemodus“: Eine Schaltfläche zeigt alle Hilfetipps des Bildschirms, ein zweiter Klick verbirgt sie.
+
+DER CODE
+  Form.help:=cs.AJUI_Tip.TipGroup.new([{target: "name"; text: "..."}; {target: "iban"; text: "..."}; ...]; {theme: "info"; position: "right"; maxWidth: 240; fade: True})
+  Schaltfläche ?:  Form.help.toggle()      // auch: showAll(), hideAll(), theme("dark"), add(...)
+
+ZU BEACHTEN
+- fade: True = 250 ms Ein- und Ausblenden (fade: 500 für 500 ms).
+- Jeder Tipp hat sein eigenes Objekt im Formular: Sie sind unabhängig (Positionen, Texte, Animationen).

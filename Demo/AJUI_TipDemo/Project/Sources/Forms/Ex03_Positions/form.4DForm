@@ -2,7 +2,7 @@
 	"destination": "detailScreen",
 	"width": 800,
 	"height": 620,
-	"windowTitle": "AJUI_Tip - 3. Positions, flèches et repli automatique",
+	"windowTitle": ":xliff:ex03_window",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
 	"events": [
@@ -29,7 +29,7 @@
 					"top": 180,
 					"width": 140,
 					"height": 60,
-					"text": "Cible",
+					"text": ":xliff:ex03_target",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -43,7 +43,7 @@
 					"top": 320,
 					"width": 360,
 					"height": 20,
-					"text": "autoPosition (repli si la bulle sort de la fenêtre)",
+					"text": ":xliff:ex03_auto",
 					"dataSource": "Form.auto",
 					"events": [
 						"onClick"
@@ -56,7 +56,7 @@
 					"top": 120,
 					"width": 90,
 					"height": 26,
-					"text": "Bord gauche",
+					"text": ":xliff:ex03_edge",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -238,7 +238,7 @@
 					"top": 12,
 					"width": 760,
 					"height": 26,
-					"text": "3. Positions, flèches et repli automatique",
+					"text": ":xliff:ex03_title",
 					"fontSize": 18,
 					"fontFamily": "Helvetica Neue",
 					"fontWeight": "bold"
@@ -249,7 +249,7 @@
 					"top": 38,
 					"width": 760,
 					"height": 20,
-					"text": "12 positions. La flèche suit l'alignement (règle 1.8). Le bouton « Bord gauche » montre autoPosition.",
+					"text": ":xliff:ex03_sub",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue",
 					"stroke": "#555555"
@@ -264,10 +264,10 @@
 					"enterable": false,
 					"scrollbarVertical": "automatic",
 					"fontFamily": "Menlo",
-					"fontSize": 11,
-					"fill": "#F6F7F9",
+					"fontSize": 12,
+					"fill": "#000000",
 					"borderStyle": "solid",
-					"stroke": "#333333",
+					"stroke": "#FFFFFF",
 					"multiline": "yes",
 					"wordwrap": "normal",
 					"focusable": false
@@ -278,7 +278,7 @@
 					"top": 580,
 					"width": 90,
 					"height": 26,
-					"text": "Fermer",
+					"text": ":xliff:common_close",
 					"events": [
 						"onClick",
 						"onMouseEnter",

@@ -4,6 +4,7 @@ $e:=FORM Event
 Case of 
 	: ($e.code=On Load)
 		Demo_load("Ex07_Validation")
+		Demo_formLanguage("Ex07_Validation")
 		If (Form.smoke#Null)
 			SET TIMER(20)
 		End if 

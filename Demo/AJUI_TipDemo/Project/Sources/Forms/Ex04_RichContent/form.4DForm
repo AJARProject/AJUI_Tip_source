@@ -2,7 +2,7 @@
 	"destination": "detailScreen",
 	"width": 800,
 	"height": 620,
-	"windowTitle": "AJUI_Tip - 4. Contenu riche : titre, balises, icône, largeur, actions",
+	"windowTitle": ":xliff:ex04_window",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
 	"events": [
@@ -29,7 +29,7 @@
 					"top": 100,
 					"width": 170,
 					"height": 26,
-					"text": "Texte riche",
+					"text": ":xliff:ex04_rich",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -43,7 +43,7 @@
 					"top": 100,
 					"width": 170,
 					"height": 26,
-					"text": "Icône + largeur max",
+					"text": ":xliff:ex04_icon",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -57,7 +57,7 @@
 					"top": 100,
 					"width": 170,
 					"height": 26,
-					"text": "Actions (clic)",
+					"text": ":xliff:ex04_actions",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -91,7 +91,7 @@
 					"top": 12,
 					"width": 760,
 					"height": 26,
-					"text": "4. Contenu riche : titre, balises, icône, largeur, actions",
+					"text": ":xliff:ex04_title",
 					"fontSize": 18,
 					"fontFamily": "Helvetica Neue",
 					"fontWeight": "bold"
@@ -102,7 +102,7 @@
 					"top": 38,
 					"width": 760,
 					"height": 20,
-					"text": "Texte riche (balises b, i, u, br, span style), icône, maxWidth, case de fermeture et boutons d'action.",
+					"text": ":xliff:ex04_sub",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue",
 					"stroke": "#555555"
@@ -117,10 +117,10 @@
 					"enterable": false,
 					"scrollbarVertical": "automatic",
 					"fontFamily": "Menlo",
-					"fontSize": 11,
-					"fill": "#F6F7F9",
+					"fontSize": 12,
+					"fill": "#000000",
 					"borderStyle": "solid",
-					"stroke": "#333333",
+					"stroke": "#FFFFFF",
 					"multiline": "yes",
 					"wordwrap": "normal",
 					"focusable": false
@@ -131,7 +131,7 @@
 					"top": 580,
 					"width": 90,
 					"height": 26,
-					"text": "Fermer",
+					"text": ":xliff:common_close",
 					"events": [
 						"onClick",
 						"onMouseEnter",

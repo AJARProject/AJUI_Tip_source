@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.0">
+  <file source-language="en" target-language="fr" datatype="plaintext" original="AJUI_TipDemo">
+    <body>
+      <trans-unit id="1" resname="demo_window">
+        <source>AJUI_Tip 2.0 - examples</source>
+        <target>AJUI_Tip 2.0 - exemples</target>
+      </trans-unit>
+      <trans-unit id="2" resname="demo_title">
+        <source>AJUI_Tip 2.0 - examples</source>
+        <target>AJUI_Tip 2.0 - exemples</target>
+      </trans-unit>
+      <trans-unit id="3" resname="demo_sub">
+        <source>From the simplest to the most complex. Each example explains its code at the bottom of its window.</source>
+        <target>Du plus simple au plus complexe. Chaque exemple explique son code en bas de sa fenêtre.</target>
+      </trans-unit>
+      <trans-unit id="4" resname="demo_language">
+        <source>Language</source>
+        <target>Langue</target>
+      </trans-unit>
+      <trans-unit id="5" resname="demo_selftest">
+        <source>Automatic test (SelfTest)</source>
+        <target>Test automatique (SelfTest)</target>
+      </trans-unit>
+      <trans-unit id="6" resname="common_close">
+        <source>Close</source>
+        <target>Fermer</target>
+      </trans-unit>
+      <trans-unit id="7" resname="ex01_title">
+        <source>1. Minimal: a tip in 2 lines</source>
+        <target>1. Minimal : une bulle en 2 lignes</target>
+      </trans-unit>
+      <trans-unit id="8" resname="ex01_window">
+        <source>AJUI_Tip - 1. Minimal: a tip in 2 lines</source>
+        <target>AJUI_Tip - 1. Minimal : une bulle en 2 lignes</target>
+      </trans-unit>
+      <trans-unit id="9" resname="ex02_title">
+        <source>2. Style: themes and flat settings</source>
+        <target>2. Style : thèmes et réglages à plat</target>
+      </trans-unit>
+      <trans-unit id="10" resname="ex02_window">
+        <source>AJUI_Tip - 2. Style: themes and flat settings</source>
+        <target>AJUI_Tip - 2. Style : thèmes et réglages à plat</target>
+      </trans-unit>
+      <trans-unit id="11" resname="ex03_title">
+        <source>3. Positions, arrows and automatic fallback</source>
+        <target>3. Positions, flèches et repli automatique</target>
+      </trans-unit>
+      <trans-unit id="12" resname="ex03_window">
+        <source>AJUI_Tip - 3. Positions, arrows and automatic fallback</source>
+        <target>AJUI_Tip - 3. Positions, flèches et repli automatique</target>
+      </trans-unit>
+      <trans-unit id="13" resname="ex04_title">
+        <source>4. Rich content: title, tags, icon, width, actions</source>
+        <target>4. Contenu riche : titre, balises, icône, largeur, actions</target>
+      </trans-unit>
+      <trans-unit id="14" resname="ex04_window">
+        <source>AJUI_Tip - 4. Rich content: title, tags, icon, width, actions</source>
+        <target>AJUI_Tip - 4. Contenu riche : titre, balises, icône, largeur, actions</target>
+      </trans-unit>
+      <trans-unit id="15" resname="ex05_title">
+        <source>5. Animations: fade, blink, jump, duration</source>
+        <target>5. Animations : fondu, clignotement, saut, durée</target>
+      </trans-unit>
+      <trans-unit id="16" resname="ex05_window">
+        <source>AJUI_Tip - 5. Animations: fade, blink, jump, duration</source>
+        <target>AJUI_Tip - 5. Animations : fondu, clignotement, saut, durée</target>
+      </trans-unit>
+      <trans-unit id="17" resname="ex06_title">
+        <source>6. ORDA listbox: one tip per hovered row</source>
+        <target>6. Listbox ORDA : une bulle par ligne survolée</target>
+      </trans-unit>
+      <trans-unit id="18" resname="ex06_window">
+        <source>AJUI_Tip - 6. ORDA listbox: one tip per hovered row</source>
+        <target>AJUI_Tip - 6. Listbox ORDA : une bulle par ligne survolée</target>
+      </trans-unit>
+      <trans-unit id="19" resname="ex07_title">
+        <source>7. Input validation: error messages next to the fields</source>
+        <target>7. Validation de saisie : messages d'erreur près des champs</target>
+      </trans-unit>
+      <trans-unit id="20" resname="ex07_window">
+        <source>AJUI_Tip - 7. Input validation: error messages next to the fields</source>
+        <target>AJUI_Tip - 7. Validation de saisie : messages d'erreur près des champs</target>
+      </trans-unit>
+      <trans-unit id="21" resname="ex08_title">
+        <source>8. Guided tour (TipTour)</source>
+        <target>8. Visite guidée (TipTour)</target>
+      </trans-unit>
+      <trans-unit id="22" resname="ex08_window">
+        <source>AJUI_Tip - 8. Guided tour (TipTour)</source>
+        <target>AJUI_Tip - 8. Visite guidée (TipTour)</target>
+      </trans-unit>
+      <trans-unit id="23" resname="ex09_title">
+        <source>9. Help mode: all tips at once (TipGroup)</source>
+        <target>9. Mode aide : toutes les bulles d'un coup (TipGroup)</target>
+      </trans-unit>
+      <trans-unit id="24" resname="ex09_window">
+        <source>AJUI_Tip - 9. Help mode: all tips at once (TipGroup)</source>
+        <target>AJUI_Tip - 9. Mode aide : toutes les bulles d'un coup (TipGroup)</target>
+      </trans-unit>
+      <trans-unit id="25" resname="ex10_title">
+        <source>10. JSON templates and custom theme</source>
+        <target>10. Modèles JSON et thème maison</target>
+      </trans-unit>
+      <trans-unit id="26" resname="ex10_window">
+        <source>AJUI_Tip - 10. JSON templates and custom theme</source>
+        <target>AJUI_Tip - 10. Modèles JSON et thème maison</target>
+      </trans-unit>
+      <trans-unit id="27" resname="ex11_title">
+        <source>11. Existing 1.8 code: New AJUI_Tip</source>
+        <target>11. Code 1.8 existant : New AJUI_Tip</target>
+      </trans-unit>
+      <trans-unit id="28" resname="ex11_window">
+        <source>AJUI_Tip - 11. Existing 1.8 code: New AJUI_Tip</source>
+        <target>AJUI_Tip - 11. Code 1.8 existant : New AJUI_Tip</target>
+      </trans-unit>
+      <trans-unit id="29" resname="ex01_sub">
+        <source>Hover over or click the button. One line to create, one line to show.</source>
+        <target>Survolez ou cliquez le bouton. Une ligne pour créer, une ligne pour afficher.</target>
+      </trans-unit>
+      <trans-unit id="30" resname="demo_tip_ex01">
+        <source>Hover over or click the button. One line to create, one line to show.</source>
+        <target>Survolez ou cliquez le bouton. Une ligne pour créer, une ligne pour afficher.</target>
+      </trans-unit>
+      <trans-unit id="31" resname="ex02_sub">
+        <source>Each button shows a built-in theme. “Custom” shows style() with flat keys.</source>
+        <target>Chaque bouton montre un thème fourni. « Perso » montre style() avec des clés à plat.</target>
+      </trans-unit>
+      <trans-unit id="32" resname="demo_tip_ex02">
+        <source>Each button shows a built-in theme. “Custom” shows style() with flat keys.</source>
+        <target>Chaque bouton montre un thème fourni. « Perso » montre style() avec des clés à plat.</target>
+      </trans-unit>
+      <trans-unit id="33" resname="ex03_sub">
+        <source>12 positions. The arrow follows the alignment (1.8 rule). The “Left edge” button shows autoPosition.</source>
+        <target>12 positions. La flèche suit l'alignement (règle 1.8). Le bouton « Bord gauche » montre autoPosition.</target>
+      </trans-unit>
+      <trans-unit id="34" resname="demo_tip_ex03">
+        <source>12 positions. The arrow follows the alignment (1.8 rule). The “Left edge” button shows autoPosition.</source>
+        <target>12 positions. La flèche suit l'alignement (règle 1.8). Le bouton « Bord gauche » montre autoPosition.</target>
+      </trans-unit>
+      <trans-unit id="35" resname="ex04_sub">
+        <source>Rich text (b, i, u, br, span style tags), icon, maxWidth, close box and action buttons.</source>
+        <target>Texte riche (balises b, i, u, br, span style), icône, maxWidth, case de fermeture et boutons d'action.</target>
+      </trans-unit>
+      <trans-unit id="36" resname="demo_tip_ex04">
+        <source>Rich text (b, i, u, br, span style tags), icon, maxWidth, close box and action buttons.</source>
+        <target>Texte riche (balises b, i, u, br, span style), icône, maxWidth, case de fermeture et boutons d'action.</target>
+      </trans-unit>
+      <trans-unit id="37" resname="ex05_sub">
+        <source>Animations run in the subform timer: no process, no DELAY PROCESS.</source>
+        <target>Les animations tournent dans le minuteur du sous-formulaire : aucun process, aucun DELAY PROCESS.</target>
+      </trans-unit>
+      <trans-unit id="38" resname="demo_tip_ex05">
+        <source>Animations run in the subform timer: no process, no DELAY PROCESS.</source>
+        <target>Les animations tournent dans le minuteur du sous-formulaire : aucun process, aucun DELAY PROCESS.</target>
+      </trans-unit>
+      <trans-unit id="39" resname="ex06_sub">
+        <source>Hover over a row: the tip is placed on the cell (at()) and its text comes from the entity (ProductEntity.tipText()).</source>
+        <target>Survolez une ligne : la bulle se place sur la cellule (at()) et son texte vient de l'entité (ProductEntity.tipText()).</target>
+      </trans-unit>
+      <trans-unit id="40" resname="demo_tip_ex06">
+        <source>Hover over a row: the tip is placed on the cell (at()) and its text comes from the entity (ProductEntity.tipText()).</source>
+        <target>Survolez une ligne : la bulle se place sur la cellule (at()) et son texte vient de l'entité (ProductEntity.tipText()).</target>
+      </trans-unit>
+      <trans-unit id="41" resname="ex07_sub">
+        <source>Click “Validate” with empty or wrong fields. Each error appears next to its field and disappears as soon as it is corrected.</source>
+        <target>Cliquez « Valider » avec des champs vides ou faux. Chaque erreur s'affiche à côté de son champ et disparaît dès la correction.</target>
+      </trans-unit>
+      <trans-unit id="42" resname="demo_tip_ex07">
+        <source>Click “Validate” with empty or wrong fields. Each error appears next to its field and disappears as soon as it is corrected.</source>
+        <target>Cliquez « Valider » avec des champs vides ou faux. Chaque erreur s'affiche à côté de son champ et disparaît dès la correction.</target>
+      </trans-unit>
+      <trans-unit id="43" resname="ex08_sub">
+        <source>A single tip moves from step to step. The “Previous / Next / Done” buttons are inside the tip.</source>
+        <target>Une seule bulle passe d'étape en étape. Les boutons « Précédent / Suivant / Terminer » sont dans la bulle.</target>
+      </trans-unit>
+      <trans-unit id="44" resname="demo_tip_ex08">
+        <source>A single tip moves from step to step. The “Previous / Next / Done” buttons are inside the tip.</source>
+        <target>Une seule bulle passe d'étape en étape. Les boutons « Précédent / Suivant / Terminer » sont dans la bulle.</target>
+      </trans-unit>
+      <trans-unit id="45" resname="ex09_sub">
+        <source>The “?” button shows or hides the help of all fields. Handy for a complex screen or a first use.</source>
+        <target>Le bouton « ? » affiche ou cache l'aide de tous les champs. Pratique pour un écran complexe ou une première utilisation.</target>
+      </trans-unit>
+      <trans-unit id="46" resname="demo_tip_ex09">
+        <source>The “?” button shows or hides the help of all fields. Handy for a complex screen or a first use.</source>
+        <target>Le bouton « ? » affiche ou cache l'aide de tous les champs. Pratique pour un écran complexe ou une première utilisation.</target>
+      </trans-unit>
+      <trans-unit id="47" resname="ex10_sub">
+        <source>Define a style once (custom theme or JSON template) and reuse it everywhere, as in 1.8.</source>
+        <target>Définissez un style une fois (thème maison ou modèle JSON) et réutilisez-le partout, comme en 1.8.</target>
+      </trans-unit>
+      <trans-unit id="48" resname="demo_tip_ex10">
+        <source>Define a style once (custom theme or JSON template) and reuse it everywhere, as in 1.8.</source>
+        <target>Définissez un style une fois (thème maison ou modèle JSON) et réutilisez-le partout, comme en 1.8.</target>
+      </trans-unit>
+      <trans-unit id="49" resname="ex11_sub">
+        <source>Code written for AJUI_Tip 1.8 keeps working. Compare it with the 2.0 syntax right next to it.</source>
+        <target>Le code écrit pour AJUI_Tip 1.8 continue de fonctionner. Comparez avec l'écriture 2.0 juste à côté.</target>
+      </trans-unit>
+      <trans-unit id="50" resname="demo_tip_ex11">
+        <source>Code written for AJUI_Tip 1.8 keeps working. Compare it with the 2.0 syntax right next to it.</source>
+        <target>Le code écrit pour AJUI_Tip 1.8 continue de fonctionner. Comparez avec l'écriture 2.0 juste à côté.</target>
+      </trans-unit>
+      <trans-unit id="51" resname="ex01_save">
+        <source>Save</source>
+        <target>Enregistrer</target>
+      </trans-unit>
+      <trans-unit id="52" resname="ex01_toggle">
+        <source>Show / hide</source>
+        <target>Afficher / cacher</target>
+      </trans-unit>
+      <trans-unit id="53" resname="ex01_tip">
+        <source>Saves the record (Cmd+S)</source>
+        <target>Enregistre la fiche (Cmd+S)</target>
+      </trans-unit>
+      <trans-unit id="54" resname="ex02_custom">
+        <source>Custom</source>
+        <target>Perso</target>
+      </trans-unit>
+      <trans-unit id="55" resname="ex02_theme">
+        <source>Theme {1}</source>
+        <target>Thème {1}</target>
+      </trans-unit>
+      <trans-unit id="56" resname="ex02_custom_tip">
+        <source>Colors and font of your choice</source>
+        <target>Couleurs et police au choix</target>
+      </trans-unit>
+      <trans-unit id="57" resname="ex03_target">
+        <source>Target</source>
+        <target>Cible</target>
+      </trans-unit>
+      <trans-unit id="58" resname="ex03_auto">
+        <source>autoPosition (fallback if the tip goes outside the window)</source>
+        <target>autoPosition (repli si la bulle sort de la fenêtre)</target>
+      </trans-unit>
+      <trans-unit id="59" resname="ex03_edge">
+        <source>Left edge</source>
+        <target>Bord gauche</target>
+      </trans-unit>
+      <trans-unit id="60" resname="ex03_pos">
+        <source>Position: right-middle</source>
+        <target>Position : right-middle</target>
+      </trans-unit>
+      <trans-unit id="61" resname="ex03_edge_tip">
+        <source>I should be to the left of the button, but there is no room: autoPosition places me elsewhere.</source>
+        <target>Je devrais être à gauche du bouton, mais il n'y a pas la place : autoPosition me place ailleurs.</target>
+      </trans-unit>
+      <trans-unit id="62" resname="ex04_rich">
+        <source>Rich text</source>
+        <target>Texte riche</target>
+      </trans-unit>
+      <trans-unit id="63" resname="ex04_icon">
+        <source>Icon + max width</source>
+        <target>Icône + largeur max</target>
+      </trans-unit>
+      <trans-unit id="64" resname="ex04_actions">
+        <source>Actions (click)</source>
+        <target>Actions (clic)</target>
+      </trans-unit>
+      <trans-unit id="65" resname="ex04_rich_text">
+        <source>Some &lt;b&gt;bold&lt;/b&gt;, some &lt;i&gt;italic&lt;/i&gt;, some &lt;u&gt;underline&lt;/u&gt;,&lt;br&gt;and some &lt;span style="color:#D64545"&gt;color&lt;/span&gt;.</source>
+        <target>Du &lt;b&gt;gras&lt;/b&gt;, de l'&lt;i&gt;italique&lt;/i&gt;, du &lt;u&gt;souligné&lt;/u&gt;,&lt;br&gt;et de la &lt;span style="color:#D64545"&gt;couleur&lt;/span&gt;.</target>
+      </trans-unit>
+      <trans-unit id="66" resname="ex04_icon_text">
+        <source>A long text is wrapped automatically at the maximum width (maxWidth: 220). Line breaks follow the words.</source>
+        <target>Un texte long est coupé automatiquement à la largeur maximale (maxWidth : 220). Les retours à la ligne suivent les mots.</target>
+      </trans-unit>
+      <trans-unit id="67" resname="ex04_confirm">
+        <source>Delete 3 records?</source>
+        <target>Supprimer 3 fiches ?</target>
+      </trans-unit>
+      <trans-unit id="68" resname="ex04_final">
+        <source>This action is permanent.</source>
+        <target>Cette action est définitive.</target>
+      </trans-unit>
+      <trans-unit id="69" resname="ex04_cancel">
+        <source>Cancel</source>
+        <target>Annuler</target>
+      </trans-unit>
+      <trans-unit id="70" resname="ex04_delete">
+        <source>Delete</source>
+        <target>Supprimer</target>
+      </trans-unit>
+      <trans-unit id="71" resname="ex04_closed">
+        <source>Closed with the close box</source>
+        <target>Fermé par la case</target>
+      </trans-unit>
+      <trans-unit id="72" resname="ex04_action">
+        <source>Chosen action: {1}</source>
+        <target>Action choisie : {1}</target>
+      </trans-unit>
+      <trans-unit id="73" resname="ex05_fade">
+        <source>Fade</source>
+        <target>Fondu</target>
+      </trans-unit>
+      <trans-unit id="74" resname="ex05_blink">
+        <source>Blink x3</source>
+        <target>Clignote x3</target>
+      </trans-unit>
+      <trans-unit id="75" resname="ex05_jump">
+        <source>Jump x3</source>
+        <target>Saute x3</target>
+      </trans-unit>
+      <trans-unit id="76" resname="ex05_for">
+        <source>2 seconds</source>
+        <target>2 secondes</target>
+      </trans-unit>
+      <trans-unit id="77" resname="ex05_fade_tip">
+        <source>Fade in 400 ms / fade out 400 ms</source>
+        <target>Fondu entrée 400 ms / sortie 400 ms</target>
+      </trans-unit>
+      <trans-unit id="78" resname="ex05_blink_tip">
+        <source>Look at me!</source>
+        <target>Regardez-moi !</target>
+      </trans-unit>
+      <trans-unit id="79" resname="ex05_jump_tip">
+        <source>Hop!</source>
+        <target>Hop !</target>
+      </trans-unit>
+      <trans-unit id="80" resname="ex05_for_tip">
+        <source>I disappear by myself after 2 s</source>
+        <target>Je disparais seule après 2 s</target>
+      </trans-unit>
+      <trans-unit id="81" resname="ex06_low">
+        <source>Low stock</source>
+        <target>Stock faible</target>
+      </trans-unit>
+      <trans-unit id="82" resname="ex06_all">
+        <source>All</source>
+        <target>Tous</target>
+      </trans-unit>
+      <trans-unit id="83" resname="ex06_h_name">
+        <source>Product</source>
+        <target>Produit</target>
+      </trans-unit>
+      <trans-unit id="84" resname="ex06_h_cat">
+        <source>Category</source>
+        <target>Catégorie</target>
+      </trans-unit>
+      <trans-unit id="85" resname="ex06_h_price">
+        <source>Price</source>
+        <target>Prix</target>
+      </trans-unit>
+      <trans-unit id="86" resname="ex06_h_stock">
+        <source>Stock</source>
+        <target>Stock</target>
+      </trans-unit>
+      <trans-unit id="87" resname="ex06_price">
+        <source>Price</source>
+        <target>Prix</target>
+      </trans-unit>
+      <trans-unit id="88" resname="ex06_stock">
+        <source>stock</source>
+        <target>stock</target>
+      </trans-unit>
+      <trans-unit id="89" resname="ex06_out">
+        <source>out of stock</source>
+        <target>rupture</target>
+      </trans-unit>
+      <trans-unit id="90" resname="ex06_lowstate">
+        <source>low</source>
+        <target>faible</target>
+      </trans-unit>
+      <trans-unit id="91" resname="ex06_ok">
+        <source>ok</source>
+        <target>ok</target>
+      </trans-unit>
+      <trans-unit id="92" resname="p1_name">
+        <source>USB-C cable</source>
+        <target>Câble USB-C</target>
+      </trans-unit>
+      <trans-unit id="93" resname="p1_cat">
+        <source>Accessories</source>
+        <target>Accessoires</target>
+      </trans-unit>
+      <trans-unit id="94" resname="p1_desc">
+        <source>Braided cable 1 m, 100 W.</source>
+        <target>Câble tressé 1 m, 100 W.</target>
+      </trans-unit>
+      <trans-unit id="95" resname="p2_name">
+        <source>7-port hub</source>
+        <target>Hub 7 ports</target>
+      </trans-unit>
+      <trans-unit id="96" resname="p2_cat">
+        <source>Accessories</source>
+        <target>Accessoires</target>
+      </trans-unit>
+      <trans-unit id="97" resname="p2_desc">
+        <source>Powered USB 3.2 hub.</source>
+        <target>Hub USB 3.2 alimenté.</target>
+      </trans-unit>
+      <trans-unit id="98" resname="p3_name">
+        <source>27-inch monitor</source>
+        <target>Écran 27 pouces</target>
+      </trans-unit>
+      <trans-unit id="99" resname="p3_cat">
+        <source>Monitors</source>
+        <target>Écrans</target>
+      </trans-unit>
+      <trans-unit id="100" resname="p3_desc">
+        <source>IPS panel 2560 x 1440.</source>
+        <target>Dalle IPS 2560 x 1440.</target>
+      </trans-unit>
+      <trans-unit id="101" resname="p4_name">
+        <source>Swiss keyboard</source>
+        <target>Clavier suisse</target>
+      </trans-unit>
+      <trans-unit id="102" resname="p4_cat">
+        <source>Peripherals</source>
+        <target>Périphériques</target>
+      </trans-unit>
+      <trans-unit id="103" resname="p4_desc">
+        <source>CH-FR layout, backlit.</source>
+        <target>Disposition CH-FR, rétroéclairé.</target>
+      </trans-unit>
+      <trans-unit id="104" resname="p5_name">
+        <source>Wireless mouse</source>
+        <target>Souris sans fil</target>
+      </trans-unit>
+      <trans-unit id="105" resname="p5_cat">
+        <source>Peripherals</source>
+        <target>Périphériques</target>
+      </trans-unit>
+      <trans-unit id="106" resname="p5_desc">
+        <source>Bluetooth, 3 devices.</source>
+        <target>Bluetooth, 3 appareils.</target>
+      </trans-unit>
+      <trans-unit id="107" resname="p6_name">
+        <source>2 TB SSD drive</source>
+        <target>Disque SSD 2 To</target>
+      </trans-unit>
+      <trans-unit id="108" resname="p6_cat">
+        <source>Storage</source>
+        <target>Stockage</target>
+      </trans-unit>
+      <trans-unit id="109" resname="p6_desc">
+        <source>NVMe PCIe 4.0.</source>
+        <target>NVMe PCIe 4.0.</target>
+      </trans-unit>
+      <trans-unit id="110" resname="p7_name">
+        <source>HD webcam</source>
+        <target>Webcam HD</target>
+      </trans-unit>
+      <trans-unit id="111" resname="p7_cat">
+        <source>Video</source>
+        <target>Vidéo</target>
+      </trans-unit>
+      <trans-unit id="112" resname="p7_desc">
+        <source>1080p, stereo microphone.</source>
+        <target>1080p, micro stéréo.</target>
+      </trans-unit>
+      <trans-unit id="113" resname="p8_name">
+        <source>Headphones</source>
+        <target>Casque audio</target>
+      </trans-unit>
+      <trans-unit id="114" resname="p8_cat">
+        <source>Audio</source>
+        <target>Audio</target>
+      </trans-unit>
+      <trans-unit id="115" resname="p8_desc">
+        <source>Active noise cancellation.</source>
+        <target>Réduction de bruit active.</target>
+      </trans-unit>
+      <trans-unit id="116" resname="ex07_email">
+        <source>Email</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="117" resname="ex07_age">
+        <source>Age</source>
+        <target>Âge</target>
+      </trans-unit>
+      <trans-unit id="118" resname="ex07_zip">
+        <source>Postcode (CH)</source>
+        <target>NPA (CH)</target>
+      </trans-unit>
+      <trans-unit id="119" resname="ex07_validate">
+        <source>Validate</source>
+        <target>Valider</target>
+      </trans-unit>
+      <trans-unit id="120" resname="ex07_err_email">
+        <source>Invalid email address (e.g. &lt;i&gt;name@domain.ch&lt;/i&gt;).</source>
+        <target>Adresse e-mail invalide (ex. &lt;i&gt;nom@domaine.ch&lt;/i&gt;).</target>
+      </trans-unit>
+      <trans-unit id="121" resname="ex07_err_age">
+        <source>The age must be between 1 and 120.</source>
+        <target>L'âge doit être compris entre 1 et 120.</target>
+      </trans-unit>
+      <trans-unit id="122" resname="ex07_err_zip">
+        <source>A Swiss postcode has &lt;b&gt;4 digits&lt;/b&gt;, without a leading zero.</source>
+        <target>Un NPA suisse a &lt;b&gt;4 chiffres&lt;/b&gt;, sans zéro au début.</target>
+      </trans-unit>
+      <trans-unit id="123" resname="ex07_valid">
+        <source>Form valid.</source>
+        <target>Formulaire valide.</target>
+      </trans-unit>
+      <trans-unit id="124" resname="ex07_errors">
+        <source>{1} error(s).</source>
+        <target>{1} erreur(s).</target>
+      </trans-unit>
+      <trans-unit id="125" resname="ex08_search">
+        <source>Search</source>
+        <target>Recherche</target>
+      </trans-unit>
+      <trans-unit id="126" resname="ex08_new">
+        <source>New</source>
+        <target>Nouveau</target>
+      </trans-unit>
+      <trans-unit id="127" resname="ex08_export">
+        <source>Export</source>
+        <target>Exporter</target>
+      </trans-unit>
+      <trans-unit id="128" resname="ex08_start">
+        <source>Start the tour</source>
+        <target>Démarrer la visite</target>
+      </trans-unit>
+      <trans-unit id="129" resname="ex08_s1_title">
+        <source>Search</source>
+        <target>Rechercher</target>
+      </trans-unit>
+      <trans-unit id="130" resname="ex08_s1_text">
+        <source>Type a word: the list is filtered as you type.</source>
+        <target>Tapez un mot : la liste se filtre pendant la frappe.</target>
+      </trans-unit>
+      <trans-unit id="131" resname="ex08_s2_title">
+        <source>Create</source>
+        <target>Créer</target>
+      </trans-unit>
+      <trans-unit id="132" resname="ex08_s2_text">
+        <source>Adds an item to the list.</source>
+        <target>Ajoute un élément à la liste.</target>
+      </trans-unit>
+      <trans-unit id="133" resname="ex08_s3_title">
+        <source>Export</source>
+        <target>Exporter</target>
+      </trans-unit>
+      <trans-unit id="134" resname="ex08_s3_text">
+        <source>Saves the list as &lt;b&gt;CSV&lt;/b&gt;.</source>
+        <target>Enregistre la liste en &lt;b&gt;CSV&lt;/b&gt;.</target>
+      </trans-unit>
+      <trans-unit id="135" resname="ex08_s4_title">
+        <source>The list</source>
+        <target>La liste</target>
+      </trans-unit>
+      <trans-unit id="136" resname="ex08_s4_text">
+        <source>Double-click a row to open it.</source>
+        <target>Double-cliquez une ligne pour l'ouvrir.</target>
+      </trans-unit>
+      <trans-unit id="137" resname="ex08_end">
+        <source>Tour finished.</source>
+        <target>Visite terminée.</target>
+      </trans-unit>
+      <trans-unit id="138" resname="ex08_step">
+        <source>Step {1}</source>
+        <target>Étape {1}</target>
+      </trans-unit>
+      <trans-unit id="139" resname="ex09_name">
+        <source>Name</source>
+        <target>Nom</target>
+      </trans-unit>
+      <trans-unit id="140" resname="ex09_ref">
+        <source>QR reference</source>
+        <target>Référence QR</target>
+      </trans-unit>
+      <trans-unit id="141" resname="ex09_pay">
+        <source>Pay</source>
+        <target>Payer</target>
+      </trans-unit>
+      <trans-unit id="142" resname="ex09_name_tip">
+        <source>Name of the beneficiary, as it appears on the invoice.</source>
+        <target>Nom du bénéficiaire, tel qu'il figure sur la facture.</target>
+      </trans-unit>
+      <trans-unit id="143" resname="ex09_iban_tip">
+        <source>21 characters for a Swiss account: &lt;b&gt;CH&lt;/b&gt; + 19 digits.</source>
+        <target>21 caractères pour un compte suisse : &lt;b&gt;CH&lt;/b&gt; + 19 chiffres.</target>
+      </trans-unit>
+      <trans-unit id="144" resname="ex09_ref_tip">
+        <source>QR reference with 27 digits (QR bill).</source>
+        <target>Référence QR à 27 chiffres (bulletin QR).</target>
+      </trans-unit>
+      <trans-unit id="145" resname="ex09_pay_tip">
+        <source>Nothing is debited before you confirm.</source>
+        <target>Rien n'est débité avant votre confirmation.</target>
+      </trans-unit>
+      <trans-unit id="146" resname="ex10_add">
+        <source>Declare the “ajar” theme</source>
+        <target>Déclarer le thème « ajar »</target>
+      </trans-unit>
+      <trans-unit id="147" resname="ex10_use">
+        <source>Tip with the “ajar” theme</source>
+        <target>Bulle avec le thème « ajar »</target>
+      </trans-unit>
+      <trans-unit id="148" resname="ex10_export">
+        <source>Export a JSON template</source>
+        <target>Exporter un modèle JSON</target>
+      </trans-unit>
+      <trans-unit id="149" resname="ex10_load">
+        <source>Tip from the template</source>
+        <target>Bulle depuis le modèle</target>
+      </trans-unit>
+      <trans-unit id="150" resname="ex10_added">
+        <source>Theme “ajar” declared. Available themes: {1}</source>
+        <target>Thème « ajar » déclaré. Thèmes disponibles : {1}</target>
+      </trans-unit>
+      <trans-unit id="151" resname="ex10_tpl_title">
+        <source>From a template</source>
+        <target>Depuis un modèle</target>
+      </trans-unit>
+      <trans-unit id="152" resname="ex10_tpl_text">
+        <source>Settings read back from demo_modele.json</source>
+        <target>Réglages relus depuis demo_modele.json</target>
+      </trans-unit>
+      <trans-unit id="153" resname="ex10_written">
+        <source>Template written: {1}</source>
+        <target>Modèle écrit : {1}</target>
+      </trans-unit>
+      <trans-unit id="154" resname="ex10_theme_title">
+        <source>ajar theme</source>
+        <target>Thème ajar</target>
+      </trans-unit>
+      <trans-unit id="155" resname="ex10_theme_text">
+        <source>Declared once with TipThemes.me.add()</source>
+        <target>Déclaré une fois avec TipThemes.me.add()</target>
+      </trans-unit>
+      <trans-unit id="156" resname="ex10_missing">
+        <source>Template not found: first click “Export a JSON template”.</source>
+        <target>Modèle introuvable : cliquez d'abord « Exporter un modèle JSON ».</target>
+      </trans-unit>
+      <trans-unit id="157" resname="ex11_old_tip">
+        <source>Written with the 1.8 API</source>
+        <target>Écrit avec l'API 1.8</target>
+      </trans-unit>
+      <trans-unit id="158" resname="ex11_new_tip">
+        <source>Written with the 2.0 API</source>
+        <target>Écrit avec l'API 2.0</target>
+      </trans-unit>
+      <trans-unit id="159" resname="st_window">
+        <source>AJUI_Tip SelfTest</source>
+        <target>AJUI_Tip SelfTest</target>
+      </trans-unit>
+      <trans-unit id="160" resname="st_title">
+        <source>AJUI_Tip — automatic test</source>
+        <target>AJUI_Tip — test automatique</target>
+      </trans-unit>
+      <trans-unit id="161" resname="st_target">
+        <source>Target</source>
+        <target>Cible</target>
+      </trans-unit>
+      <trans-unit id="162" resname="st_target2">
+        <source>Second target</source>
+        <target>Deuxième cible</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

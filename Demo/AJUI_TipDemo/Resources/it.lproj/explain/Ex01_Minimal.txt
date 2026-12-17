@@ -1,0 +1,14 @@
+COSA MOSTRA QUESTO ESEMPIO
+Il suggerimento più semplice: un oggetto bersaglio, un testo. Nient'altro da impostare.
+
+IL CODICE (metodo formulario)
+  On Load :          Form.tip:=cs.AJUI_Tip.Tip.new("btnSave"; "Salva la scheda (Cmd+S)")
+  On Mouse Enter :   Form.tip.show()
+  On Mouse Leave :   Form.tip.hide()
+Il pulsante «Mostra / nascondi» esegue Form.tip.toggle().
+
+DA RICORDARE
+- Il formulario deve contenere un oggetto sottoformulario chiamato AJUI_Tip_sf (invisibile, formulario dettaglio «AJUI_Tip_container»). Mettilo nella pagina 1, in primo piano (ultimo oggetto): i suggerimenti vengono creati allo stesso livello e appaiono così davanti agli altri oggetti. È l'unico prerequisito. Copialo da questo formulario.
+- Crea il suggerimento una volta (On Load) e conservalo in Form: show() e hide() sono poi immediati.
+- Le classi del componente sono nello spazio dei nomi cs.AJUI_Tip (cs.AJUI_Tip.Tip, TipGroup, TipTour, TipThemes).
+- Senza impostazioni, il suggerimento ha l'aspetto di AJUI_Tip 1.8 (giallo, testo grigio, Arial 11).

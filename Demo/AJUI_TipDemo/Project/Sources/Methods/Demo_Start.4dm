@@ -4,5 +4,7 @@
 // Licence : MIT (voir le fichier « license » à la racine du dépôt)
 // ----------------------------------------------------
 // point d'entrée de la démo : la fenêtre de lancement des exemples
+// anglais par défaut ; le sélecteur de langue du lanceur change ensuite la langue de la session
+SET DATABASE LOCALIZATION("en")
 Demo_seed()
 Demo_open("Demo")

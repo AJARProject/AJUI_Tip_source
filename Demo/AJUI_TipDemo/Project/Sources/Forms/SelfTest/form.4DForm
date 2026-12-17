@@ -2,7 +2,7 @@
 	"destination": "detailScreen",
 	"width": 640,
 	"height": 420,
-	"windowTitle": "AJUI_Tip SelfTest",
+	"windowTitle": ":xliff:st_window",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
 	"events": [
@@ -23,7 +23,7 @@
 					"top": 14,
 					"width": 600,
 					"height": 24,
-					"text": "AJUI_Tip — test automatique",
+					"text": ":xliff:st_title",
 					"fontSize": 18,
 					"fontFamily": "Helvetica Neue",
 					"fontWeight": "bold"
@@ -34,7 +34,7 @@
 					"top": 120,
 					"width": 120,
 					"height": 26,
-					"text": "Cible",
+					"text": ":xliff:st_target",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -48,7 +48,7 @@
 					"top": 120,
 					"width": 140,
 					"height": 26,
-					"text": "Deuxième cible",
+					"text": ":xliff:st_target2",
 					"events": [
 						"onClick",
 						"onMouseEnter",

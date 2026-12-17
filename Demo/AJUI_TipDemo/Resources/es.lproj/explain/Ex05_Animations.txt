@@ -1,0 +1,12 @@
+QUÉ MUESTRA ESTE EJEMPLO
+Fundido de entrada y de salida, parpadeo, salto y aviso que desaparece solo.
+
+EL CÓDIGO
+  .fade(True; True; 400; 400)      // entrada, salida, duraciones en ms
+  .blink(3; 300)                   // 3 parpadeos de 300 ms
+  .jump(3; 8; 250)                 // 3 saltos de 8 puntos, 250 ms cada uno
+  .showFor(2000)                   // = duration(2000).show()
+
+PARA RECORDAR
+- En 1.8, cada animación lanzaba un worker (CALL WORKER + DELAY PROCESS + CALL FORM). En 2.0, es el temporizador del subformulario del aviso (SET TIMER): nada se ejecuta cuando el aviso está inmóvil.
+- Un aviso ocultado durante un fundido de salida se oculta realmente al final del fundido (el manejador on("hide") se llama en ese momento).

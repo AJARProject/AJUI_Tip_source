@@ -15,7 +15,7 @@ For each ($field; ["email"; "age"; "zip"])
 	End if 
 End for each 
 If (OB Is empty($errors))
-	Form.status:="Formulaire valide."
+	Form.status:=Demo_tr("ex07_valid")
 Else 
-	Form.status:=String(OB Keys($errors).length)+" erreur(s)."
+	Form.status:=Demo_tr("ex07_errors"; String(OB Keys($errors).length))
 End if 

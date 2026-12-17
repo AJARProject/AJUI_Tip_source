@@ -2,7 +2,7 @@
 	"destination": "detailScreen",
 	"width": 800,
 	"height": 620,
-	"windowTitle": "AJUI_Tip - 1. Minimal : une bulle en 2 lignes",
+	"windowTitle": ":xliff:ex01_window",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
 	"events": [
@@ -29,7 +29,7 @@
 					"top": 110,
 					"width": 160,
 					"height": 26,
-					"text": "Enregistrer",
+					"text": ":xliff:ex01_save",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -43,7 +43,7 @@
 					"top": 110,
 					"width": 160,
 					"height": 26,
-					"text": "Afficher / cacher",
+					"text": ":xliff:ex01_toggle",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -58,7 +58,7 @@
 					"top": 12,
 					"width": 760,
 					"height": 26,
-					"text": "1. Minimal : une bulle en 2 lignes",
+					"text": ":xliff:ex01_title",
 					"fontSize": 18,
 					"fontFamily": "Helvetica Neue",
 					"fontWeight": "bold"
@@ -69,7 +69,7 @@
 					"top": 38,
 					"width": 760,
 					"height": 20,
-					"text": "Survolez ou cliquez le bouton. Une ligne pour créer, une ligne pour afficher.",
+					"text": ":xliff:ex01_sub",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue",
 					"stroke": "#555555"
@@ -84,10 +84,10 @@
 					"enterable": false,
 					"scrollbarVertical": "automatic",
 					"fontFamily": "Menlo",
-					"fontSize": 11,
-					"fill": "#F6F7F9",
+					"fontSize": 12,
+					"fill": "#000000",
 					"borderStyle": "solid",
-					"stroke": "#333333",
+					"stroke": "#FFFFFF",
 					"multiline": "yes",
 					"wordwrap": "normal",
 					"focusable": false
@@ -98,7 +98,7 @@
 					"top": 580,
 					"width": 90,
 					"height": 26,
-					"text": "Fermer",
+					"text": ":xliff:common_close",
 					"events": [
 						"onClick",
 						"onMouseEnter",

@@ -1,0 +1,19 @@
+COSA MOSTRA QUESTO ESEMPIO
+Un suggerimento che segue il mouse riga per riga in una listbox ORDA, con un testo costruito dall'entità.
+
+IL CODICE
+  On Load :        Form.products:=ds.Product.all().orderBy("name")
+                   Form.tip:=cs.AJUI_Tip.Tip.new({name: "row"; theme: "light"; position: "right-middle"; maxWidth: 150})   // suggerimento a destra della listbox
+  On Mouse Move :  Ex06_hover(Num(FORM Event.row))   // riga sotto il mouse, fornita dall'evento
+     LISTBOX GET CELL COORDINATES(*; "lb"; 4; $row; $l; $t; $r; $b)
+     $r:=bordo destro della listbox (OBJECT GET COORDINATES)
+     Form.tip.at($l; $t; $r; $b).configure({text: Form.products[$row-1].tipText()}).show()
+  Classe ProductEntity: Function tipText() restituisce il testo ricco (nome, prezzo, scorte a colori).
+  Classe ProductSelection: Function lowStock() (pulsante «Scorte basse»).
+
+DA RICORDARE
+- at(left; top; right; bottom) punta a un rettangolo invece che a un oggetto: cella, zona di un'immagine, punto di un grafico.
+- Un solo suggerimento per tutto l'elenco: si cambiano il suo testo e il suo bersaglio. Il rendering è in cache per contenuto: tornare su una riga già vista non ridisegna nulla.
+- Il testo proviene dal modello (ORDA): la stessa funzione serve in un altro formulario, un'e-mail o un export.
+- Ridisegna solo se la riga cambia (Form.row): On Mouse Move arriva molto spesso.
+- I dati dei prodotti visualizzati sono tradotti con Demo_tr(): ProductEntity.displayName / displayCategory / displayDescription.

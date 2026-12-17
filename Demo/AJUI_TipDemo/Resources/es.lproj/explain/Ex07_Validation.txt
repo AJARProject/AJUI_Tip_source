@@ -1,0 +1,12 @@
+QUÉ MUESTRA ESTE EJEMPLO
+Mensajes de error junto a los campos incorrectos, que desaparecen en cuanto se corrige el campo.
+
+EL CÓDIGO
+  Form.errors:=cs.AJUI_Tip.TipGroup.new([{target: "email"}; {target: "age"}; {target: "zip"}]; {theme: "error"; position: "right"; maxWidth: 260})
+  Botón Validar:    $errors:=Ex07_check(Form)       // reglas puras, comprobables sin formulario
+                    Form.errors.find("email").configure({text: $errors.email}).show()
+  On Data Change :  Form.errors.find($e.objectName).hide()
+
+PARA RECORDAR
+- TipGroup agrupa avisos que comparten ajustes (2.º parámetro), find(destino) recupera un aviso.
+- Separe las reglas (Ex07_check devuelve {campo: mensaje}) de la visualización: puede probarlas con pruebas unitarias.

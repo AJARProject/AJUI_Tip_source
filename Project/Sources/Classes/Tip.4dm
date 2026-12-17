@@ -334,7 +334,7 @@ Function show() : cs.Tip
 	If ($ph="")
 		This._state.lastError:="placeholder"
 		throw({componentSignature: "AJTP"; errCode: 1; deferred: True; \
-			message: "AJUI_Tip : le formulaire doit contenir un objet sous-formulaire nommé « {name} » (page 1, au premier plan)."; name: This._state.placeholder})
+			message: Choose(Localized string("ajui_tip_placeholder_missing")#""; Localized string("ajui_tip_placeholder_missing"); "AJUI_Tip: the form must contain a subform object named “{name}” (page 1, in front)."); name: This._state.placeholder})
 		return This
 	End if 
 	$name:=This.objectName

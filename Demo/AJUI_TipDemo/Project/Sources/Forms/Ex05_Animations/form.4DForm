@@ -2,7 +2,7 @@
 	"destination": "detailScreen",
 	"width": 800,
 	"height": 620,
-	"windowTitle": "AJUI_Tip - 5. Animations : fondu, clignotement, saut, durée",
+	"windowTitle": ":xliff:ex05_window",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
 	"events": [
@@ -29,7 +29,7 @@
 					"top": 100,
 					"width": 150,
 					"height": 26,
-					"text": "Fondu",
+					"text": ":xliff:ex05_fade",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -44,7 +44,7 @@
 					"top": 100,
 					"width": 150,
 					"height": 26,
-					"text": "Clignote x3",
+					"text": ":xliff:ex05_blink",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -59,7 +59,7 @@
 					"top": 100,
 					"width": 150,
 					"height": 26,
-					"text": "Saute x3",
+					"text": ":xliff:ex05_jump",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -74,7 +74,7 @@
 					"top": 100,
 					"width": 150,
 					"height": 26,
-					"text": "2 secondes",
+					"text": ":xliff:ex05_for",
 					"events": [
 						"onClick",
 						"onMouseEnter",
@@ -89,7 +89,7 @@
 					"top": 12,
 					"width": 760,
 					"height": 26,
-					"text": "5. Animations : fondu, clignotement, saut, durée",
+					"text": ":xliff:ex05_title",
 					"fontSize": 18,
 					"fontFamily": "Helvetica Neue",
 					"fontWeight": "bold"
@@ -100,7 +100,7 @@
 					"top": 38,
 					"width": 760,
 					"height": 20,
-					"text": "Les animations tournent dans le minuteur du sous-formulaire : aucun process, aucun DELAY PROCESS.",
+					"text": ":xliff:ex05_sub",
 					"fontSize": 12,
 					"fontFamily": "Helvetica Neue",
 					"stroke": "#555555"
@@ -115,10 +115,10 @@
 					"enterable": false,
 					"scrollbarVertical": "automatic",
 					"fontFamily": "Menlo",
-					"fontSize": 11,
-					"fill": "#F6F7F9",
+					"fontSize": 12,
+					"fill": "#000000",
 					"borderStyle": "solid",
-					"stroke": "#333333",
+					"stroke": "#FFFFFF",
 					"multiline": "yes",
 					"wordwrap": "normal",
 					"focusable": false
@@ -129,7 +129,7 @@
 					"top": 580,
 					"width": 90,
 					"height": 26,
-					"text": "Fermer",
+					"text": ":xliff:common_close",
 					"events": [
 						"onClick",
 						"onMouseEnter",

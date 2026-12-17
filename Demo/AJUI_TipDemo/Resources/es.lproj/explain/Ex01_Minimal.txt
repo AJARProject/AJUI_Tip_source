@@ -1,0 +1,14 @@
+QUÉ MUESTRA ESTE EJEMPLO
+El aviso más simple: un objeto de destino, un texto. Nada más que ajustar.
+
+EL CÓDIGO (método de formulario)
+  On Load :          Form.tip:=cs.AJUI_Tip.Tip.new("btnSave"; "Guarda la ficha (Cmd+S)")
+  On Mouse Enter :   Form.tip.show()
+  On Mouse Leave :   Form.tip.hide()
+El botón «Mostrar / ocultar» ejecuta Form.tip.toggle().
+
+PARA RECORDAR
+- El formulario debe contener un objeto subformulario llamado AJUI_Tip_sf (invisible, formulario detallado «AJUI_Tip_container»). Colóquelo en la página 1, en primer plano (último objeto): los avisos se crean en el mismo nivel y aparecen así delante de los demás objetos. Es el único requisito. Cópielo desde este formulario.
+- Cree el aviso una vez (On Load) y guárdelo en Form: show() y hide() son después inmediatos.
+- Las clases del componente están en el espacio de nombres cs.AJUI_Tip (cs.AJUI_Tip.Tip, TipGroup, TipTour, TipThemes).
+- Sin ajustes, el aviso tiene el aspecto de AJUI_Tip 1.8 (amarillo, texto gris, Arial 11).

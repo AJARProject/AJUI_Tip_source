@@ -1,0 +1,12 @@
+WAS DIESES BEISPIEL ZEIGT
+Die 12 Positionen rund um das Ziel und das automatische Ausweichen, wenn der Platz fehlt.
+
+DER CODE
+  Form.tip.configure({text: "..."; position: "top-left"; autoPosition: Form.auto}).show()
+  Akzeptierte Kurzformen: "top", "bottom", "left", "right" (= top-center, bottom-center, left-middle, right-middle).
+
+ZU BEACHTEN
+- Der erste Teil sagt, auf welcher Seite der Tipp steht (top, bottom, left, right), der zweite, wie er am Ziel ausgerichtet ist.
+- Der Pfeil folgt der Ausrichtung, wie in 1.8: top-left setzt den Pfeil links, top-right rechts. Manuelle Einstellung: arrowStyle({position: "center"; offset: 10; curved: True}).
+- targetMargin(n) entfernt den Tipp vom Ziel; targetOffset(n) verschiebt ihn entlang der Kante.
+- autoPosition(True): Verlässt der Tipp das Fenster, probiert AJUI_Tip die anderen Ausrichtungen derselben Seite, dann die gegenüberliegende Seite. Fahren Sie mit und ohne aktiviertes Kontrollkästchen über „Linker Rand“.

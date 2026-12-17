@@ -1,0 +1,12 @@
+WHAT THIS EXAMPLE SHOWS
+Code written for AJUI_Tip 1.8 works without change, next to 2.0 code.
+
+THE CODE
+  1.8 :  Form.old:=New AJUI_Tip
+         Form.old.TargetName("old") ; Form.old.TextLabel("...") ; Form.old.TipPosition("bottom-center") ; Form.old.Show()
+  2.0 :  Form.new:=cs.AJUI_Tip.Tip.new({target: "new"; text: "..."; position: "bottom"}).show()
+
+KEY POINTS
+- New AJUI_Tip now returns a cs.AJUI_Tip.TipLegacy object: the 54 functions of 1.8 (TipName, TextLabel, BackgroundColor, Show, Hide, Export...) still exist, with the same names. The underlying 2.0 tip is in .tip.
+- AJUI_Tip returns the cs.Tip class: cs.Tip.new() and its lowercase 1.8 functions (name, position, padding...) still exist.
+- Visible differences: the close box is at the top right; the host method AJUI_Tip_getSubFormSize is no longer created (see README, "Changes").

@@ -1,0 +1,18 @@
+CE QUE MONTRE L'EXEMPLE
+Une bulle qui suit la souris ligne par ligne dans une listbox ORDA, avec un texte construit par l'entité.
+
+LE CODE
+  On Load :        Form.products:=ds.Product.all().orderBy("name")
+                   Form.tip:=cs.AJUI_Tip.Tip.new({name: "row"; theme: "light"; position: "right-middle"; maxWidth: 150})   // bulle à droite de la listbox
+  On Mouse Move :  Ex06_hover(Num(FORM Event.row))   // ligne sous la souris, fournie par l'événement
+     LISTBOX GET CELL COORDINATES(*; "lb"; 4; $row; $l; $t; $r; $b)
+     $r:=bord droit de la listbox (OBJECT GET COORDINATES)
+     Form.tip.at($l; $t; $r; $b).configure({text: Form.products[$row-1].tipText()}).show()
+  Classe ProductEntity : Function tipText() renvoie le texte riche (nom, prix, stock en couleur).
+  Classe ProductSelection : Function lowStock() (bouton « Stock faible »).
+
+À RETENIR
+- at(left; top; right; bottom) vise un rectangle au lieu d'un objet : cellule, zone d'une image, point d'un graphique.
+- Une seule bulle pour toute la liste : on change son texte et sa cible. Le rendu est mis en cache par contenu : repasser sur une ligne déjà vue ne redessine rien.
+- Le texte vient du modèle (ORDA) : la même fonction sert dans un autre formulaire, un e-mail ou un export.
+- Ne redessinez que si la ligne change (Form.row) : On Mouse Move arrive très souvent.

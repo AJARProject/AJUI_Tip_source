@@ -1,0 +1,19 @@
+QUÉ MUESTRA ESTE EJEMPLO
+Un aviso que sigue al ratón fila por fila en una listbox ORDA, con un texto construido por la entidad.
+
+EL CÓDIGO
+  On Load :        Form.products:=ds.Product.all().orderBy("name")
+                   Form.tip:=cs.AJUI_Tip.Tip.new({name: "row"; theme: "light"; position: "right-middle"; maxWidth: 150})   // aviso a la derecha de la listbox
+  On Mouse Move :  Ex06_hover(Num(FORM Event.row))   // fila bajo el ratón, dada por el evento
+     LISTBOX GET CELL COORDINATES(*; "lb"; 4; $row; $l; $t; $r; $b)
+     $r:=borde derecho de la listbox (OBJECT GET COORDINATES)
+     Form.tip.at($l; $t; $r; $b).configure({text: Form.products[$row-1].tipText()}).show()
+  Clase ProductEntity: Function tipText() devuelve el texto enriquecido (nombre, precio, stock en color).
+  Clase ProductSelection: Function lowStock() (botón «Stock bajo»).
+
+PARA RECORDAR
+- at(left; top; right; bottom) apunta a un rectángulo en lugar de a un objeto: celda, zona de una imagen, punto de un gráfico.
+- Un solo aviso para toda la lista: se cambian su texto y su destino. El renderizado se guarda en caché por contenido: volver a una fila ya vista no redibuja nada.
+- El texto proviene del modelo (ORDA): la misma función sirve en otro formulario, un correo o una exportación.
+- Redibuje solo si la fila cambia (Form.row): On Mouse Move llega muy a menudo.
+- Los datos de productos mostrados se traducen con Demo_tr(): ProductEntity.displayName / displayCategory / displayDescription.

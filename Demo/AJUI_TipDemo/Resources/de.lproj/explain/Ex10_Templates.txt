@@ -1,0 +1,13 @@
+WAS DIESES BEISPIEL ZEIGT
+Zwei Wege, einen Stil einmal für die ganze Anwendung festzulegen: ein eigenes Thema und eine JSON-Vorlage.
+
+DER CODE
+  cs.AJUI_Tip.TipThemes.me.add("ajar"; {background: "#003B5C"; border: "#00A3E0"; borderSize: 2; color: "#FFFFFF"; radius: 4; shadow: True})
+  cs.AJUI_Tip.Tip.new({target: "..."; text: "..."; theme: "ajar"})
+  $tip.export("demo_modele"; $folderPath)                       // schreibt demo_modele.json (Format 1.8)
+  cs.AJUI_Tip.Tip.new({templateName: "demo_modele"; templatePath: $folderPath})   // liest sie zurück; failImport = True, wenn sie fehlt
+
+ZU BEACHTEN
+- Ohne templatePath werden Vorlagen in Resources/AJUI_Tip_Templates der Host-Anwendung gelesen und geschrieben (1.8-Regeln, einschließlich des Präfixes „#“ und eines Unterordners pro Vorlage).
+- AJUI_Tip_loadTemplates lädt alle Vorlagen eines Ordners auf einmal.
+- Themen leben so lange wie der Prozess (Prozess-Singleton): Deklarieren Sie sie beim Start jedes Oberflächenprozesses.
