@@ -12,7 +12,7 @@ Case of
 		Form.row:=0
 		Form.tip:=cs.AJUI_Tip.Tip.new({name: "row"; theme: "light"; position: "right-middle"; maxWidth: 260; autoPosition: True})
 	: (($e.code=On Mouse Move) && ($e.objectName="lb"))
-		Ex06_hover()
+		Ex06_hover(Num($e.row))  // ligne sous la souris, donnée par l'événement On Mouse Move
 	: (($e.code=On Mouse Leave) && ($e.objectName="lb"))
 		Form.row:=0
 		Form.tip.hide()

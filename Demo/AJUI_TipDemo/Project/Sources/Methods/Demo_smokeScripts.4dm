@@ -32,7 +32,8 @@ $s.Ex06_ListboxORDA:=[\
 	{name: "8 produits ORDA"; do: Formula(Form.row:=0); check: Formula(Form.products.length=8)}; \
 	{name: "survol ligne 2"; do: Formula(Ex06_hover(2)); check: Formula(Form.tip.isVisible & (Position(Form.products[1].name; Form.tip.text.value)>0) & (Form.tip._state.rect.top>70))}; \
 	{name: "survol ligne 4 (même bulle)"; do: Formula(Ex06_hover(4)); check: Formula(Form.tip.isVisible & (Position(Form.products[3].name; Form.tip.text.value)>0))}; \
-	{name: "stock faible (ProductSelection.lowStock)"; do: Formula(Form.products:=ds.Product.all().lowStock()); check: Formula(Form.products.length=4)}]
+	{name: "stock faible (ProductSelection.lowStock)"; do: Formula(Form.products:=ds.Product.all().lowStock()); check: Formula(Form.products.length=4)}; \
+	{name: "survol hors ligne (en-tête, ligne 0)"; do: Formula(Ex06_hover(0)); check: Formula((Form.row=0) & Not(Form.tip.isVisible))}]
 $s.Ex07_Validation:=[\
 	{name: "3 erreurs"; do: Formula(Ex07_check_set("x"; "200"; "0123")); check: Formula(Form.errors.find("email").isVisible & Form.errors.find("age").isVisible & Form.errors.find("zip").isVisible)}; \
 	{name: "email corrigé -> bulle cachée"; do: Formula(Ex07_check_set("nom@domaine.ch"; "200"; "0123")); check: Formula(Not(Form.errors.find("email").isVisible) & Form.errors.find("age").isVisible)}; \

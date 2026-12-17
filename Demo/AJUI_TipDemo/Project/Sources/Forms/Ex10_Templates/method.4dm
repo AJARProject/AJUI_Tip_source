@@ -11,7 +11,9 @@ Case of
 	: (($e.code=On Mouse Enter) && ($e.objectName="useTheme"))
 		Form.t1:=cs.AJUI_Tip.Tip.new({target: "useTheme"; title: "Thème ajar"; text: "Déclaré une fois avec TipThemes.me.add()"; theme: "ajar"; position: "bottom"}).show()
 	: (($e.code=On Mouse Leave) && ($e.objectName="useTheme"))
-		Form.t1.hide()
+		If (Form.t1#Null)
+			Form.t1.hide()
+		End if 
 	: (($e.code=On Mouse Enter) && ($e.objectName="load"))
 		Form.t2:=cs.AJUI_Tip.Tip.new({templateName: "demo_modele"; templatePath: Form.templateFolder})
 		If (Form.t2.failImport)

@@ -3,15 +3,15 @@
 // AJUI_Tip 2.0 pour 4D 21 R4 (projet d'exemples) : Grok Bot (Codesky), sous la supervision de Maurice Inzirillo — 17.12.2026
 // Licence : MIT (voir le fichier « license » à la racine du dépôt)
 // ----------------------------------------------------
-#DECLARE($forceRow : Integer)
-// exemple 6 : bulle sur la ligne survolée de la listbox ORDA ($forceRow : pour le test automatique)
-var $col; $row; $l; $t; $r; $b : Integer
+#DECLARE($row : Integer)
+// exemple 6 : bulle sur la ligne survolée de la listbox ORDA.
+// $row vient de FORM Event.row, fourni par l'événement On Mouse Move de la listbox
+// (doc FormObjects/listbox_overview.md, « Additional Properties » : On Mouse Move renvoie area, column, row).
+// L'ancienne version lisait les variables système MouseX/MouseY dans cette méthode projet :
+// erreur 7 « Il manque un argument de type numérique » (elles ne sont renseignées que dans une méthode objet
+// ou une méthode installée par ON EVENT CALL : doc Concepts/variables.md, commands-legacy/on-event-call.md).
+var $l; $t; $r; $b : Integer
 var $p : cs.ProductEntity
-If (Count parameters>=1)
-	$row:=$forceRow
-Else 
-	LISTBOX GET CELL POSITION(*; "lb"; MouseX; MouseY; $col; $row)
-End if 
 If ($row=Form.row)
 	return   // même ligne : rien à faire
 End if 
