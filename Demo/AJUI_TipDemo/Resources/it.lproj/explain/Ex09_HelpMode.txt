@@ -1,0 +1,10 @@
+COSA MOSTRA QUESTO ESEMPIO
+Una «modalità aiuto»: un pulsante mostra tutti i suggerimenti di aiuto della schermata, un secondo clic li nasconde.
+
+IL CODICE
+  Form.help:=cs.AJUI_Tip.TipGroup.new([{target: "name"; text: "..."}; {target: "iban"; text: "..."}; ...]; {theme: "info"; position: "right"; maxWidth: 240; fade: True})
+  Pulsante ?:  Form.help.toggle()      // anche: showAll(), hideAll(), theme("dark"), add(...)
+
+DA RICORDARE
+- fade: True = dissolvenza di 250 ms in entrata e in uscita (fade: 500 per 500 ms).
+- Ogni suggerimento ha il proprio oggetto nel formulario: sono indipendenti (posizioni, testi, animazioni).

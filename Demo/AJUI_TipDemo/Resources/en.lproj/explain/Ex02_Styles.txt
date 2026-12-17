@@ -1,0 +1,12 @@
+WHAT THIS EXAMPLE SHOWS
+Eight built-in themes (classic = 1.8 look, light, dark, info, success, warning, error, modern) and a custom style.
+
+THE CODE
+  cs.AJUI_Tip.Tip.new({target: "th_dark"; title: "Theme dark"; text: "..."; theme: "dark"; position: "bottom"})
+  cs.AJUI_Tip.Tip.new("th_custom"; "...").style({background: "#5B2C83"; color: "white"; font: "Georgia"; fontSize: 14; radius: 12; shadow: True; arrowCurved: True})
+
+KEY POINTS
+- Configuration is done by object: a single call instead of ten setters.
+- style() accepts "flat" keys: background, backgroundOpacity, border, borderSize, borderOpacity, radius, color, font, fontSize, textOpacity, align, padding, shadow, shadowOffset, maxWidth, maxHeight, arrowWidth, arrowHeight, arrowCurved, linkColor, opacity.
+- Functions return the tip: they can be chained (.style(...).position("right").show()).
+- A default theme for the whole application: cs.AJUI_Tip.TipThemes.me.setDefault("light") (when the process starts).

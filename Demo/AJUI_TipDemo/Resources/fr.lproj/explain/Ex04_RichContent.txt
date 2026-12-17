@@ -1,0 +1,14 @@
+CE QUE MONTRE L'EXEMPLE
+Ce qu'on peut mettre dans une bulle : un titre, du texte riche, une icône, une largeur maximale, une case de fermeture et des boutons d'action.
+
+LE CODE
+  {title: "Texte riche"; text: "Du <b>gras</b>, de l'<i>italique</i>,<br>et de la <span style="color:#D64545">couleur</span>."}
+  {icon: $picture; maxWidth: 220; text: "Un texte long..."}
+  {closeBox: True; actions: [{id: "cancel"; label: "Annuler"; align: "left"}; {id: "ok"; label: "Supprimer"; align: "right"; primary: True}]}
+  Form.act.on("action"; Formula(Ex04_onAction($1; $2)))   // $1 = id de l'action, $2 = la bulle
+  Form.act.on("close"; Formula(...))                      // clic sur la case de fermeture
+
+À RETENIR
+- Balises acceptées : <b> <i> <u> <br> <span style="color:...;font-size:..;font-weight:..;font-style:..">, et le texte stylé 4D (<SPAN STYLE=...>). Un texte mal formé est affiché tel quel, sans erreur.
+- maxWidth coupe les lignes à la largeur voulue (en points). Sans maxWidth, une ligne = un retour chariot.
+- Les clics (case, actions) arrivent dans le contexte du formulaire (CALL FORM) : Form, OBJECT SET..., etc. fonctionnent dans vos gestionnaires.

@@ -1,0 +1,14 @@
+WHAT THIS EXAMPLE SHOWS
+The simplest tip: a target object, a text. Nothing else to set.
+
+THE CODE (form method)
+  On Load :          Form.tip:=cs.AJUI_Tip.Tip.new("btnSave"; "Saves the record (Cmd+S)")
+  On Mouse Enter :   Form.tip.show()
+  On Mouse Leave :   Form.tip.hide()
+The "Show / hide" button calls Form.tip.toggle().
+
+KEY POINTS
+- The form must contain a subform object named AJUI_Tip_sf (invisible, detail form "AJUI_Tip_container"). Place it on page 1, in front (last object): tips are created at the same level and thus appear in front of the other objects. This is the only prerequisite. Copy it from this form.
+- Create the tip once (On Load) and keep it in Form: show() and hide() are then immediate.
+- The component classes are in the cs.AJUI_Tip namespace (cs.AJUI_Tip.Tip, TipGroup, TipTour, TipThemes).
+- Without any setting, the tip looks like AJUI_Tip 1.8 (yellow, gray text, Arial 11).

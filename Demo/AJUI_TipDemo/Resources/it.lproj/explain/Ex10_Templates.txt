@@ -1,0 +1,13 @@
+COSA MOSTRA QUESTO ESEMPIO
+Due modi per definire uno stile una volta per tutta l'applicazione: un tema personalizzato e un modello JSON.
+
+IL CODICE
+  cs.AJUI_Tip.TipThemes.me.add("ajar"; {background: "#003B5C"; border: "#00A3E0"; borderSize: 2; color: "#FFFFFF"; radius: 4; shadow: True})
+  cs.AJUI_Tip.Tip.new({target: "..."; text: "..."; theme: "ajar"})
+  $tip.export("demo_modele"; $folderPath)                       // scrive demo_modele.json (formato 1.8)
+  cs.AJUI_Tip.Tip.new({templateName: "demo_modele"; templatePath: $folderPath})   // lo rilegge; failImport = True se manca
+
+DA RICORDARE
+- Senza templatePath, i modelli vengono letti e scritti in Resources/AJUI_Tip_Templates dell'applicazione host (regole 1.8, compreso il prefisso "#" e una sottocartella per modello).
+- AJUI_Tip_loadTemplates carica tutti i modelli di una cartella in una volta.
+- I temi vivono per la durata del processo (singleton di processo): dichiarali all'avvio di ogni processo di interfaccia.

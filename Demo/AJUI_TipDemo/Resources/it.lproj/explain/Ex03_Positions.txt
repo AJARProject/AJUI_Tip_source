@@ -1,0 +1,12 @@
+COSA MOSTRA QUESTO ESEMPIO
+Le 12 posizioni intorno al bersaglio e il ripiego automatico quando manca lo spazio.
+
+IL CODICE
+  Form.tip.configure({text: "..."; position: "top-left"; autoPosition: Form.auto}).show()
+  Scorciatoie accettate: "top", "bottom", "left", "right" (= top-center, bottom-center, left-middle, right-middle).
+
+DA RICORDARE
+- La prima parte dice su quale lato si trova il suggerimento (top, bottom, left, right), la seconda come si allinea al bersaglio.
+- La freccia segue l'allineamento, come nella 1.8: top-left mette la freccia a sinistra, top-right a destra. Per impostarla a mano: arrowStyle({position: "center"; offset: 10; curved: True}).
+- targetMargin(n) allontana il suggerimento dal bersaglio; targetOffset(n) lo sposta lungo il bordo.
+- autoPosition(True): se il suggerimento esce dalla finestra, AJUI_Tip prova gli altri allineamenti dello stesso lato, poi il lato opposto. Passa sopra «Bordo sinistro» con e senza la casella selezionata.

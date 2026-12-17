@@ -1,0 +1,19 @@
+WHAT THIS EXAMPLE SHOWS
+A tip that follows the mouse row by row in an ORDA listbox, with a text built by the entity.
+
+THE CODE
+  On Load :        Form.products:=ds.Product.all().orderBy("name")
+                   Form.tip:=cs.AJUI_Tip.Tip.new({name: "row"; theme: "light"; position: "right-middle"; maxWidth: 150})   // tip to the right of the listbox
+  On Mouse Move :  Ex06_hover(Num(FORM Event.row))   // row under the mouse, given by the event
+     LISTBOX GET CELL COORDINATES(*; "lb"; 4; $row; $l; $t; $r; $b)
+     $r:=right edge of the listbox (OBJECT GET COORDINATES)
+     Form.tip.at($l; $t; $r; $b).configure({text: Form.products[$row-1].tipText()}).show()
+  ProductEntity class: Function tipText() returns the rich text (name, price, stock in color).
+  ProductSelection class: Function lowStock() ("Low stock" button).
+
+KEY POINTS
+- at(left; top; right; bottom) targets a rectangle instead of an object: a cell, an area of a picture, a point of a chart.
+- A single tip for the whole list: its text and its target are changed. Rendering is cached by content: going back to a row already seen redraws nothing.
+- The text comes from the model (ORDA): the same function can be used in another form, an email or an export.
+- Redraw only if the row changes (Form.row): On Mouse Move arrives very often.
+- The displayed product data is translated with Demo_tr(): ProductEntity.displayName / displayCategory / displayDescription.

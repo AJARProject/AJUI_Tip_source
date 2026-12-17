@@ -1,4 +1,8 @@
 //%attributes = {}
+// ----------------------------------------------------
+// Réécriture 2.0 pour 4D 21 R4 : Grok Bot (Codesky), sous la supervision de Maurice Inzirillo — 17.12.2026
+// Licence : MIT (voir le fichier « license » à la racine du dépôt)
+// ----------------------------------------------------
 
 // ----------------------------------------------------
 // User name (OS): Gary Criblez
@@ -10,7 +14,8 @@
 //
 // Parameters
 // ----------------------------------------------------
-// Copyrights (C) AJAR SA - 2019
+// Copyright (c) 2019-2022 AJAR SA
+// Copyright (c) 2026 Maurice Inzirillo
 
 #DECLARE($param1 : Text)
 

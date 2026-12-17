@@ -1,47 +1,22 @@
 //%attributes = {"invisible":true,"shared":true}
-  // New AJUI_Tip ( { $tip_description } ) -> return $tip_instance
-  //
-  // $tip_description : (object) (optional) description
-  // $tip_instance : (object) (return) tip instance
-  //
-  // Constructor of an AJUI_Tip type object. Return a new instance of AJUI_Tip object.
+// ----------------------------------------------------
+// Historique d'origine (AJAR) :
+// User name (OS): gabriel inzirillo
+// Date and time: 22.01.19, 13:29:32
+// Réécriture 2.0 pour 4D 21 R4 : Grok Bot (Codesky), sous la supervision de Maurice Inzirillo — 17.12.2026
+// Licence : MIT (voir le fichier « license » à la racine du dépôt)
+// ----------------------------------------------------
+// New AJUI_Tip ( { $description } ) -> instance
+//
+// $description : (objet, optionnel) modèle 1.8 {templateName; templatePath} ou configuration 2.0
+// Résultat : instance de TipLegacy (hérite de cs.Tip) avec les fonctions 1.8 à majuscules
+// (TargetName, TipPosition, TextLabel, Show, Hide...).
+//
+// Nouveau code : préférer cs.AJUI_Tip.Tip.new(...).
 
-#DECLARE($param1 : Object) -> $result : Object
+#DECLARE($description : Object) : cs.TipLegacy
 
-If (False)
-	  // ----------------------------------------------------
-	  // User name (OS): gabriel inzirillo
-	  // Date and time: 22.01.19, 13:29:32
-	  // ----------------------------------------------------
-	  // Method: New AJUI_Tip
-	  // Description
-	  // 
-	  //
-	  // ----------------------------------------------------
+If (Count parameters>=1)
+	return cs.TipLegacy.new($description)
 End if 
-
-var $template_obj; $instance_obj : Object
-
-If (Count parameters=1)
-	$template_obj:=$param1
-	If ($template_obj.templatePath=Null)
-		$instance_obj:=AJUI_Tip_templateImport ($template_obj.templateName)
-	Else 
-		$instance_obj:=AJUI_Tip_templateImport ($template_obj.templateName;$template_obj.templatePath)
-	End if 
-	
-	If ($instance_obj.failImport)
-		
-		$instance_obj:=New object
-	End if 
-Else 
-	$instance_obj:=New object
-End if 
-
-AJUI_Tip_init_attributes ($instance_obj)
-AJUI_Tip_init_animation ($instance_obj)
-AJUI_Tip_init_formulas ($instance_obj)
-AJUI_Tip_init_methods ($instance_obj)
-
-
-$result:=$instance_obj
+return cs.TipLegacy.new()

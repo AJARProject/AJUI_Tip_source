@@ -1,0 +1,221 @@
+{
+	"destination": "detailScreen",
+	"width": 800,
+	"height": 620,
+	"windowTitle": ":xliff:ex02_window",
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onClick",
+		"onTimer",
+		"onDataChange",
+		"onSelectionChange",
+		"onMouseMove",
+		"onMouseLeave",
+		"onMouseEnter"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"th_classic": {
+					"type": "button",
+					"left": 40,
+					"top": 100,
+					"width": 100,
+					"height": 26,
+					"text": "classic",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"th_light": {
+					"type": "button",
+					"left": 150,
+					"top": 100,
+					"width": 100,
+					"height": 26,
+					"text": "light",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"th_dark": {
+					"type": "button",
+					"left": 260,
+					"top": 100,
+					"width": 100,
+					"height": 26,
+					"text": "dark",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"th_info": {
+					"type": "button",
+					"left": 370,
+					"top": 100,
+					"width": 100,
+					"height": 26,
+					"text": "info",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"th_success": {
+					"type": "button",
+					"left": 40,
+					"top": 200,
+					"width": 100,
+					"height": 26,
+					"text": "success",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"th_warning": {
+					"type": "button",
+					"left": 150,
+					"top": 200,
+					"width": 100,
+					"height": 26,
+					"text": "warning",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"th_error": {
+					"type": "button",
+					"left": 260,
+					"top": 200,
+					"width": 100,
+					"height": 26,
+					"text": "error",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"th_modern": {
+					"type": "button",
+					"left": 370,
+					"top": 200,
+					"width": 100,
+					"height": 26,
+					"text": "modern",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"th_custom": {
+					"type": "button",
+					"left": 520,
+					"top": 150,
+					"width": 120,
+					"height": 26,
+					"text": ":xliff:ex02_custom",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"h1": {
+					"type": "text",
+					"left": 20,
+					"top": 12,
+					"width": 760,
+					"height": 26,
+					"text": ":xliff:ex02_title",
+					"fontSize": 18,
+					"fontFamily": "Helvetica Neue",
+					"fontWeight": "bold"
+				},
+				"h2": {
+					"type": "text",
+					"left": 20,
+					"top": 38,
+					"width": 760,
+					"height": 20,
+					"text": ":xliff:ex02_sub",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#555555"
+				},
+				"explain": {
+					"type": "input",
+					"left": 20,
+					"top": 380,
+					"width": 760,
+					"height": 190,
+					"dataSource": "Form.explain",
+					"enterable": false,
+					"scrollbarVertical": "automatic",
+					"fontFamily": "Menlo",
+					"fontSize": 12,
+					"fill": "#000000",
+					"borderStyle": "solid",
+					"stroke": "#FFFFFF",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"focusable": false
+				},
+				"close": {
+					"type": "button",
+					"left": 690,
+					"top": 580,
+					"width": 90,
+					"height": 26,
+					"text": ":xliff:common_close",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/close.4dm"
+				},
+				"AJUI_Tip_sf": {
+					"type": "subform",
+					"left": 0,
+					"top": 0,
+					"width": 20,
+					"height": 20,
+					"detailForm": "AJUI_Tip_container",
+					"visibility": "hidden",
+					"focusable": false,
+					"borderStyle": "none"
+				}
+			}
+		}
+	]
+}

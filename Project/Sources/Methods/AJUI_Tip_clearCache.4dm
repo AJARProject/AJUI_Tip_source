@@ -1,24 +1,16 @@
 //%attributes = {"invisible":true,"shared":true}
-  // AJUI_Tip_clearCache 
-  //
-  // This method will clear all references to the current process tip instance in the global <>AJUI_Tip_Storage variable
+// ----------------------------------------------------
+// Historique d'origine (AJAR) :
+// User name (OS): gabriel inzirillo
+// Date and time: 10.07.19, 14:44:28
+// Réécriture 2.0 pour 4D 21 R4 : Grok Bot (Codesky), sous la supervision de Maurice Inzirillo — 17.12.2026
+// Licence : MIT (voir le fichier « license » à la racine du dépôt)
+// ----------------------------------------------------
+// AJUI_Tip_clearCache ( )
+//
+// Cache toutes les bulles visibles du process et vide le cache des polices.
+// En 1.8, cette méthode libérait <>AJUI_Tip_Storage ; en 2.0 aucune bulle cachée n'est retenue,
+// l'appel n'est donc plus nécessaire pour éviter une fuite mémoire.
 
-If (False)
-	  // ----------------------------------------------------
-	  // User name (OS): gabriel inzirillo
-	  // Date and time: 10.07.19, 14:44:28
-	  // ----------------------------------------------------
-	  // Method: AJUI_Tip_clearCache
-	  // Description
-	  // 
-	  //
-	  // ----------------------------------------------------
-End if 
-
-var $uuid : Text
-
-If (AJUI_Tip_instances_uuid#Null) & (<>AJUI_Tip_Storage#Null)
-	For each ($uuid;AJUI_Tip_instances_uuid)
-		OB REMOVE(<>AJUI_Tip_Storage;$uuid)
-	End for each 
-End if 
+cs.TipRegistry.me.hideAll()
+cs.TipFonts.me.clear()

@@ -1,0 +1,14 @@
+WAS DIESES BEISPIEL ZEIGT
+Was man in einen Tipp packen kann: einen Titel, Rich Text, ein Symbol, eine maximale Breite, ein Schließfeld und Aktionsschaltflächen.
+
+DER CODE
+  {title: "Rich Text"; text: "Etwas <b>Fett</b>, etwas <i>Kursiv</i>,<br>und etwas <span style="color:#D64545">Farbe</span>."}
+  {icon: $picture; maxWidth: 220; text: "Ein langer Text..."}
+  {closeBox: True; actions: [{id: "cancel"; label: "Abbrechen"; align: "left"}; {id: "ok"; label: "Löschen"; align: "right"; primary: True}]}
+  Form.act.on("action"; Formula(Ex04_onAction($1; $2)))   // $1 = ID der Aktion, $2 = der Tipp
+  Form.act.on("close"; Formula(...))                      // Klick auf das Schließfeld
+
+ZU BEACHTEN
+- Akzeptierte Tags: <b> <i> <u> <br> <span style="color:...;font-size:..;font-weight:..;font-style:..">, und formatierter 4D-Text (<SPAN STYLE=...>). Fehlerhaft formatierter Text wird unverändert angezeigt, ohne Fehler.
+- maxWidth bricht die Zeilen an der gewünschten Breite um (in Punkten). Ohne maxWidth ist eine Zeile = ein Wagenrücklauf.
+- Klicks (Schließfeld, Aktionen) kommen im Kontext des Formulars an (CALL FORM): Form, OBJECT SET... usw. funktionieren in Ihren Handlern.

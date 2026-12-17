@@ -1,0 +1,12 @@
+WHAT THIS EXAMPLE SHOWS
+The 12 positions around the target, and the automatic fallback when there is not enough room.
+
+THE CODE
+  Form.tip.configure({text: "..."; position: "top-left"; autoPosition: Form.auto}).show()
+  Accepted shortcuts: "top", "bottom", "left", "right" (= top-center, bottom-center, left-middle, right-middle).
+
+KEY POINTS
+- The first part says on which side the tip is (top, bottom, left, right), the second how it aligns with the target.
+- The arrow follows the alignment, as in 1.8: top-left puts the arrow on the left, top-right on the right. To set it manually: arrowStyle({position: "center"; offset: 10; curved: True}).
+- targetMargin(n) moves the tip away from the target; targetOffset(n) shifts it along the edge.
+- autoPosition(True): if the tip goes outside the window, AJUI_Tip tries the other alignments on the same side, then the opposite side. Hover over "Left edge" with and without the box checked.

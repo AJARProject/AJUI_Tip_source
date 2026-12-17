@@ -1,0 +1,12 @@
+COSA MOSTRA QUESTO ESEMPIO
+Dissolvenza in entrata e in uscita, lampeggio, salto e suggerimento che scompare da solo.
+
+IL CODICE
+  .fade(True; True; 400; 400)      // entrata, uscita, durate in ms
+  .blink(3; 300)                   // 3 lampeggi di 300 ms
+  .jump(3; 8; 250)                 // 3 salti di 8 punti, 250 ms ciascuno
+  .showFor(2000)                   // = duration(2000).show()
+
+DA RICORDARE
+- Nella 1.8 ogni animazione avviava un worker (CALL WORKER + DELAY PROCESS + CALL FORM). Nella 2.0 è il timer del sottoformulario del suggerimento (SET TIMER): nulla gira quando il suggerimento è fermo.
+- Un suggerimento nascosto durante una dissolvenza in uscita si nasconde davvero alla fine della dissolvenza (il gestore on("hide") viene chiamato in quel momento).

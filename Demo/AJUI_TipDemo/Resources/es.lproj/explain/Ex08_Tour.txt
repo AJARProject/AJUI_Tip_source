@@ -1,0 +1,14 @@
+QUÉ MUESTRA ESTE EJEMPLO
+Una visita guiada de la pantalla: un aviso pasa de un objeto a otro con «Anterior», «Siguiente», «Finalizar» y el contador.
+
+EL CÓDIGO
+  Form.tour:=cs.AJUI_Tip.TipTour.new([{target: "search"; title: "Buscar"; text: "..."; position: "bottom"}; ...])
+  Form.tour.onStep(Formula(...))   // $1 = número de paso (0..n-1), $2 = el paso
+  Form.tour.onEnd(Formula(...))
+  Form.tour.start()                // también: next(), previous(), goTo(n), stop()
+  Etiquetas: cs.AJUI_Tip.TipTour.new($steps; {labels: {previous: "‹ Back"; next: "Next ›"; done: "Done"; counter: "{n}/{count}"}})
+
+PARA RECORDAR
+- El aviso de la visita tiene el tema modern, una casilla de cierre, autoPosition y maxWidth 260; el 2.º parámetro de new() acepta todos los ajustes de configure().
+- Por defecto, las etiquetas Anterior / Siguiente / Finalizar siguen el idioma de la aplicación (XLIFF del componente, en, fr, de, it, es).
+- Ofrezca la visita la primera vez que se abre una pantalla y después mediante un botón «?».

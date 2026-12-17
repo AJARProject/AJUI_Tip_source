@@ -1,0 +1,173 @@
+{
+	"destination": "detailScreen",
+	"width": 800,
+	"height": 620,
+	"windowTitle": ":xliff:ex10_window",
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onClick",
+		"onTimer",
+		"onDataChange",
+		"onSelectionChange",
+		"onMouseMove",
+		"onMouseLeave",
+		"onMouseEnter"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"addTheme": {
+					"type": "button",
+					"left": 40,
+					"top": 90,
+					"width": 220,
+					"height": 26,
+					"text": ":xliff:ex10_add",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/addTheme.4dm"
+				},
+				"useTheme": {
+					"type": "button",
+					"left": 40,
+					"top": 130,
+					"width": 220,
+					"height": 26,
+					"text": ":xliff:ex10_use",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"export": {
+					"type": "button",
+					"left": 300,
+					"top": 90,
+					"width": 220,
+					"height": 26,
+					"text": ":xliff:ex10_export",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/export.4dm"
+				},
+				"load": {
+					"type": "button",
+					"left": 300,
+					"top": 130,
+					"width": 220,
+					"height": 26,
+					"text": ":xliff:ex10_load",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"status": {
+					"type": "input",
+					"left": 40,
+					"top": 220,
+					"width": 700,
+					"height": 60,
+					"dataSource": "Form.status",
+					"fontSize": 12,
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"multiline": "yes"
+				},
+				"h1": {
+					"type": "text",
+					"left": 20,
+					"top": 12,
+					"width": 760,
+					"height": 26,
+					"text": ":xliff:ex10_title",
+					"fontSize": 18,
+					"fontFamily": "Helvetica Neue",
+					"fontWeight": "bold"
+				},
+				"h2": {
+					"type": "text",
+					"left": 20,
+					"top": 38,
+					"width": 760,
+					"height": 20,
+					"text": ":xliff:ex10_sub",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#555555"
+				},
+				"explain": {
+					"type": "input",
+					"left": 20,
+					"top": 380,
+					"width": 760,
+					"height": 190,
+					"dataSource": "Form.explain",
+					"enterable": false,
+					"scrollbarVertical": "automatic",
+					"fontFamily": "Menlo",
+					"fontSize": 12,
+					"fill": "#000000",
+					"borderStyle": "solid",
+					"stroke": "#FFFFFF",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"focusable": false
+				},
+				"close": {
+					"type": "button",
+					"left": 690,
+					"top": 580,
+					"width": 90,
+					"height": 26,
+					"text": ":xliff:common_close",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/close.4dm"
+				},
+				"AJUI_Tip_sf": {
+					"type": "subform",
+					"left": 0,
+					"top": 0,
+					"width": 20,
+					"height": 20,
+					"detailForm": "AJUI_Tip_container",
+					"visibility": "hidden",
+					"focusable": false,
+					"borderStyle": "none"
+				}
+			}
+		}
+	]
+}

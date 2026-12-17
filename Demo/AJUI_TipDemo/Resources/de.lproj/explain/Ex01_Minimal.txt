@@ -1,0 +1,14 @@
+WAS DIESES BEISPIEL ZEIGT
+Der einfachste Tipp: ein Zielobjekt, ein Text. Sonst ist nichts einzustellen.
+
+DER CODE (Formularmethode)
+  On Load :          Form.tip:=cs.AJUI_Tip.Tip.new("btnSave"; "Sichert den Datensatz (Cmd+S)")
+  On Mouse Enter :   Form.tip.show()
+  On Mouse Leave :   Form.tip.hide()
+Die Schaltfläche „Anzeigen / ausblenden“ ruft Form.tip.toggle() auf.
+
+ZU BEACHTEN
+- Das Formular muss ein Unterformular-Objekt namens AJUI_Tip_sf enthalten (unsichtbar, Detailformular „AJUI_Tip_container“). Platzieren Sie es auf Seite 1, im Vordergrund (letztes Objekt): Die Tipps werden auf derselben Ebene erzeugt und erscheinen so vor den anderen Objekten. Das ist die einzige Voraussetzung. Kopieren Sie es aus diesem Formular.
+- Erzeugen Sie den Tipp einmal (On Load) und behalten Sie ihn in Form: show() und hide() sind danach sofort.
+- Die Klassen der Komponente liegen im Namensraum cs.AJUI_Tip (cs.AJUI_Tip.Tip, TipGroup, TipTour, TipThemes).
+- Ohne Einstellung sieht der Tipp wie in AJUI_Tip 1.8 aus (gelb, grauer Text, Arial 11).

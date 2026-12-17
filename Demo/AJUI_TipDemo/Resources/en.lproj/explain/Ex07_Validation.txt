@@ -1,0 +1,12 @@
+WHAT THIS EXAMPLE SHOWS
+Error messages next to the faulty fields, which disappear as soon as the field is corrected.
+
+THE CODE
+  Form.errors:=cs.AJUI_Tip.TipGroup.new([{target: "email"}; {target: "age"}; {target: "zip"}]; {theme: "error"; position: "right"; maxWidth: 260})
+  Validate button:  $errors:=Ex07_check(Form)       // pure rules, testable without a form
+                    Form.errors.find("email").configure({text: $errors.email}).show()
+  On Data Change :  Form.errors.find($e.objectName).hide()
+
+KEY POINTS
+- TipGroup groups tips that share settings (2nd parameter), find(target) finds a tip.
+- Separate the rules (Ex07_check returns {field: message}) from the display: you can unit test them.

@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?><preferences stamp="8">
+<?xml version="1.0" encoding="UTF-8"?><preferences stamp="9">
 	<com.4d>
 		<deployment>
 			<options/>
 		</deployment>
 		<compiler>
 			<typage default_for_numeric="1"/>
-			<options error_file="true" fat_binary="true" symbol_file="true" target="all"/>
+			<options error_file="true" fat_binary="true" symbol_file="true" syntax_file="true" target="all"/>
 		</compiler>
 		<interface>
 			<user can_change_password="false" default_user="3" display_list="false"/>
@@ -15,5 +15,6 @@
 				<client_server use_encryption="false"/>
 			</network>
 		</server>
+		<general component_classStore_name="AJUI_Tip"/>
 	</com.4d>
 </preferences>

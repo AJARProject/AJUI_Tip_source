@@ -1,0 +1,202 @@
+{
+	"destination": "detailScreen",
+	"width": 800,
+	"height": 620,
+	"windowTitle": ":xliff:ex09_window",
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onClick",
+		"onTimer",
+		"onDataChange",
+		"onSelectionChange",
+		"onMouseMove",
+		"onMouseLeave",
+		"onMouseEnter"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"lName": {
+					"type": "text",
+					"left": 40,
+					"top": 90,
+					"width": 120,
+					"height": 20,
+					"text": ":xliff:ex09_name",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue"
+				},
+				"name": {
+					"type": "input",
+					"left": 160,
+					"top": 88,
+					"width": 220,
+					"height": 22,
+					"dataSource": "Form.name",
+					"fontSize": 12,
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus",
+						"onMouseEnter",
+						"onMouseLeave"
+					]
+				},
+				"lIban": {
+					"type": "text",
+					"left": 40,
+					"top": 140,
+					"width": 120,
+					"height": 20,
+					"text": "IBAN",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue"
+				},
+				"iban": {
+					"type": "input",
+					"left": 160,
+					"top": 138,
+					"width": 220,
+					"height": 22,
+					"dataSource": "Form.iban",
+					"fontSize": 12,
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus",
+						"onMouseEnter",
+						"onMouseLeave"
+					]
+				},
+				"lRef": {
+					"type": "text",
+					"left": 40,
+					"top": 190,
+					"width": 120,
+					"height": 20,
+					"text": ":xliff:ex09_ref",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue"
+				},
+				"ref": {
+					"type": "input",
+					"left": 160,
+					"top": 188,
+					"width": 220,
+					"height": 22,
+					"dataSource": "Form.ref",
+					"fontSize": 12,
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus",
+						"onMouseEnter",
+						"onMouseLeave"
+					]
+				},
+				"pay": {
+					"type": "button",
+					"left": 160,
+					"top": 240,
+					"width": 120,
+					"height": 26,
+					"text": ":xliff:ex09_pay",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"help": {
+					"type": "button",
+					"left": 700,
+					"top": 70,
+					"width": 40,
+					"height": 26,
+					"text": "?",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/help.4dm"
+				},
+				"h1": {
+					"type": "text",
+					"left": 20,
+					"top": 12,
+					"width": 760,
+					"height": 26,
+					"text": ":xliff:ex09_title",
+					"fontSize": 18,
+					"fontFamily": "Helvetica Neue",
+					"fontWeight": "bold"
+				},
+				"h2": {
+					"type": "text",
+					"left": 20,
+					"top": 38,
+					"width": 760,
+					"height": 20,
+					"text": ":xliff:ex09_sub",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#555555"
+				},
+				"explain": {
+					"type": "input",
+					"left": 20,
+					"top": 380,
+					"width": 760,
+					"height": 190,
+					"dataSource": "Form.explain",
+					"enterable": false,
+					"scrollbarVertical": "automatic",
+					"fontFamily": "Menlo",
+					"fontSize": 12,
+					"fill": "#000000",
+					"borderStyle": "solid",
+					"stroke": "#FFFFFF",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"focusable": false
+				},
+				"close": {
+					"type": "button",
+					"left": 690,
+					"top": 580,
+					"width": 90,
+					"height": 26,
+					"text": ":xliff:common_close",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/close.4dm"
+				},
+				"AJUI_Tip_sf": {
+					"type": "subform",
+					"left": 0,
+					"top": 0,
+					"width": 20,
+					"height": 20,
+					"detailForm": "AJUI_Tip_container",
+					"visibility": "hidden",
+					"focusable": false,
+					"borderStyle": "none"
+				}
+			}
+		}
+	]
+}

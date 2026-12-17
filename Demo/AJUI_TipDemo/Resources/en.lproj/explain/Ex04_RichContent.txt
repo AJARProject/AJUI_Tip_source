@@ -1,0 +1,14 @@
+WHAT THIS EXAMPLE SHOWS
+What you can put in a tip: a title, rich text, an icon, a maximum width, a close box and action buttons.
+
+THE CODE
+  {title: "Rich text"; text: "Some <b>bold</b>, some <i>italic</i>,<br>and some <span style="color:#D64545">color</span>."}
+  {icon: $picture; maxWidth: 220; text: "A long text..."}
+  {closeBox: True; actions: [{id: "cancel"; label: "Cancel"; align: "left"}; {id: "ok"; label: "Delete"; align: "right"; primary: True}]}
+  Form.act.on("action"; Formula(Ex04_onAction($1; $2)))   // $1 = id of the action, $2 = the tip
+  Form.act.on("close"; Formula(...))                      // click on the close box
+
+KEY POINTS
+- Accepted tags: <b> <i> <u> <br> <span style="color:...;font-size:..;font-weight:..;font-style:..">, and 4D styled text (<SPAN STYLE=...>). Malformed text is displayed as is, without error.
+- maxWidth wraps lines at the desired width (in points). Without maxWidth, one line = one carriage return.
+- Clicks (close box, actions) arrive in the form context (CALL FORM): Form, OBJECT SET..., etc. work in your handlers.

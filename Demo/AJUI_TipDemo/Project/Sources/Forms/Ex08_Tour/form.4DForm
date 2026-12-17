@@ -1,0 +1,204 @@
+{
+	"destination": "detailScreen",
+	"width": 800,
+	"height": 620,
+	"windowTitle": ":xliff:ex08_window",
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onClick",
+		"onTimer",
+		"onDataChange",
+		"onSelectionChange",
+		"onMouseMove",
+		"onMouseLeave",
+		"onMouseEnter"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"search": {
+					"type": "input",
+					"left": 40,
+					"top": 90,
+					"width": 260,
+					"height": 22,
+					"dataSource": "Form.search",
+					"fontSize": 12,
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus",
+						"onMouseEnter",
+						"onMouseLeave"
+					]
+				},
+				"lSearch": {
+					"type": "text",
+					"left": 310,
+					"top": 92,
+					"width": 200,
+					"height": 20,
+					"text": ":xliff:ex08_search",
+					"fontSize": 11,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#777777"
+				},
+				"btnNew": {
+					"type": "button",
+					"left": 40,
+					"top": 140,
+					"width": 120,
+					"height": 26,
+					"text": ":xliff:ex08_new",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"btnExport": {
+					"type": "button",
+					"left": 180,
+					"top": 140,
+					"width": 120,
+					"height": 26,
+					"text": ":xliff:ex08_export",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"list": {
+					"type": "listbox",
+					"left": 40,
+					"top": 190,
+					"width": 420,
+					"height": 150,
+					"listboxType": "collection",
+					"dataSource": "Form.items",
+					"columns": [
+						{
+							"name": "cItem",
+							"dataSource": "This.name",
+							"width": 400,
+							"header": {
+								"name": "hItem",
+								"text": "Éléments"
+							}
+						}
+					]
+				},
+				"start": {
+					"type": "button",
+					"left": 560,
+					"top": 90,
+					"width": 200,
+					"height": 26,
+					"text": ":xliff:ex08_start",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/start.4dm"
+				},
+				"status": {
+					"type": "input",
+					"left": 560,
+					"top": 130,
+					"width": 220,
+					"height": 40,
+					"dataSource": "Form.status",
+					"fontSize": 12,
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"h1": {
+					"type": "text",
+					"left": 20,
+					"top": 12,
+					"width": 760,
+					"height": 26,
+					"text": ":xliff:ex08_title",
+					"fontSize": 18,
+					"fontFamily": "Helvetica Neue",
+					"fontWeight": "bold"
+				},
+				"h2": {
+					"type": "text",
+					"left": 20,
+					"top": 38,
+					"width": 760,
+					"height": 20,
+					"text": ":xliff:ex08_sub",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#555555"
+				},
+				"explain": {
+					"type": "input",
+					"left": 20,
+					"top": 380,
+					"width": 760,
+					"height": 190,
+					"dataSource": "Form.explain",
+					"enterable": false,
+					"scrollbarVertical": "automatic",
+					"fontFamily": "Menlo",
+					"fontSize": 12,
+					"fill": "#000000",
+					"borderStyle": "solid",
+					"stroke": "#FFFFFF",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"focusable": false
+				},
+				"close": {
+					"type": "button",
+					"left": 690,
+					"top": 580,
+					"width": 90,
+					"height": 26,
+					"text": ":xliff:common_close",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/close.4dm"
+				},
+				"AJUI_Tip_sf": {
+					"type": "subform",
+					"left": 0,
+					"top": 0,
+					"width": 20,
+					"height": 20,
+					"detailForm": "AJUI_Tip_container",
+					"visibility": "hidden",
+					"focusable": false,
+					"borderStyle": "none"
+				}
+			}
+		}
+	]
+}

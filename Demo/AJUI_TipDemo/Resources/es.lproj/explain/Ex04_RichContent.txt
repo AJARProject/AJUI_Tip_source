@@ -1,0 +1,14 @@
+QUÉ MUESTRA ESTE EJEMPLO
+Lo que se puede poner en un aviso: un título, texto enriquecido, un icono, un ancho máximo, una casilla de cierre y botones de acción.
+
+EL CÓDIGO
+  {title: "Texto enriquecido"; text: "Algo de <b>negrita</b>, algo de <i>cursiva</i>,<br>y algo de <span style="color:#D64545">color</span>."}
+  {icon: $picture; maxWidth: 220; text: "Un texto largo..."}
+  {closeBox: True; actions: [{id: "cancel"; label: "Cancelar"; align: "left"}; {id: "ok"; label: "Eliminar"; align: "right"; primary: True}]}
+  Form.act.on("action"; Formula(Ex04_onAction($1; $2)))   // $1 = id de la acción, $2 = el aviso
+  Form.act.on("close"; Formula(...))                      // clic en la casilla de cierre
+
+PARA RECORDAR
+- Etiquetas aceptadas: <b> <i> <u> <br> <span style="color:...;font-size:..;font-weight:..;font-style:..">, y el texto con estilo 4D (<SPAN STYLE=...>). Un texto mal formado se muestra tal cual, sin error.
+- maxWidth ajusta las líneas al ancho deseado (en puntos). Sin maxWidth, una línea = un retorno de carro.
+- Los clics (casilla, acciones) llegan en el contexto del formulario (CALL FORM): Form, OBJECT SET..., etc. funcionan en sus manejadores.

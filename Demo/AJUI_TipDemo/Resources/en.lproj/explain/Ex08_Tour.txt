@@ -1,0 +1,14 @@
+WHAT THIS EXAMPLE SHOWS
+A guided tour of the screen: a tip moves from object to object with "Previous", "Next", "Done" and the counter.
+
+THE CODE
+  Form.tour:=cs.AJUI_Tip.TipTour.new([{target: "search"; title: "Search"; text: "..."; position: "bottom"}; ...])
+  Form.tour.onStep(Formula(...))   // $1 = step number (0..n-1), $2 = the step
+  Form.tour.onEnd(Formula(...))
+  Form.tour.start()                // also: next(), previous(), goTo(n), stop()
+  Labels: cs.AJUI_Tip.TipTour.new($steps; {labels: {previous: "‹ Back"; next: "Next ›"; done: "Done"; counter: "{n}/{count}"}})
+
+KEY POINTS
+- The tour tip uses the modern theme, a close box, autoPosition and maxWidth 260; the 2nd parameter of new() accepts all configure() settings.
+- By default, the Previous / Next / Done labels follow the application language (XLIFF of the component, en, fr, de, it, es).
+- Offer the tour the first time a screen is opened, then through a "?" button.

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="AJUI_TipDemo" uuid="7A1C2E3F4B5D46E7A8B9C0D1E2F3A4B5" collation_locale="fr">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Product" uuid="1B2C3D4E5F60417283940A1B2C3D4E5F" id="1">
+		<field name="ID" uuid="2C3D4E5F60718293A4B5C6D7E8F90A1B" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="name" uuid="3D4E5F60718293A4B5C6D7E8F90A1B2C" type="10" limiting_length="255" id="2"/>
+		<field name="category" uuid="4E5F60718293A4B5C6D7E8F90A1B2C3D" type="10" limiting_length="255" id="3"/>
+		<field name="price" uuid="5F60718293A4B5C6D7E8F90A1B2C3D4E" type="6" id="4"/>
+		<field name="stock" uuid="60718293A4B5C6D7E8F90A1B2C3D4E5F" type="4" id="5"/>
+		<field name="description" uuid="718293A4B5C6D7E8F90A1B2C3D4E5F60" type="10" limiting_length="1000" id="6"/>
+		<primary_key field_name="ID" field_uuid="2C3D4E5F60718293A4B5C6D7E8F90A1B"/>
+	</table>
+	<index kind="regular" unique_keys="true" uuid="8293A4B5C6D7E8F90A1B2C3D4E5F6071" type="7">
+		<field_ref uuid="2C3D4E5F60718293A4B5C6D7E8F90A1B" name="ID">
+			<table_ref uuid="1B2C3D4E5F60417283940A1B2C3D4E5F" name="Product"/>
+		</field_ref>
+	</index>
+	<base_extra package_name="AJUI_TipDemo" structure_file_name="AJUI_TipDemo"/>
+</base>

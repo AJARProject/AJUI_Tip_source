@@ -1,0 +1,12 @@
+WHAT THIS EXAMPLE SHOWS
+Fade in and fade out, blinking, jumping, and a tip that disappears by itself.
+
+THE CODE
+  .fade(True; True; 400; 400)      // in, out, durations in ms
+  .blink(3; 300)                   // 3 blinks of 300 ms
+  .jump(3; 8; 250)                 // 3 jumps of 8 points, 250 ms each
+  .showFor(2000)                   // = duration(2000).show()
+
+KEY POINTS
+- In 1.8, each animation started a worker (CALL WORKER + DELAY PROCESS + CALL FORM). In 2.0, it is the timer of the tip's subform (SET TIMER): nothing runs while the tip is still.
+- A tip hidden during a fade out really hides at the end of the fade (the on("hide") handler is called at that moment).

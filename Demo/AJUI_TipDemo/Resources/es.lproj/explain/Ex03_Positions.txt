@@ -1,0 +1,12 @@
+QUÉ MUESTRA ESTE EJEMPLO
+Las 12 posiciones alrededor del destino y la reubicación automática cuando falta espacio.
+
+EL CÓDIGO
+  Form.tip.configure({text: "..."; position: "top-left"; autoPosition: Form.auto}).show()
+  Atajos aceptados: "top", "bottom", "left", "right" (= top-center, bottom-center, left-middle, right-middle).
+
+PARA RECORDAR
+- La primera parte indica en qué lado está el aviso (top, bottom, left, right), la segunda cómo se alinea con el destino.
+- La flecha sigue la alineación, como en 1.8: top-left pone la flecha a la izquierda, top-right a la derecha. Para ajustarla a mano: arrowStyle({position: "center"; offset: 10; curved: True}).
+- targetMargin(n) aleja el aviso del destino; targetOffset(n) lo desplaza a lo largo del borde.
+- autoPosition(True): si el aviso sale de la ventana, AJUI_Tip prueba las demás alineaciones del mismo lado y luego el lado opuesto. Pase el cursor sobre «Borde izquierdo» con y sin la casilla marcada.

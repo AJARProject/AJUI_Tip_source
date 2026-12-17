@@ -1,0 +1,14 @@
+COSA MOSTRA QUESTO ESEMPIO
+Un tour guidato della schermata: un suggerimento passa da un oggetto all'altro con «Indietro», «Avanti», «Fine» e il contatore.
+
+IL CODICE
+  Form.tour:=cs.AJUI_Tip.TipTour.new([{target: "search"; title: "Cercare"; text: "..."; position: "bottom"}; ...])
+  Form.tour.onStep(Formula(...))   // $1 = numero del passo (0..n-1), $2 = il passo
+  Form.tour.onEnd(Formula(...))
+  Form.tour.start()                // anche: next(), previous(), goTo(n), stop()
+  Etichette: cs.AJUI_Tip.TipTour.new($steps; {labels: {previous: "‹ Back"; next: "Next ›"; done: "Done"; counter: "{n}/{count}"}})
+
+DA RICORDARE
+- Il suggerimento del tour ha il tema modern, una casella di chiusura, autoPosition e maxWidth 260; il 2° parametro di new() accetta tutte le impostazioni di configure().
+- Per impostazione predefinita, le etichette Indietro / Avanti / Fine seguono la lingua dell'applicazione (XLIFF del componente, en, fr, de, it, es).
+- Proponi il tour alla prima apertura di una schermata, poi tramite un pulsante «?».

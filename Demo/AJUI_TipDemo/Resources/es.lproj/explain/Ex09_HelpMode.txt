@@ -1,0 +1,10 @@
+QUÉ MUESTRA ESTE EJEMPLO
+Un «modo ayuda»: un botón muestra todos los avisos de ayuda de la pantalla y un segundo clic los oculta.
+
+EL CÓDIGO
+  Form.help:=cs.AJUI_Tip.TipGroup.new([{target: "name"; text: "..."}; {target: "iban"; text: "..."}; ...]; {theme: "info"; position: "right"; maxWidth: 240; fade: True})
+  Botón ?:  Form.help.toggle()      // también: showAll(), hideAll(), theme("dark"), add(...)
+
+PARA RECORDAR
+- fade: True = fundido de 250 ms a la entrada y a la salida (fade: 500 para 500 ms).
+- Cada aviso tiene su propio objeto en el formulario: son independientes (posiciones, textos, animaciones).

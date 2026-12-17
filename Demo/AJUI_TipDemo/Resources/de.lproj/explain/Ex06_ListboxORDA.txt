@@ -1,0 +1,19 @@
+WAS DIESES BEISPIEL ZEIGT
+Ein Tipp, der der Maus Zeile für Zeile in einer ORDA-Listbox folgt, mit einem von der Entität aufgebauten Text.
+
+DER CODE
+  On Load :        Form.products:=ds.Product.all().orderBy("name")
+                   Form.tip:=cs.AJUI_Tip.Tip.new({name: "row"; theme: "light"; position: "right-middle"; maxWidth: 150})   // Tipp rechts neben der Listbox
+  On Mouse Move :  Ex06_hover(Num(FORM Event.row))   // Zeile unter der Maus, vom Ereignis geliefert
+     LISTBOX GET CELL COORDINATES(*; "lb"; 4; $row; $l; $t; $r; $b)
+     $r:=rechter Rand der Listbox (OBJECT GET COORDINATES)
+     Form.tip.at($l; $t; $r; $b).configure({text: Form.products[$row-1].tipText()}).show()
+  Klasse ProductEntity: Function tipText() liefert den Rich Text (Name, Preis, Bestand in Farbe).
+  Klasse ProductSelection: Function lowStock() (Schaltfläche „Niedriger Bestand“).
+
+ZU BEACHTEN
+- at(left; top; right; bottom) zielt auf ein Rechteck statt auf ein Objekt: Zelle, Bereich eines Bildes, Punkt eines Diagramms.
+- Ein einziger Tipp für die ganze Liste: Sein Text und sein Ziel werden geändert. Das Rendering wird nach Inhalt zwischengespeichert: Die Rückkehr zu einer bereits gesehenen Zeile zeichnet nichts neu.
+- Der Text stammt aus dem Modell (ORDA): Dieselbe Funktion dient in einem anderen Formular, einer E-Mail oder einem Export.
+- Nur neu zeichnen, wenn sich die Zeile ändert (Form.row): On Mouse Move kommt sehr häufig.
+- Die angezeigten Produktdaten werden mit Demo_tr() übersetzt: ProductEntity.displayName / displayCategory / displayDescription.
