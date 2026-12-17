@@ -1,2 +1,0 @@
-AJUI_Tip_eventHandlerCB
-
