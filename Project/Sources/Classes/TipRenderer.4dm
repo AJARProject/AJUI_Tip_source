@@ -371,9 +371,9 @@ Function arrowSegments($x1 : Real; $y1 : Real; $xt : Real; $yt : Real; $x2 : Rea
 	// était sur le bord de la bulle : les côtés restaient couchés sur le bord puis montaient droit vers la pointe,
 	// d'où une pointe en aiguille (visible dans l'exemple 8, thème modern, arrowCurved vrai).
 	var $d : Text
-	var $su; $sv; $aw; $ah; $cs; $cw; $ch; $acw; $ach; $mw; $mh; $tw; $th : Real
-	$d:=" L"+This.n($x1)+","+This.n($y1)
+	var $su; $sv; $aw; $ah; $cs; $cw; $ch; $acw; $ach; $mw; $mh; $tw; $th; $sx; $sy : Real
 	If (Not($curved))
+		$d:=" L"+This.n($x1)+","+This.n($y1)
 		$d+=" L"+This.n($xt)+","+This.n($yt)+" L"+This.n($x2)+","+This.n($y2)
 		return $d
 	End if 
@@ -403,6 +403,18 @@ Function arrowSegments($x1 : Real; $y1 : Real; $xt : Real; $yt : Real; $x2 : Rea
 	$tw:=Round(($aw/2)-$acw; 0)
 	$th:=$ah-$ach
 	
+	// comme en 1.8 : l'arrondi de base commence $cs AVANT la base nominale (la 1.8 s'arrête à ay - cornerCurveStart).
+	// En partant de la base nominale, le tracé finissait $cs après la base opposée puis revenait en arrière
+	// sur le bord : trait de contour en trop, visible sous la flèche droite de « Perso » (Ex02).
+	$sx:=$x1-($su*$cs)
+	$sy:=$y1-($su*$cs)
+	If ($horizontal)
+		$sy:=$y1
+	Else 
+		$sx:=$x1
+	End if 
+	$d:=" L"+This.n($sx)+","+This.n($sy)
+	
 	// points (u; v) successifs : une variable par coordonnée (pas de collection : « $u:=[]; $v:=[] » et
 	// « $u.push(...); $v.push(...) » donnaient « Erreur de syntaxe / Syntaxe objet invalide » à la compilation)
 	var $u0; $u1; $u2; $u3; $u4; $u5; $u6; $u7; $v0; $v1; $v2; $v3; $v4; $v5; $v6; $v7 : Real
@@ -423,11 +435,11 @@ Function arrowSegments($x1 : Real; $y1 : Real; $xt : Real; $yt : Real; $x2 : Rea
 	$u7:=$cs+(2*$cw)+(2*$mw)+$tw
 	$v7:=0
 	
-	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u0; $v0; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u1; $v1; $horizontal)
-	$d+=" L"+This.lp($x1; $y1; $su; $sv; $u2; $v2; $horizontal)
-	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u3; $v3; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u4; $v4; $horizontal)
-	$d+=" L"+This.lp($x1; $y1; $su; $sv; $u5; $v5; $horizontal)
-	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u6; $v6; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u7; $v7; $horizontal)
+	$d+=" Q"+This.lp($sx; $sy; $su; $sv; $u0; $v0; $horizontal)+" "+This.lp($sx; $sy; $su; $sv; $u1; $v1; $horizontal)
+	$d+=" L"+This.lp($sx; $sy; $su; $sv; $u2; $v2; $horizontal)
+	$d+=" Q"+This.lp($sx; $sy; $su; $sv; $u3; $v3; $horizontal)+" "+This.lp($sx; $sy; $su; $sv; $u4; $v4; $horizontal)
+	$d+=" L"+This.lp($sx; $sy; $su; $sv; $u5; $v5; $horizontal)
+	$d+=" Q"+This.lp($sx; $sy; $su; $sv; $u6; $v6; $horizontal)+" "+This.lp($sx; $sy; $su; $sv; $u7; $v7; $horizontal)
 	$d+=" L"+This.n($x2)+","+This.n($y2)
 	return $d
 	
