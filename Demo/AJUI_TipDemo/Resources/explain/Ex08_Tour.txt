@@ -1,0 +1,13 @@
+CE QUE MONTRE L'EXEMPLE
+Une visite guidée de l'écran : une bulle passe d'objet en objet avec « Précédent », « Suivant », « Terminer » et le compteur.
+
+LE CODE
+  Form.tour:=cs.AJUI_Tip.TipTour.new([{target: "search"; title: "Rechercher"; text: "..."; position: "bottom"}; ...])
+  Form.tour.onStep(Formula(...))   // $1 = numéro d'étape (0..n-1), $2 = l'étape
+  Form.tour.onEnd(Formula(...))
+  Form.tour.start()                // aussi : next(), previous(), goTo(n), stop()
+  Libellés : cs.AJUI_Tip.TipTour.new($steps; {labels: {previous: "‹ Back"; next: "Next ›"; done: "Done"; counter: "{n}/{count}"}})
+
+À RETENIR
+- La bulle de la visite a le thème modern, une case de fermeture, autoPosition et maxWidth 260 ; le 2e paramètre de new() accepte tous les réglages de configure().
+- Proposez la visite à la première ouverture d'un écran, puis via un bouton « ? ».

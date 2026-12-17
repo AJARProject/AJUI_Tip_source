@@ -1,0 +1,14 @@
+CE QUE MONTRE L'EXEMPLE
+La bulle la plus simple : un objet cible, un texte. Rien d'autre à régler.
+
+LE CODE (méthode formulaire)
+  On Load :          Form.tip:=cs.AJUI_Tip.Tip.new("btnSave"; "Enregistre la fiche (Cmd+S)")
+  On Mouse Enter :   Form.tip.show()
+  On Mouse Leave :   Form.tip.hide()
+Le bouton « Afficher / cacher » fait Form.tip.toggle().
+
+À RETENIR
+- Le formulaire doit contenir un objet sous-formulaire nommé AJUI_Tip_sf (invisible, formulaire détaillé « AJUI_Tip_container »). Placez-le sur la page 1, au premier plan (dernier objet) : les bulles sont créées au même niveau et passent ainsi devant les autres objets. C'est le seul prérequis. Copiez-le depuis ce formulaire.
+- Créez la bulle une fois (On Load) et gardez-la dans Form : show() et hide() sont ensuite immédiats.
+- Les classes du composant sont dans l'espace de noms cs.AJUI_Tip (cs.AJUI_Tip.Tip, TipGroup, TipTour, TipThemes).
+- Sans réglage, la bulle a l'aspect d'AJUI_Tip 1.8 (jaune, texte gris, Arial 11).

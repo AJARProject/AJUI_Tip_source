@@ -1,0 +1,185 @@
+{
+	"destination": "detailScreen",
+	"width": 800,
+	"height": 580,
+	"windowTitle": "AJUI_Tip - 6. Listbox ORDA : une bulle par ligne survolée",
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onClick",
+		"onTimer",
+		"onDataChange",
+		"onSelectionChange",
+		"onMouseMove",
+		"onMouseLeave",
+		"onMouseEnter"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"lb": {
+					"type": "listbox",
+					"left": 20,
+					"top": 70,
+					"width": 560,
+					"height": 290,
+					"listboxType": "collection",
+					"dataSource": "Form.products",
+					"currentItemSource": "Form.current",
+					"selectionMode": "single",
+					"events": [
+						"onMouseMove",
+						"onMouseLeave",
+						"onSelectionChange"
+					],
+					"focusable": true,
+					"columns": [
+						{
+							"name": "cName",
+							"dataSource": "This.name",
+							"width": 200,
+							"enterable": false,
+							"header": {
+								"name": "hName",
+								"text": "Produit"
+							}
+						},
+						{
+							"name": "cCat",
+							"dataSource": "This.category",
+							"width": 130,
+							"enterable": false,
+							"header": {
+								"name": "hCat",
+								"text": "Catégorie"
+							}
+						},
+						{
+							"name": "cPrice",
+							"dataSource": "This.price",
+							"width": 100,
+							"enterable": false,
+							"numberFormat": "### ##0.00",
+							"header": {
+								"name": "hPrice",
+								"text": "Prix"
+							}
+						},
+						{
+							"name": "cStock",
+							"dataSource": "This.stock",
+							"width": 110,
+							"enterable": false,
+							"header": {
+								"name": "hStock",
+								"text": "Stock"
+							}
+						}
+					]
+				},
+				"low": {
+					"type": "button",
+					"left": 600,
+					"top": 70,
+					"width": 180,
+					"height": 26,
+					"text": "Stock faible",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/low.4dm"
+				},
+				"all": {
+					"type": "button",
+					"left": 600,
+					"top": 104,
+					"width": 180,
+					"height": 26,
+					"text": "Tous",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/all.4dm"
+				},
+				"h1": {
+					"type": "text",
+					"left": 20,
+					"top": 12,
+					"width": 760,
+					"height": 26,
+					"text": "6. Listbox ORDA : une bulle par ligne survolée",
+					"fontSize": 18,
+					"fontFamily": "Helvetica Neue",
+					"fontWeight": "bold"
+				},
+				"h2": {
+					"type": "text",
+					"left": 20,
+					"top": 38,
+					"width": 760,
+					"height": 20,
+					"text": "Survolez une ligne : la bulle se place sur la cellule (at()) et son texte vient de l'entité (ProductEntity.tipText()).",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#555555"
+				},
+				"explain": {
+					"type": "input",
+					"left": 20,
+					"top": 380,
+					"width": 760,
+					"height": 150,
+					"dataSource": "Form.explain",
+					"enterable": false,
+					"scrollbarVertical": "automatic",
+					"fontFamily": "Menlo",
+					"fontSize": 11,
+					"fill": "#F6F7F9",
+					"borderStyle": "solid",
+					"stroke": "#333333",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"focusable": false
+				},
+				"close": {
+					"type": "button",
+					"left": 690,
+					"top": 540,
+					"width": 90,
+					"height": 26,
+					"text": "Fermer",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/close.4dm"
+				},
+				"AJUI_Tip_sf": {
+					"type": "subform",
+					"left": 0,
+					"top": 0,
+					"width": 20,
+					"height": 20,
+					"detailForm": "AJUI_Tip_container",
+					"visibility": "hidden",
+					"focusable": false,
+					"borderStyle": "none"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,157 @@
+{
+	"destination": "detailScreen",
+	"width": 800,
+	"height": 580,
+	"windowTitle": "AJUI_Tip - 4. Contenu riche : titre, balises, icône, largeur, actions",
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onClick",
+		"onTimer",
+		"onDataChange",
+		"onSelectionChange",
+		"onMouseMove",
+		"onMouseLeave",
+		"onMouseEnter"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"btnRich": {
+					"type": "button",
+					"left": 60,
+					"top": 100,
+					"width": 170,
+					"height": 26,
+					"text": "Texte riche",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"btnIcon": {
+					"type": "button",
+					"left": 260,
+					"top": 100,
+					"width": 170,
+					"height": 26,
+					"text": "Icône + largeur max",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"btnActions": {
+					"type": "button",
+					"left": 460,
+					"top": 100,
+					"width": 170,
+					"height": 26,
+					"text": "Actions (clic)",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/btnActions.4dm"
+				},
+				"status": {
+					"type": "input",
+					"left": 60,
+					"top": 300,
+					"width": 570,
+					"height": 22,
+					"dataSource": "Form.status",
+					"fontSize": 12,
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"h1": {
+					"type": "text",
+					"left": 20,
+					"top": 12,
+					"width": 760,
+					"height": 26,
+					"text": "4. Contenu riche : titre, balises, icône, largeur, actions",
+					"fontSize": 18,
+					"fontFamily": "Helvetica Neue",
+					"fontWeight": "bold"
+				},
+				"h2": {
+					"type": "text",
+					"left": 20,
+					"top": 38,
+					"width": 760,
+					"height": 20,
+					"text": "Texte riche (balises b, i, u, br, span style), icône, maxWidth, case de fermeture et boutons d'action.",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#555555"
+				},
+				"explain": {
+					"type": "input",
+					"left": 20,
+					"top": 380,
+					"width": 760,
+					"height": 150,
+					"dataSource": "Form.explain",
+					"enterable": false,
+					"scrollbarVertical": "automatic",
+					"fontFamily": "Menlo",
+					"fontSize": 11,
+					"fill": "#F6F7F9",
+					"borderStyle": "solid",
+					"stroke": "#333333",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"focusable": false
+				},
+				"close": {
+					"type": "button",
+					"left": 690,
+					"top": 540,
+					"width": 90,
+					"height": 26,
+					"text": "Fermer",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/close.4dm"
+				},
+				"AJUI_Tip_sf": {
+					"type": "subform",
+					"left": 0,
+					"top": 0,
+					"width": 20,
+					"height": 20,
+					"detailForm": "AJUI_Tip_container",
+					"visibility": "hidden",
+					"focusable": false,
+					"borderStyle": "none"
+				}
+			}
+		}
+	]
+}

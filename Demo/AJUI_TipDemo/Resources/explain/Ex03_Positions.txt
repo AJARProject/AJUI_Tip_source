@@ -1,0 +1,12 @@
+CE QUE MONTRE L'EXEMPLE
+Les 12 positions autour de la cible, et le repli automatique quand la place manque.
+
+LE CODE
+  Form.tip.configure({text: "..."; position: "top-left"; autoPosition: Form.auto}).show()
+  Raccourcis acceptés : "top", "bottom", "left", "right" (= top-center, bottom-center, left-middle, right-middle).
+
+À RETENIR
+- La première partie dit de quel côté est la bulle (top, bottom, left, right), la seconde comment elle s'aligne sur la cible.
+- La flèche suit l'alignement, comme en 1.8 : top-left met la flèche à gauche, top-right à droite. Pour la régler à la main : arrowStyle({position: "center"; offset: 10; curved: True}).
+- targetMargin(n) éloigne la bulle de la cible ; targetOffset(n) la décale le long du bord.
+- autoPosition(True) : si la bulle sort de la fenêtre, AJUI_Tip essaie les autres alignements du même côté, puis le côté opposé. Survolez « Bord gauche » avec et sans la case cochée.

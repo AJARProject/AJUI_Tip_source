@@ -1,0 +1,124 @@
+{
+	"destination": "detailScreen",
+	"width": 800,
+	"height": 580,
+	"windowTitle": "AJUI_Tip - 1. Minimal : une bulle en 2 lignes",
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onClick",
+		"onTimer",
+		"onDataChange",
+		"onSelectionChange",
+		"onMouseMove",
+		"onMouseLeave",
+		"onMouseEnter"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"btnSave": {
+					"type": "button",
+					"left": 60,
+					"top": 110,
+					"width": 160,
+					"height": 26,
+					"text": "Enregistrer",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"btnShow": {
+					"type": "button",
+					"left": 300,
+					"top": 110,
+					"width": 160,
+					"height": 26,
+					"text": "Afficher / cacher",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/btnShow.4dm"
+				},
+				"h1": {
+					"type": "text",
+					"left": 20,
+					"top": 12,
+					"width": 760,
+					"height": 26,
+					"text": "1. Minimal : une bulle en 2 lignes",
+					"fontSize": 18,
+					"fontFamily": "Helvetica Neue",
+					"fontWeight": "bold"
+				},
+				"h2": {
+					"type": "text",
+					"left": 20,
+					"top": 38,
+					"width": 760,
+					"height": 20,
+					"text": "Survolez ou cliquez le bouton. Une ligne pour créer, une ligne pour afficher.",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#555555"
+				},
+				"explain": {
+					"type": "input",
+					"left": 20,
+					"top": 380,
+					"width": 760,
+					"height": 150,
+					"dataSource": "Form.explain",
+					"enterable": false,
+					"scrollbarVertical": "automatic",
+					"fontFamily": "Menlo",
+					"fontSize": 11,
+					"fill": "#F6F7F9",
+					"borderStyle": "solid",
+					"stroke": "#333333",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"focusable": false
+				},
+				"close": {
+					"type": "button",
+					"left": 690,
+					"top": 540,
+					"width": 90,
+					"height": 26,
+					"text": "Fermer",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/close.4dm"
+				},
+				"AJUI_Tip_sf": {
+					"type": "subform",
+					"left": 0,
+					"top": 0,
+					"width": 20,
+					"height": 20,
+					"detailForm": "AJUI_Tip_container",
+					"visibility": "hidden",
+					"focusable": false,
+					"borderStyle": "none"
+				}
+			}
+		}
+	]
+}

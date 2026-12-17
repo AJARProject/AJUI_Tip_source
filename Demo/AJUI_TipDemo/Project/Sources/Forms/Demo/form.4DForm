@@ -1,0 +1,253 @@
+{
+	"destination": "detailScreen",
+	"width": 800,
+	"height": 560,
+	"windowTitle": "AJUI_Tip 2.0 - exemples",
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onClick",
+		"onTimer",
+		"onDataChange",
+		"onSelectionChange",
+		"onMouseMove",
+		"onMouseLeave",
+		"onMouseEnter"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"title": {
+					"type": "text",
+					"left": 20,
+					"top": 14,
+					"width": 600,
+					"height": 30,
+					"text": "AJUI_Tip 2.0 - exemples",
+					"fontSize": 20,
+					"fontFamily": "Helvetica Neue",
+					"fontWeight": "bold"
+				},
+				"sub": {
+					"type": "text",
+					"left": 20,
+					"top": 46,
+					"width": 700,
+					"height": 20,
+					"text": "Du plus simple au plus complexe. Chaque exemple explique son code en bas de sa fenêtre.",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#555555"
+				},
+				"go_Ex01": {
+					"type": "button",
+					"left": 40,
+					"top": 80,
+					"width": 380,
+					"height": 30,
+					"text": "1. Minimal : une bulle en 2 lignes",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_Ex01.4dm",
+					"textAlign": "left"
+				},
+				"go_Ex02": {
+					"type": "button",
+					"left": 40,
+					"top": 116,
+					"width": 380,
+					"height": 30,
+					"text": "2. Style : thèmes et réglages à plat",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_Ex02.4dm",
+					"textAlign": "left"
+				},
+				"go_Ex03": {
+					"type": "button",
+					"left": 40,
+					"top": 152,
+					"width": 380,
+					"height": 30,
+					"text": "3. Positions, flèches et repli automatique",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_Ex03.4dm",
+					"textAlign": "left"
+				},
+				"go_Ex04": {
+					"type": "button",
+					"left": 40,
+					"top": 188,
+					"width": 380,
+					"height": 30,
+					"text": "4. Contenu riche : titre, balises, icône, largeur, actions",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_Ex04.4dm",
+					"textAlign": "left"
+				},
+				"go_Ex05": {
+					"type": "button",
+					"left": 40,
+					"top": 224,
+					"width": 380,
+					"height": 30,
+					"text": "5. Animations : fondu, clignotement, saut, durée",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_Ex05.4dm",
+					"textAlign": "left"
+				},
+				"go_Ex06": {
+					"type": "button",
+					"left": 40,
+					"top": 260,
+					"width": 380,
+					"height": 30,
+					"text": "6. Listbox ORDA : une bulle par ligne survolée",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_Ex06.4dm",
+					"textAlign": "left"
+				},
+				"go_Ex07": {
+					"type": "button",
+					"left": 40,
+					"top": 296,
+					"width": 380,
+					"height": 30,
+					"text": "7. Validation de saisie : messages d'erreur près des champs",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_Ex07.4dm",
+					"textAlign": "left"
+				},
+				"go_Ex08": {
+					"type": "button",
+					"left": 40,
+					"top": 332,
+					"width": 380,
+					"height": 30,
+					"text": "8. Visite guidée (TipTour)",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_Ex08.4dm",
+					"textAlign": "left"
+				},
+				"go_Ex09": {
+					"type": "button",
+					"left": 40,
+					"top": 368,
+					"width": 380,
+					"height": 30,
+					"text": "9. Mode aide : toutes les bulles d'un coup (TipGroup)",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_Ex09.4dm",
+					"textAlign": "left"
+				},
+				"go_Ex10": {
+					"type": "button",
+					"left": 40,
+					"top": 404,
+					"width": 380,
+					"height": 30,
+					"text": "10. Modèles JSON et thème maison",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_Ex10.4dm",
+					"textAlign": "left"
+				},
+				"go_Ex11": {
+					"type": "button",
+					"left": 40,
+					"top": 440,
+					"width": 380,
+					"height": 30,
+					"text": "11. Code 1.8 existant : New AJUI_Tip",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_Ex11.4dm",
+					"textAlign": "left"
+				},
+				"go_SelfTest": {
+					"type": "button",
+					"left": 40,
+					"top": 486,
+					"width": 380,
+					"height": 30,
+					"text": "Test automatique (SelfTest)",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/go_SelfTest.4dm"
+				},
+				"AJUI_Tip_sf": {
+					"type": "subform",
+					"left": 0,
+					"top": 0,
+					"width": 20,
+					"height": 20,
+					"detailForm": "AJUI_Tip_container",
+					"visibility": "hidden",
+					"focusable": false,
+					"borderStyle": "none"
+				}
+			}
+		}
+	]
+}

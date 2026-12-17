@@ -1,0 +1,304 @@
+{
+	"destination": "detailScreen",
+	"width": 800,
+	"height": 580,
+	"windowTitle": "AJUI_Tip - 3. Positions, flèches et repli automatique",
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onClick",
+		"onTimer",
+		"onDataChange",
+		"onSelectionChange",
+		"onMouseMove",
+		"onMouseLeave",
+		"onMouseEnter"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"target": {
+					"type": "button",
+					"left": 330,
+					"top": 180,
+					"width": 140,
+					"height": 60,
+					"text": "Cible",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"auto": {
+					"type": "checkbox",
+					"left": 20,
+					"top": 320,
+					"width": 360,
+					"height": 20,
+					"text": "autoPosition (repli si la bulle sort de la fenêtre)",
+					"dataSource": "Form.auto",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/auto.4dm"
+				},
+				"edge": {
+					"type": "button",
+					"left": 20,
+					"top": 120,
+					"width": 90,
+					"height": 26,
+					"text": "Bord gauche",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_top_left": {
+					"type": "button",
+					"left": 20,
+					"top": 64,
+					"width": 120,
+					"height": 22,
+					"text": "top-left",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_top_center": {
+					"type": "button",
+					"left": 147,
+					"top": 64,
+					"width": 120,
+					"height": 22,
+					"text": "top-center",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_top_right": {
+					"type": "button",
+					"left": 274,
+					"top": 64,
+					"width": 120,
+					"height": 22,
+					"text": "top-right",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_right_top": {
+					"type": "button",
+					"left": 401,
+					"top": 64,
+					"width": 120,
+					"height": 22,
+					"text": "right-top",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_right_middle": {
+					"type": "button",
+					"left": 528,
+					"top": 64,
+					"width": 120,
+					"height": 22,
+					"text": "right-middle",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_right_bottom": {
+					"type": "button",
+					"left": 655,
+					"top": 64,
+					"width": 120,
+					"height": 22,
+					"text": "right-bottom",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_bottom_right": {
+					"type": "button",
+					"left": 20,
+					"top": 90,
+					"width": 120,
+					"height": 22,
+					"text": "bottom-right",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_bottom_center": {
+					"type": "button",
+					"left": 147,
+					"top": 90,
+					"width": 120,
+					"height": 22,
+					"text": "bottom-center",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_bottom_left": {
+					"type": "button",
+					"left": 274,
+					"top": 90,
+					"width": 120,
+					"height": 22,
+					"text": "bottom-left",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_left_bottom": {
+					"type": "button",
+					"left": 401,
+					"top": 90,
+					"width": 120,
+					"height": 22,
+					"text": "left-bottom",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_left_middle": {
+					"type": "button",
+					"left": 528,
+					"top": 90,
+					"width": 120,
+					"height": 22,
+					"text": "left-middle",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"p_left_top": {
+					"type": "button",
+					"left": 655,
+					"top": 90,
+					"width": 120,
+					"height": 22,
+					"text": "left-top",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"h1": {
+					"type": "text",
+					"left": 20,
+					"top": 12,
+					"width": 760,
+					"height": 26,
+					"text": "3. Positions, flèches et repli automatique",
+					"fontSize": 18,
+					"fontFamily": "Helvetica Neue",
+					"fontWeight": "bold"
+				},
+				"h2": {
+					"type": "text",
+					"left": 20,
+					"top": 38,
+					"width": 760,
+					"height": 20,
+					"text": "12 positions. La flèche suit l'alignement (règle 1.8). Le bouton « Bord gauche » montre autoPosition.",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"stroke": "#555555"
+				},
+				"explain": {
+					"type": "input",
+					"left": 20,
+					"top": 380,
+					"width": 760,
+					"height": 150,
+					"dataSource": "Form.explain",
+					"enterable": false,
+					"scrollbarVertical": "automatic",
+					"fontFamily": "Menlo",
+					"fontSize": 11,
+					"fill": "#F6F7F9",
+					"borderStyle": "solid",
+					"stroke": "#333333",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"focusable": false
+				},
+				"close": {
+					"type": "button",
+					"left": 690,
+					"top": 540,
+					"width": 90,
+					"height": 26,
+					"text": "Fermer",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false,
+					"method": "ObjectMethods/close.4dm"
+				},
+				"AJUI_Tip_sf": {
+					"type": "subform",
+					"left": 0,
+					"top": 0,
+					"width": 20,
+					"height": 20,
+					"detailForm": "AJUI_Tip_container",
+					"visibility": "hidden",
+					"focusable": false,
+					"borderStyle": "none"
+				}
+			}
+		}
+	]
+}

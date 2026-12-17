@@ -1,0 +1,89 @@
+{
+	"destination": "detailScreen",
+	"width": 640,
+	"height": 420,
+	"windowTitle": "AJUI_Tip SelfTest",
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"events": [
+		"onLoad",
+		"onTimer",
+		"onUnload"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"title": {
+					"type": "text",
+					"left": 20,
+					"top": 14,
+					"width": 600,
+					"height": 24,
+					"text": "AJUI_Tip — test automatique",
+					"fontSize": 18,
+					"fontFamily": "Helvetica Neue",
+					"fontWeight": "bold"
+				},
+				"target": {
+					"type": "button",
+					"left": 60,
+					"top": 120,
+					"width": 120,
+					"height": 26,
+					"text": "Cible",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"target2": {
+					"type": "button",
+					"left": 300,
+					"top": 120,
+					"width": 140,
+					"height": 26,
+					"text": "Deuxième cible",
+					"events": [
+						"onClick",
+						"onMouseEnter",
+						"onMouseLeave"
+					],
+					"focusable": false
+				},
+				"name": {
+					"type": "input",
+					"left": 60,
+					"top": 240,
+					"width": 200,
+					"height": 22,
+					"dataSource": "Form.name",
+					"fontSize": 12,
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus",
+						"onMouseEnter",
+						"onMouseLeave"
+					]
+				},
+				"AJUI_Tip_sf": {
+					"type": "subform",
+					"left": 0,
+					"top": 0,
+					"width": 20,
+					"height": 20,
+					"detailForm": "AJUI_Tip_container",
+					"visibility": "hidden",
+					"focusable": false,
+					"borderStyle": "none"
+				}
+			}
+		}
+	]
+}
