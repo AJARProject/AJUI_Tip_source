@@ -11,6 +11,9 @@ Réécriture en classes.
 - Plus de création de méthode dans l'hôte (`CONFIRM` + `METHOD SET CODE` supprimés).
 - Projet de démonstration `Demo/AJUI_TipDemo` : 11 exemples commentés et tests automatiques (`Demo_SelfTest`, `Demo_SmokeAll`).
 - `.gitignore` renforcé.
+- Démo : zone de code des exemples sur fond noir (Menlo) ; traduction de la démo et du composant en 5 langues (en, fr, de, it, es), anglais au démarrage et sélecteur de langue dans le lanceur.
+- `Settings/directory.json` (fichier local) retiré du suivi git ; il reste dans l'historique.
+- Documentation : sections « Principaux changements de la 2.0 » et « Prendre en main la démo » dans `README.md` (français et anglais) et `Demo/AJUI_TipDemo/README.md` mis à jour.
 
 ## 1.8.1
 
