@@ -372,7 +372,6 @@ Function arrowSegments($x1 : Real; $y1 : Real; $xt : Real; $yt : Real; $x2 : Rea
 	// d'où une pointe en aiguille (visible dans l'exemple 8, thème modern, arrowCurved vrai).
 	var $d : Text
 	var $su; $sv; $aw; $ah; $cs; $cw; $ch; $acw; $ach; $mw; $mh; $tw; $th : Real
-	var $u; $v : Collection
 	$d:=" L"+This.n($x1)+","+This.n($y1)
 	If (Not($curved))
 		$d+=" L"+This.n($xt)+","+This.n($yt)+" L"+This.n($x2)+","+This.n($y2)
@@ -404,22 +403,31 @@ Function arrowSegments($x1 : Real; $y1 : Real; $xt : Real; $yt : Real; $x2 : Rea
 	$tw:=Round(($aw/2)-$acw; 0)
 	$th:=$ah-$ach
 	
-	// points (u; v) successifs
-	$u:=[]; $v:=[]
-	$u.push($cs); $v.push(0)                                  // contrôle de l'arrondi de base
-	$u.push($cs+$cw); $v.push($ch)                            // fin de l'arrondi de base
-	$u.push($cs+$cw+$mw); $v.push($ch+$mh)                     // pied de la pointe
-	$u.push($cs+$cw+$mw+$tw); $v.push($ch+$mh+$th)             // contrôle de la pointe
-	$u.push($cs+$cw+$mw+(2*$tw)); $v.push($ch+$mh+$th)         // autre pied de la pointe
-	$u.push($cs+$cw+(2*$mw)+$tw); $v.push($ch)                 // début de l'arrondi de base opposé
-	$u.push($cs+(2*$cw)+(2*$mw)+$tw); $v.push(0)               // contrôle
-	$u.push($cs+(2*$cw)+(2*$mw)+$tw); $v.push(0)               // retour sur le bord
+	// points (u; v) successifs : une variable par coordonnée (pas de collection : « $u:=[]; $v:=[] » et
+	// « $u.push(...); $v.push(...) » donnaient « Erreur de syntaxe / Syntaxe objet invalide » à la compilation)
+	var $u0; $u1; $u2; $u3; $u4; $u5; $u6; $u7; $v0; $v1; $v2; $v3; $v4; $v5; $v6; $v7 : Real
+	$u0:=$cs
+	$v0:=0
+	$u1:=$cs+$cw
+	$v1:=$ch
+	$u2:=$cs+$cw+$mw
+	$v2:=$ch+$mh
+	$u3:=$cs+$cw+$mw+$tw
+	$v3:=$ch+$mh+$th
+	$u4:=$cs+$cw+$mw+(2*$tw)
+	$v4:=$ch+$mh+$th
+	$u5:=$cs+$cw+(2*$mw)+$tw
+	$v5:=$ch
+	$u6:=$cs+(2*$cw)+(2*$mw)+$tw
+	$v6:=0
+	$u7:=$cs+(2*$cw)+(2*$mw)+$tw
+	$v7:=0
 	
-	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u[0]; $v[0]; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u[1]; $v[1]; $horizontal)
-	$d+=" L"+This.lp($x1; $y1; $su; $sv; $u[2]; $v[2]; $horizontal)
-	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u[3]; $v[3]; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u[4]; $v[4]; $horizontal)
-	$d+=" L"+This.lp($x1; $y1; $su; $sv; $u[5]; $v[5]; $horizontal)
-	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u[6]; $v[6]; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u[7]; $v[7]; $horizontal)
+	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u0; $v0; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u1; $v1; $horizontal)
+	$d+=" L"+This.lp($x1; $y1; $su; $sv; $u2; $v2; $horizontal)
+	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u3; $v3; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u4; $v4; $horizontal)
+	$d+=" L"+This.lp($x1; $y1; $su; $sv; $u5; $v5; $horizontal)
+	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u6; $v6; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u7; $v7; $horizontal)
 	$d+=" L"+This.n($x2)+","+This.n($y2)
 	return $d
 	
