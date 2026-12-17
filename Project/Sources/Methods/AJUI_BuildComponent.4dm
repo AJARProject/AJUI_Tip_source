@@ -14,7 +14,8 @@
 //
 // Parameters
 // ----------------------------------------------------
-// Copyrights (C) AJAR SA - 2019
+// Copyright (c) 2019-2022 AJAR SA
+// Copyright (c) 2026 Maurice Inzirillo
 
 #DECLARE($param1 : Text)
 
