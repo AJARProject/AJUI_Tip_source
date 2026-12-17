@@ -1,25 +1,9 @@
-﻿<!-- JUI_Tip_loadTemplates ( {folderPath} ) -> templates -->
+# AJUI_Tip_loadTemplates
 
+`AJUI_Tip_loadTemplates` ({ cheminDossier }) → Collection
 
-## Description
+Lit tous les modèles JSON (`.json`, sous-dossiers compris) du dossier `Resources/AJUI_Tip_Templates` de l'hôte, ou du dossier passé (chemin plateforme, préfixe `#` = dossier Resources de l'hôte). Renvoie une collection d'objets `New AJUI_Tip` (API 1.8) ; la bulle 2.0 de chacun est dans `.tip`.
 
-This method allows you to load all the templates files contained in a directory. It returns all the content of the files as a collection of Tip objects. It is possible to define a target folder path as a parameter, if not, the method will use the default path : resources/AJUI_Tip_Templates/ .
+Un modèle s'écrit avec `$tip.export("nom")` (2.0) ou `$tip.Export("nom")` (1.8).
 
-```4d
-  AJUI_Tip_loadTemplates ( {folderPath} ) -> templates
-```
-
-| Parameter | Type | In/Out | Description |
-| --------- | ---- | ------ | ----------- |
-| folderPath | text | in | where to find the template json files |
-| templates | collection | out | content of the template files  |
-
-## Example
-
-```4d
-   $folder:=Folder($path;fk platform path)
-  		
-   If ($folder.exists)
-	 $templates_col:=AJUI_Tip_loadTemplates ($folder.platformPath)
-   End if
-```
+Loads every JSON template of the host `Resources/AJUI_Tip_Templates` folder (or the given folder) and returns a collection of `New AJUI_Tip` objects.

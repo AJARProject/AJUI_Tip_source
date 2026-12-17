@@ -1,29 +1,102 @@
-# 4D project architecture
-######################
-Data
-DerivedData
-userPreferences.*
-# Settings/buildApp.4DSettings is versioned (4D 21 R4 component build settings)
-/Project/DerivedData/*
-Libraries/*
-/Logs/*
-/Components/Cache/
-/Resources/Cache/
+# AJUI_Tip 2.0 — .gitignore renforcé (modèle 4D v21 de Codesky + règles du composant)
+# .gitignore for a 4D v21 project-mode application
+# Reference: 4D docs, "Project architecture" (Project/architecture.md).
+# Place this file next to the Project folder, renamed .gitignore.
+# Patterns use [xX] classes because 4D writes some extensions in lowercase (data.4dd).
 
+# --- Per-user and per-machine files -------------------------------------------
+# Editor state: window positions, breakpoints, Silicon compiler intermediate files
+userPreferences.*/
+**/userPreferences.*/
+# Local component paths override (machine-specific) : copy Demo/AJUI_TipDemo/environment4d.json.example
+environment4d.json
+**/environment4d.json
 
-# Don't need the data file, indexes, symbols, or journal
-*.4DD
-*.4DIndx
-*symbols.txt
+# --- Caches and generated files -----------------------------------------------
+# 4D internal cache, recreated automatically
+Project/DerivedData/
+**/Project/DerivedData/
+DerivedData/
+# Methods and forms deleted from the project
+Project/Trash/
+**/Project/Trash/
+/Logs/
+**/Logs/
+*.4DHash
+*.4dhash
+
+# --- Data folder: data file, journal, data-specific settings and logs ---------
+# Never version production data. Ship a sample data file separately if needed.
+/Data/
+**/Data/
+*.4[dD][dD]
+*.4[dD][iI]ndx
+*.4[dD][iI]ndy
+*.[mM]atch
 *.journal
-*.match
 
-# OS generated files #
-######################
+# --- User settings (users and access rights, backup and build paths) ----------
+# Project/Sources/settings.4DSettings (structure settings) stays tracked.
+# Remove this rule if your team deliberately shares user settings.
+/Settings/*
+!/Settings/buildApp.4DSettings
+**/Settings/
+!/Project/Sources/settings.4DSettings
+!**/Project/Sources/settings.4DSettings
+# local *.4DSettings outside the component structure settings
+*.4DSettings
+!/Project/Sources/settings.4DSettings
+!**/Project/Sources/settings.4DSettings
+!/Settings/buildApp.4DSettings
+
+# --- Backups ------------------------------------------------------------------
+*.4[bB][kK]
+*.4[bB][lL]
+/Backup/
+**/Backup/
+
+# --- Compiled and built output ------------------------------------------------
+/Libraries/
+*.4[dD][zZ]
+Compiled Database/
+Final Application/
+/Build/
+Build/
+
+# --- Dependencies -------------------------------------------------------------
+# Components are declared in Project/Sources/dependencies.json (tracked).
+# Remove this rule if you embed components in the repository on purpose.
+/Components/
+**/Components/
+
+# --- Secrets ------------------------------------------------------------------
+# Web server certificates (cert.pem, key.pem), keys, environment files
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+.env
+.env.*
+
+# --- OS and editors -----------------------------------------------------------
 .DS_Store
-.DS_Store?
 ._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# --- AJUI_Tip : sorties des tests automatiques --------------------------------
+selftest/
+SelfTest_result.json
+SelfTest_errors.json
+Smoke_result.json
+codesky_*
+_codesky_*
+run4d_*.log
+Demo/AJUI_TipDemo/Templates/
+unit_renders/
+AJUI_Tip_unit_result.json

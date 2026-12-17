@@ -1,3 +1,47 @@
+# Analyse et réécriture d'AJUI Tip 2.0 (4D 21 R4)
+
+Réécriture réalisée le 17.12.2026 par Codesky (Grok Bot) pour Maurice Inzirillo, à partir de la 1.8.1 (commit 99cb4b0). L'analyse de la migration 1.8.0 suit plus bas.
+
+## Inventaire de la 1.8.1
+
+- 95 méthodes projet (5 partagées), une classe `Tip` (914 lignes, accesseurs vers les méthodes `AJUI_Tip_set*`), un formulaire `AJUI_Tip_container`.
+- `New AJUI_Tip` renvoie un objet dont 54 membres sont des `Formula` vers des méthodes (`AJUI_Tip_init_formulas`).
+- Dessin : `AJUI_Tip_drawTipbox` (629 lignes) via le composant 4D SVG (centaines d'appels DOM par bulle), `FONT LIST` appelé 2 fois par dessin.
+- Animations : un worker par animation (`CALL WORKER`, `DELAY PROCESS`, `CALL FORM`), état partagé dans `Storage.AJUI_Tip_Storage` et `<>AJUI_Tip_Storage`.
+
+## Points faibles relevés
+
+- `<>AJUI_Tip_Storage` garde toutes les instances (jamais libérées).
+- `AJUI_Tip_init_methods` crée une méthode dans l'hôte (`CONFIRM` + `METHOD SET CODE`) : intrusif, impossible en compilé.
+- Première apparition : un process attend 2 ticks puis `CALL FORM` (contournement d'affichage).
+- Dépendance 4D SVG obligatoire.
+- Accesseurs à double rôle selon `Count parameters`, pas de configuration par objet, pas de thèmes.
+- Commandes anciennes ou à éviter : `Copy parameters` (héritée), `DELAY PROCESS` pour animer, `CONFIRM`/`ALERT` dans un composant, `METHOD SET CODE`, variables interprocess.
+
+## Choix de la 2.0
+
+| Sujet | 1.8.1 | 2.0 |
+| --- | --- | --- |
+| API | méthodes + objet de `Formula` | classes dans `cs.AJUI_Tip` (`component_classStore_name`), configuration par objet, chaînage |
+| Dessin | 4D SVG (DOM) | texte SVG écrit par `TipRenderer`, un seul `DOM Parse XML variable` + `SVG EXPORT TO PICTURE`, cache de rendu |
+| Animations | workers + `Storage` | minuteur du sous-formulaire (`SET TIMER`, `On Timer`) ; la bulle est la valeur liée du sous-formulaire (`OBJECT SET VALUE` → `On Bound Variable Change`) |
+| Clics dans la bulle | méthode d'objet | `SVG Find element ID by coordinates` puis `CALL FORM` vers la fenêtre (contexte du formulaire hôte) |
+| Erreurs | `ALERT` | `throw` (signature `AJTP`), `Try`/`Catch` autour du XML |
+| Compatibilité | — | `TipLegacy` (54 fonctions), fonctions 1.8 de `cs.Tip`, modèles JSON 1.8, valeurs par défaut 1.8 |
+| ORDA | — | utilisé là où il sert : exemple 6 (classe d'entité qui fournit le texte, `EntitySelection` personnalisée) ; le composant lui-même n'a pas de données |
+
+## Vérifications
+
+Mac mini, 4D 21 R4 (F0012140), copie datée `~/Developer/Codesky/AJUI_Tip-2026-12-17/` :
+- compilation du composant et de la démo : 0 erreur, 0 avertissement ;
+- `AJUI_Tip_unitTests` : 36/36 ;
+- `Demo_SelfTest` (formulaire réel) : 13/13 ;
+- `Demo_SmokeAll` (11 exemples) : 35/35, captures dans `selftest/`.
+
+Non testé : clics et survols réels à la souris (simulés), Windows, contenu « formulaire hôte » (`content()`), composant compilé (licence de démonstration), 4D Server / client.
+
+---
+
 # Analyse d'AJUI Tip (migration 4D 21 R4)
 
 Composant 4D d'AJAR SA. Dépôt `AJARProject/AJUI_Tip_source`. Licence MIT, fichier `license`. Version après migration : **1.8.0** (4D 21 R4) ; `AJUI_Tip_info` renvoie `AJUI_Tip (v21 R4) : 1.8.0`. Avant la migration, la version était `1.7.2+Build47`, construite avec 4D 19 R7 (commit c39c02c « Build 1.7.2 with 19 R7 », tags existants `1.7.0` et `1.7.2+Build47`).

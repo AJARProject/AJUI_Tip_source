@@ -1,22 +1,7 @@
-﻿<!-- AJUI_Tip_info ( ) -> version -->
+# AJUI_Tip_info
 
+`AJUI_Tip_info` → Text
 
-## Description
+Renvoie le nom, la version de 4D et la version du composant : `AJUI_Tip (v21 R4) : 2.0.0`.
 
-Show the version info of the component.
-
-```4d
-  AJUI_Tip_info ( ) -> version
-```
-
-| Parameter | Type | In/Out | Description |
-| --------- | ---- | ------ | ----------- |
-| version | text | out | version info of the component |
-
-## Example
-
-```4d
-  var $version : Text
-
-  $version:=AJUI_Tip_info()  // AJUI_Tip (v21 R4) : 1.8.1
-```
+Returns the component name and version.
