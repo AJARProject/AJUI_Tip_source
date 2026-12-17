@@ -40,7 +40,7 @@ Function _translated($field : Text; $value : Text) : Text
 	var $keys : Object
 	var $k : Text
 	$keys:={name: {"Câble USB-C": "p1_name"; "Hub 7 ports": "p2_name"; "Écran 27 pouces": "p3_name"; "Clavier suisse": "p4_name"; "Souris sans fil": "p5_name"; "Disque SSD 2 To": "p6_name"; "Webcam HD": "p7_name"; "Casque audio": "p8_name"}; \
-		cat: {Accessoires: "p1_cat"; Écrans: "p3_cat"; Périphériques: "p4_cat"; Stockage: "p6_cat"; Vidéo: "p7_cat"; Audio: "p8_cat"}; \
+		cat: {Accessoires: "p1_cat"; "Écrans": "p3_cat"; "Périphériques": "p4_cat"; "Stockage": "p6_cat"; "Vidéo": "p7_cat"; "Audio": "p8_cat"}; \
 		desc: {"Câble tressé 1 m, 100 W.": "p1_desc"; "Hub USB 3.2 alimenté.": "p2_desc"; "Dalle IPS 2560 x 1440.": "p3_desc"; "Disposition CH-FR, rétroéclairé.": "p4_desc"; "Bluetooth, 3 appareils.": "p5_desc"; "NVMe PCIe 4.0.": "p6_desc"; "1080p, micro stéréo.": "p7_desc"; "Réduction de bruit active.": "p8_desc"}}
 	If ($keys[$field][$value]#Null)
 		$k:=$keys[$field][$value]
