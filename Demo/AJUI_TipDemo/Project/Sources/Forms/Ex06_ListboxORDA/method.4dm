@@ -10,7 +10,11 @@ Case of
 		Demo_seed()
 		Form.products:=ds.Product.all().orderBy("name")
 		Form.row:=0
-		Form.tip:=cs.AJUI_Tip.Tip.new({name: "row"; theme: "light"; position: "right-middle"; maxWidth: 260; autoPosition: True})
+		// position "right-middle" sans autoPosition : la bulle est à DROITE de la listbox (cible = bord droit de la listbox).
+		// Avec autoPosition, faute de place à droite de la fenêtre, elle était retournée à gauche de la cellule Stock,
+		// donc par-dessus les colonnes Catégorie et Prix : la bulle passait sous la souris, la listbox recevait On Mouse Leave
+		// et cachait la bulle, puis On Mouse Move la réaffichait : clignotement à chaque déplacement.
+		Form.tip:=cs.AJUI_Tip.Tip.new({name: "row"; theme: "light"; position: "right-middle"; maxWidth: 150})
 	: (($e.code=On Mouse Move) && ($e.objectName="lb"))
 		Ex06_hover(Num($e.row))  // ligne sous la souris, donnée par l'événement On Mouse Move
 	: (($e.code=On Mouse Leave) && ($e.objectName="lb"))

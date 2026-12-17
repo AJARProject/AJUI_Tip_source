@@ -365,21 +365,70 @@ Function path($bx : Real; $by : Real; $bw : Real; $bh : Real; $cr : Real; $aw : 
 	return $d
 	
 Function arrowSegments($x1 : Real; $y1 : Real; $xt : Real; $yt : Real; $x2 : Real; $y2 : Real; $curved : Boolean; $k : Real; $horizontal : Boolean) : Text
-	// base1 -> pointe -> base2 ; courbée : quadratiques tangentes au bord (flèche « bulle de BD »)
+	// base1 -> pointe -> base2.
+	// courbée : même tracé qu'en 1.8 (AJUI_Tip_drawTipbox) : petit arrondi à la base, côtés droits, pointe arrondie.
+	// L'ancienne version 2.0 reliait chaque base à la pointe par une seule quadratique dont le point de contrôle
+	// était sur le bord de la bulle : les côtés restaient couchés sur le bord puis montaient droit vers la pointe,
+	// d'où une pointe en aiguille (visible dans l'exemple 8, thème modern, arrowCurved vrai).
 	var $d : Text
+	var $su; $sv; $aw; $ah; $cs; $cw; $ch; $acw; $ach; $mw; $mh; $tw; $th : Real
+	var $u; $v : Collection
 	$d:=" L"+This.n($x1)+","+This.n($y1)
-	If ($curved)
-		If ($horizontal)
-			$d+=" Q"+This.n($x1+(($xt-$x1)*$k))+","+This.n($y1)+" "+This.n($xt)+","+This.n($yt)
-			$d+=" Q"+This.n($x2-(($x2-$xt)*$k))+","+This.n($y2)+" "+This.n($x2)+","+This.n($y2)
-		Else 
-			$d+=" Q"+This.n($x1)+","+This.n($y1+(($yt-$y1)*$k))+" "+This.n($xt)+","+This.n($yt)
-			$d+=" Q"+This.n($x2)+","+This.n($y2-(($y2-$yt)*$k))+" "+This.n($x2)+","+This.n($y2)
-		End if 
-	Else 
+	If (Not($curved))
 		$d+=" L"+This.n($xt)+","+This.n($yt)+" L"+This.n($x2)+","+This.n($y2)
+		return $d
 	End if 
+	// repère local : $u le long du bord, dans le sens du tracé ; $v vers la pointe
+	If ($horizontal)
+		$su:=Choose($x2>=$x1; 1; -1)
+		$sv:=Choose($yt>=$y1; 1; -1)
+	Else 
+		$su:=Choose($y2>=$y1; 1; -1)
+		$sv:=Choose($xt>=$x1; 1; -1)
+	End if 
+	$aw:=Abs($x2-$x1)
+	If (Not($horizontal))
+		$aw:=Abs($y2-$y1)
+	End if 
+	$ah:=Abs($yt-$y1)
+	If (Not($horizontal))
+		$ah:=Abs($xt-$x1)
+	End if 
+	$cs:=Round($ah*Num(This.options.arrow.cornerCurveStart); 0)
+	$cw:=Round(($aw/2)*Num(This.options.arrow.cornerCurveEnd); 0)
+	$ch:=Round($ah*Num(This.options.arrow.cornerCurveEnd); 0)
+	$acw:=Round((($aw/2)-0.5)*$k; 0)
+	$ach:=Round($ah*$k; 0)
+	$mw:=$acw-$cw
+	$mh:=$ach-$ch
+	$tw:=Round(($aw/2)-$acw; 0)
+	$th:=$ah-$ach
+	
+	// points (u; v) successifs
+	$u:=[]; $v:=[]
+	$u.push($cs); $v.push(0)                                  // contrôle de l'arrondi de base
+	$u.push($cs+$cw); $v.push($ch)                            // fin de l'arrondi de base
+	$u.push($cs+$cw+$mw); $v.push($ch+$mh)                     // pied de la pointe
+	$u.push($cs+$cw+$mw+$tw); $v.push($ch+$mh+$th)             // contrôle de la pointe
+	$u.push($cs+$cw+$mw+(2*$tw)); $v.push($ch+$mh+$th)         // autre pied de la pointe
+	$u.push($cs+$cw+(2*$mw)+$tw); $v.push($ch)                 // début de l'arrondi de base opposé
+	$u.push($cs+(2*$cw)+(2*$mw)+$tw); $v.push(0)               // contrôle
+	$u.push($cs+(2*$cw)+(2*$mw)+$tw); $v.push(0)               // retour sur le bord
+	
+	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u[0]; $v[0]; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u[1]; $v[1]; $horizontal)
+	$d+=" L"+This.lp($x1; $y1; $su; $sv; $u[2]; $v[2]; $horizontal)
+	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u[3]; $v[3]; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u[4]; $v[4]; $horizontal)
+	$d+=" L"+This.lp($x1; $y1; $su; $sv; $u[5]; $v[5]; $horizontal)
+	$d+=" Q"+This.lp($x1; $y1; $su; $sv; $u[6]; $v[6]; $horizontal)+" "+This.lp($x1; $y1; $su; $sv; $u[7]; $v[7]; $horizontal)
+	$d+=" L"+This.n($x2)+","+This.n($y2)
 	return $d
+	
+Function lp($x1 : Real; $y1 : Real; $su : Real; $sv : Real; $u : Real; $v : Real; $horizontal : Boolean) : Text
+	// point du repère local de la flèche -> coordonnées SVG "x,y"
+	If ($horizontal)
+		return This.n($x1+($su*$u))+","+This.n($y1+($sv*$v))
+	End if 
+	return This.n($x1+($sv*$v))+","+This.n($y1+($su*$u))
 	
 Function arc($cr : Real; $x : Real; $y : Real) : Text
 	If ($cr<=0)

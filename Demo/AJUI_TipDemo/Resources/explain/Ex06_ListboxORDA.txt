@@ -3,9 +3,10 @@ Une bulle qui suit la souris ligne par ligne dans une listbox ORDA, avec un text
 
 LE CODE
   On Load :        Form.products:=ds.Product.all().orderBy("name")
-                   Form.tip:=cs.AJUI_Tip.Tip.new({name: "row"; theme: "light"; position: "right-middle"; maxWidth: 260; autoPosition: True})
+                   Form.tip:=cs.AJUI_Tip.Tip.new({name: "row"; theme: "light"; position: "right-middle"; maxWidth: 150})   // bulle à droite de la listbox
   On Mouse Move :  Ex06_hover(Num(FORM Event.row))   // ligne sous la souris, fournie par l'événement
      LISTBOX GET CELL COORDINATES(*; "lb"; 4; $row; $l; $t; $r; $b)
+     $r:=bord droit de la listbox (OBJECT GET COORDINATES)
      Form.tip.at($l; $t; $r; $b).configure({text: Form.products[$row-1].tipText()}).show()
   Classe ProductEntity : Function tipText() renvoie le texte riche (nom, prix, stock en couleur).
   Classe ProductSelection : Function lowStock() (bouton « Stock faible »).

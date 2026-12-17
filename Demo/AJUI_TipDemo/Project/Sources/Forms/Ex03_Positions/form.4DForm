@@ -1,7 +1,7 @@
 {
 	"destination": "detailScreen",
 	"width": 800,
-	"height": 580,
+	"height": 620,
 	"windowTitle": "AJUI_Tip - 3. Positions, flèches et repli automatique",
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
@@ -259,7 +259,7 @@
 					"left": 20,
 					"top": 380,
 					"width": 760,
-					"height": 150,
+					"height": 190,
 					"dataSource": "Form.explain",
 					"enterable": false,
 					"scrollbarVertical": "automatic",
@@ -275,7 +275,7 @@
 				"close": {
 					"type": "button",
 					"left": 690,
-					"top": 540,
+					"top": 580,
 					"width": 90,
 					"height": 26,
 					"text": "Fermer",

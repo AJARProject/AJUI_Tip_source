@@ -10,7 +10,7 @@
 // L'ancienne version lisait les variables système MouseX/MouseY dans cette méthode projet :
 // erreur 7 « Il manque un argument de type numérique » (elles ne sont renseignées que dans une méthode objet
 // ou une méthode installée par ON EVENT CALL : doc Concepts/variables.md, commands-legacy/on-event-call.md).
-var $l; $t; $r; $b : Integer
+var $l; $t; $r; $b; $ll; $lt; $lr; $lb : Integer
 var $p : cs.ProductEntity
 If ($row=Form.row)
 	return   // même ligne : rien à faire
@@ -21,5 +21,7 @@ If (($row<1) || ($row>Form.products.length))
 	return 
 End if 
 $p:=Form.products[$row-1]
-LISTBOX GET CELL COORDINATES(*; "lb"; 4; $row; $l; $t; $r; $b)  // bord droit de la dernière colonne
+LISTBOX GET CELL COORDINATES(*; "lb"; 4; $row; $l; $t; $r; $b)
+OBJECT GET COORDINATES(*; "lb"; $ll; $lt; $lr; $lb)
+$r:=$lr  // bord droit de la listbox : la bulle (position "right-middle") se place à droite de la listbox, jamais sur les colonnes
 Form.tip.at($l; $t; $r; $b).configure({text: $p.tipText()}).show()
