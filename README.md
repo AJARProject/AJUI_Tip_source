@@ -1,11 +1,158 @@
 # AJUI Tip 2.0
 
+*[Version française ci-dessous](#ajui-tip-20-français)*
+
+4D component by AJAR SA that shows help bubbles ("tips") next to a form object: 12 positions, arrow, themes, rich text, icon, close box, action buttons, animations, guided tour, help mode, JSON templates.
+
+**4D 21 R4**, project mode. Version **2.0.0** (`AJUI_Tip_info` returns `AJUI_Tip (v21 R4) : 2.0.0`). MIT license (`license`).
+Version 2.0 is a class-based rewrite. Code written for 1.8 keeps working (see "Migrating from 1.8").
+
+## Main changes in 2.0 (1.8 → 2.0, 4D 21 R4)
+
+- **Class architecture.** The 88 internal (non-shared) 1.8 methods are replaced by 8 classes: `Tip`, `TipGroup`, `TipTour`, `TipThemes`, `TipLegacy`, and the internal classes `TipRenderer`, `TipFonts`, `TipRegistry`. From the host application, they are used through the `cs.AJUI_Tip` namespace: `cs.AJUI_Tip.Tip`, `cs.AJUI_Tip.TipGroup`, `cs.AJUI_Tip.TipTour`, `cs.AJUI_Tip.TipThemes.me`. `TipLegacy` is the object returned by `New AJUI_Tip`.
+- **Fluent API.** Configuration by object with flat keys (`cs.AJUI_Tip.Tip.new({target: "email"; text: "Invalid address"; theme: "error"})`). Setting functions return the tip, so they can be chained: `cs.AJUI_Tip.Tip.new("b"; "x").theme("dark").position("right").show()`.
+- **No more 4D SVG dependency.** `TipRenderer` writes the SVG directly (SVG text, then `SVG EXPORT TO PICTURE`), with a render cache. Straight and curved arrows (`arrowCurved`) are drawn by `TipRenderer.arrowSegments`. The component no longer declares any component (`Project/Sources/dependencies.json` is empty).
+- **Animations with `SET TIMER`.** Animations run in the timer of the tip's subform. No more workers, `DELAY PROCESS` or `Storage`.
+- **Built-in themes and JSON templates.** `cs.AJUI_Tip.TipThemes.me` provides 8 themes: `classic` (1.8 look), `light`, `dark`, `info`, `success`, `warning`, `error`, `modern`. Add a theme with `add(name; style)` and set the default theme with `setDefault(name)`. 1.8 JSON templates can still be read (`templateName`), and `$tip.export(name)` writes one.
+- **1.8 backward compatibility.** `New AJUI_Tip` returns a `TipLegacy` that has the 54 1.8 functions, and the lowercase 1.8 functions of `cs.Tip` still exist. See "Migrating from 1.8" and example 11.
+- **Localization in 5 languages.** The demo and the component are translated into English, French, German, Italian and Spanish (`Resources/{en,fr,de,it,es}.lproj/` of the component and of the demo). The guided tour labels (`TipTour`) come from the component's XLIFF files.
+- **Project mode, interpreted.** The project is in 4D 21 R4 project mode (`compatibilityVersion` 2140). The component is used from its sources, interpreted; building a compiled component has not been tested (see "Building the component").
+- **Repository.** Stronger `.gitignore` (data, caches, logs, user preferences, local settings, secrets). `Settings/directory.json`, a local file that contained a password hash, is no longer tracked by git; it remains in the history.
+
+## Quick start in 2 minutes
+
+1. **Declare the component** in the host application, `Project/Sources/dependencies.json`:
+   ```json
+   { "dependencies": { "AJUI_Tip": { "github": "AJARProject/AJUI_Tip_source" } } }
+   ```
+   or, for local sources (interpreted), `"AJUI_Tip": {}` plus an `environment4d.json` that gives the folder path (see `Demo/AJUI_TipDemo/environment4d.json.example`).
+2. **Add a subform object named `AJUI_Tip_sf` to the form**: hidden, detail form `AJUI_Tip_container`, on page 1 and in front (last object). Tips are created at the same level and appear in front of the other objects. Copy it from a demo form.
+3. **Write the code** (form method):
+   ```4d
+   : (FORM Event.code=On Load)
+       Form.tip:=cs.AJUI_Tip.Tip.new("btnSave"; "Saves the record (Cmd+S)")
+   : (FORM Event.code=On Mouse Enter)
+       Form.tip.show()
+   : (FORM Event.code=On Mouse Leave)
+       Form.tip.hide()
+   ```
+
+## Getting started with the demo (`Demo/AJUI_TipDemo`)
+
+**Requirement**: 4D 21 R4. The demo loads the component from the sources, at the root of the repository.
+
+1. In `Demo/AJUI_TipDemo/`, copy `environment4d.json.example` to `environment4d.json`. This file gives the component path (`"AJUI_Tip": "../.."`); it is not versioned (ignored by `.gitignore`). The demo's `Project/Sources/dependencies.json` declares `"AJUI_Tip": {}`.
+2. Open `Demo/AJUI_TipDemo/Project/AJUI_TipDemo.4DProject` with 4D 21 R4.
+3. At startup, `onStartup` calls `Demo_Start`, which forces English (`SET DATABASE LOCALIZATION("en")`), fills the `Product` table of example 6 on first launch (`Demo_seed`) and opens the "AJUI_Tip 2.0 - examples" launcher (form `Demo`).
+
+**The launcher** shows the 11 examples on the left, from the simplest to the most complex, and the "Automatic test (SelfTest)" button. On the right, under "Language", five buttons choose the language: English, Français, Deutsch, Italiano, Español. Hovering over an example button shows a tip that describes the example.
+
+| # | Form | Button title (English at startup) | What it shows |
+| --- | --- | --- | --- |
+| 1 | `Ex01_Minimal` | 1. Minimal: a tip in 2 lines | a tip in 2 lines, `show` / `hide` / `toggle` |
+| 2 | `Ex02_Styles` | 2. Style: themes and flat settings | the 8 built-in themes, flat `style()`, chaining |
+| 3 | `Ex03_Positions` | 3. Positions, arrows and automatic fallback | 12 positions, arrow, `autoPosition` |
+| 4 | `Ex04_RichContent` | 4. Rich content: title, tags, icon, width, actions | title, rich text, icon, `maxWidth`, close box, action buttons |
+| 5 | `Ex05_Animations` | 5. Animations: fade, blink, jump, duration | `fade`, `blink`, `jump`, `showFor` |
+| 6 | `Ex06_ListboxORDA` | 6. ORDA listbox: one tip per hovered row | one tip per hovered row, `at()`, text built by the entity (`ProductEntity.tipText()`) |
+| 7 | `Ex07_Validation` | 7. Input validation: error messages next to the fields | input errors next to the fields (`TipGroup`, `find`) |
+| 8 | `Ex08_Tour` | 8. Guided tour (TipTour) | guided tour `TipTour` (Previous / Next / Done) |
+| 9 | `Ex09_HelpMode` | 9. Help mode: all tips at once (TipGroup) | "help mode": all tips at once |
+| 10 | `Ex10_Templates` | 10. JSON templates and custom theme | custom theme (`TipThemes`), JSON templates `export` / `templateName` |
+| 11 | `Ex11_Legacy` | 11. Existing 1.8 code: New AJUI_Tip | 1.8 API (`New AJUI_Tip`) next to the 2.0 API |
+
+**Changing the language.** Clicking a language button calls `Demo_language`, which applies `SET DATABASE LOCALIZATION` to the demo and to the component for the session, then updates the labels of the launcher that is already displayed. Examples opened afterwards are shown in that language. At the next startup, the demo starts in English again.
+
+**Explanation panel.** At the bottom of each example, a black panel in the Menlo font explains the code of the example. The text comes from `Resources/<language>.lproj/explain/<example>.txt` (`Localized document path`), falling back to `Resources/explain/<example>.txt` (English).
+
+**Tests.**
+- From the launcher: the "Automatic test (SelfTest)" button runs `Demo_SelfTest` (13 checks in a real form). Result: `SelfTest_result.json`.
+- `Demo_SmokeAll` (35 checks, one script per example, screenshots in `selftest/`): result `Smoke_result.json`.
+- From the command line: `--startup-method Demo_SelfTest_quit` or `Demo_SmokeAll_quit`.
+- Component unit tests, without a form: run the `AJUI_Tip_unitTests` method in the `Project/AJUI_Tip.4DProject` project. Expected result: 36 checks passed, 0 failed, in `AJUI_Tip_unit_result.json` (`passed` = 36, `failed` = 0). From the command line (headless): `--startup-method AJUI_Tip_unitTests_quit`.
+
+## API
+
+The classes are published in the `cs.AJUI_Tip` namespace.
+
+### `cs.AJUI_Tip.Tip`
+
+Creation: `cs.AJUI_Tip.Tip.new("target"; "text")`, `cs.AJUI_Tip.Tip.new({...configuration...})`, or `cs.AJUI_Tip.Tip.new({templateName; templatePath})` (1.8 JSON template).
+
+Flat configuration (`new({...})` or `configure({...})`): `target`, `text` (or `label`), `title`, `position`, `theme`, `style` (object), `arrow` (object), `closeBox`, `name`, `duration`, `maxWidth`, `autoPosition`, `fade` (boolean or ms), `placeholder`, `at` ({left; top; right; bottom}), `icon` (picture), `actions` (collection), `on` ({show; hide; close; action: Formula}). The objects of the 1.8 structure (`global`, `text`, `target`, `container`, `arrow`, `closeBox`, `animation`...) are also accepted.
+
+| Function | Role |
+| --- | --- |
+| `show()` / `hide()` / `toggle()` / `showFor(ms)` / `destroy()` | show, hide |
+| `configure(obj)` / `theme(name)` / `style(obj)` / `arrowStyle(obj)` | settings |
+| `position(pos)` | `top-left` ... `right-bottom`, or `top` / `bottom` / `left` / `right` |
+| `at(l; t; r; b)` | target a rectangle (listbox cell, picture area) |
+| `withTitle(t)` / `withIcon(pict; size)` / `withActions(coll)` | content |
+| `duration(ms)` / `fade(in; out; msIn; msOut)` / `blink(n; ms)` / `jump(n; offset; ms)` | animations |
+| `autoPosition(bool)` / `placeholder(name)` | placement |
+| `on(event; formula)` | `show`, `hide`, `close` (close box), `action` ($1 = id, $2 = tip) |
+| `render()` / `svg()` / `toObject()` / `export(name; folder)` | picture, SVG, settings, JSON template |
+| `isVisible`, `objectName`, `lastError` | computed properties |
+
+All setting functions return the tip: `cs.AJUI_Tip.Tip.new("b"; "x").theme("dark").position("right").show()`.
+The 55 lowercase 1.8 functions of `cs.Tip` (`name`, `padding`, `fontColor`, `tipDuration`...) still exist: without a parameter they read, with a parameter they write.
+
+### Other classes
+
+- `cs.AJUI_Tip.TipGroup.new(definitions; commonSettings)`: `showAll()`, `hideAll()`, `toggle()`, `theme(name)`, `add(def)`, `find(target)`.
+- `cs.AJUI_Tip.TipTour.new(steps; options)`: `start()`, `next()`, `previous()`, `goTo(n)`, `stop()`, `onStep(f)`, `onEnd(f)`, `isRunning`. Step = `{target; title; text; position}`. Labels: `options.labels`.
+- `cs.AJUI_Tip.TipThemes.me` (process singleton): `add(name; style)`, `get(name)`, `names()`, `setDefault(name)`. Built-in themes: `classic` (1.8 look), `light`, `dark`, `info`, `success`, `warning`, `error`, `modern`.
+
+### Shared methods (unchanged)
+
+`New AJUI_Tip` (1.8 API), `AJUI_Tip` (returns the `cs.Tip` class), `AJUI_Tip_info`, `AJUI_Tip_clearCache`, `AJUI_Tip_loadTemplates`. Reference pages: `Documentation/Methods`.
+
+## Migrating from 1.8
+
+1.8 code compiles and runs without changes: `New AJUI_Tip` returns a `TipLegacy` object that has the 54 1.8 functions (`TipName`, `TargetName`, `TextLabel`, `BackgroundColor`, `Show`, `Hide`, `Export`...). 1.8 JSON templates are read back as they are.
+
+**Changes to be aware of**
+
+- 4D SVG is no longer used or declared: the SVG is written directly. If the host uses 4D SVG for itself, it must declare it in its own `dependencies.json`.
+- The host method `AJUI_Tip_getSubFormSize` is no longer created (no more `CONFIRM` or `METHOD SET CODE`). The "host form inside the tip" content (`content()` / `SubformName`) is **experimental and untested**: a component cannot use the host's project forms (4D documentation, "Components").
+- No more workers or `Storage`: animations run in the subform timer (`SET TIMER`, 1/60 s step). `<>AJUI_Tip_Storage` and `Storage.AJUI_Tip_Storage` no longer exist.
+- Rendering: same sizes as in 1.8; the close box is at the top right (bottom right in 1.8); the shadow uses a standard SVG filter.
+- Missing subform object: explicit 4D error (`throw`, signature `AJTP`) instead of an `ALERT`.
+- Duplicated objects are named `AJUI_Tip_sf_<name>` (1.8: `AJUI_Tip_sf_page<N>_<name>` on a page).
+- `autoPosition` keeps the fallback position it found: call `position()` again before `show()` to start again from the intended position.
+- `New AJUI_Tip` returns a class instance: reads such as `$tip.global.name` work, but `$tip.global:={...}` (replacing the whole object) is no longer possible; `JSON Stringify($tip)` no longer gives the settings, use `$tip.tip.toObject()`.
+- The 88 internal (non-shared) methods have been replaced by the classes `Tip`, `TipRenderer`, `TipFonts`, `TipRegistry`, `TipThemes`, `TipGroup`, `TipTour`, `TipLegacy`.
+
+## Performance (measured)
+
+Mac mini, 4D 21 R4 (F0012140), interpreted, 200 renders of the same tip, 3 runs (17.12.2026):
+
+| Measurement | 1.8.1 (`AJUI_Tip_drawTipbox` + 4D SVG) | 2.0 (`TipRenderer`) |
+| --- | --- | --- |
+| plain tip | 87 to 89 ms | 72 to 94 ms (comparable) |
+| with shadow, close box, curved arrow | 147 to 155 ms | 91 to 110 ms (about -35 %) |
+| same tip already rendered (cache) | no cache | 7 ms |
+
+`FONT LIST` (called twice per render in 1.8) costs less than 1 ms for 200 calls: the font cache saves almost no time. Animations no longer start a worker; the first appearance no longer waits 2 ticks in a separate process (not timed).
+
+## Tests
+
+- Component: `AJUI_Tip_unitTests` (36 pure checks: rendering, positions, arrows, rich text, templates, 1.8 API, animations), run without an interface.
+- Demo, in real forms: `Demo_SelfTest` (13 checks: display, fade, close box through the subform, tour, group, 1.8 API, error) and `Demo_SmokeAll` (35 checks, runs one script per example and saves screenshots in `selftest/`). Results: `SelfTest_result.json`, `Smoke_result.json`.
+- Clicks and hovers are simulated (`EXECUTE METHOD IN SUBFORM`, direct calls): a real mouse test is still to be done (see the list in the PR).
+
+## Building the component
+
+`AJUI_Tip_buildComponent` (or Design > Build Application) with `Settings/buildApp.4DSettings`. Requires a 4D license (not the demo version).
+
+---
+
+# AJUI Tip 2.0 (Français)
+
 Composant 4D d'AJAR SA qui affiche des bulles d'aide (« tips ») à côté d'un objet de formulaire : 12 positions, flèche, thèmes, texte riche, icône, case de fermeture, boutons d'action, animations, visite guidée, mode aide, modèles JSON.
 
 **4D 21 R4**, mode projet. Version **2.0.0** (`AJUI_Tip_info` renvoie `AJUI_Tip (v21 R4) : 2.0.0`). Licence MIT (`license`).
 La 2.0 est une réécriture en classes. Le code écrit pour la 1.8 continue de fonctionner (voir « Migrer depuis 1.8 »).
-
-[English version below](#ajui-tip-20-english)
 
 ## Principaux changements de la 2.0 (1.8 → 2.0, 4D 21 R4)
 
@@ -144,50 +291,3 @@ Mac mini, 4D 21 R4 (F0012140), interprété, 200 dessins de la même bulle, 3 la
 ## Construire le composant
 
 `AJUI_Tip_buildComponent` (ou Développement > Générer l'application) avec `Settings/buildApp.4DSettings`. Nécessite une licence 4D (pas la version de démonstration).
-
----
-
-# AJUI Tip 2.0 (English)
-
-4D component by AJAR SA that shows help bubbles ("tips") next to a form object: 12 positions, arrow, themes, rich text, icon, close box, action buttons, animations, guided tour, help mode, JSON templates. **4D 21 R4**, project mode, version **2.0.0**, MIT license. Version 2.0 is a class-based rewrite; 1.8 code keeps working.
-
-**Main changes in 2.0 (1.8 → 2.0, 4D 21 R4)**
-
-- **Class architecture**: the 88 internal 1.8 methods are replaced by 8 classes. From the host: `cs.AJUI_Tip.Tip`, `cs.AJUI_Tip.TipGroup`, `cs.AJUI_Tip.TipTour`, `cs.AJUI_Tip.TipThemes.me`; `TipLegacy` is returned by `New AJUI_Tip`. Internal classes: `TipRenderer`, `TipFonts`, `TipRegistry`.
-- **Fluent API**: configuration by object with flat keys; setting functions return the tip and can be chained.
-- **No more 4D SVG dependency**: `TipRenderer` writes the SVG text directly, with a render cache; straight and curved arrows (`arrowCurved`) are drawn by `TipRenderer.arrowSegments`. The component declares no dependency.
-- **Animations with `SET TIMER`**: animations run in the timer of the tip subform; no more workers, `DELAY PROCESS` or `Storage`.
-- **Built-in themes and JSON templates**: 8 themes (`classic` = 1.8 look, `light`, `dark`, `info`, `success`, `warning`, `error`, `modern`); 1.8 JSON templates are still read.
-- **1.8 backward compatibility**: `New AJUI_Tip` returns a `TipLegacy` with the 54 1.8 functions.
-- **Localization in 5 languages**: English, French, German, Italian, Spanish (`Resources/{en,fr,de,it,es}.lproj/`).
-- **Project mode, interpreted**: 4D 21 R4 project mode; the component is used from its sources, interpreted. A compiled component build has not been tested.
-- **Repository**: stronger `.gitignore`; `Settings/directory.json` (a local file that contained a password hash) is no longer tracked, but remains in the history.
-
-**Quick start**
-
-1. Declare the component in the host `Project/Sources/dependencies.json`: `{"dependencies": {"AJUI_Tip": {"github": "AJARProject/AJUI_Tip_source"}}}` (or a local path through `environment4d.json`).
-2. Add a subform object named `AJUI_Tip_sf` to the form: hidden, detail form `AJUI_Tip_container`, on page 1 and in front (last object).
-3. `Form.tip:=cs.AJUI_Tip.Tip.new("btnSave"; "Saves the record")` in On Load, then `Form.tip.show()` / `Form.tip.hide()`.
-
-**Getting started with the demo (`Demo/AJUI_TipDemo`)**
-
-Requires 4D 21 R4.
-
-1. In `Demo/AJUI_TipDemo/`, copy `environment4d.json.example` to `environment4d.json` (component path `"../.."`; not versioned).
-2. Open `Demo/AJUI_TipDemo/Project/AJUI_TipDemo.4DProject` with 4D 21 R4.
-3. At startup, `Demo_Start` forces English (`SET DATABASE LOCALIZATION("en")`), seeds the `Product` table of example 6 on first launch, and opens the launcher "AJUI_Tip 2.0 - examples".
-
-The launcher lists the 11 examples (Ex01 to Ex11, same order as the French table above) and the "Automatic test (SelfTest)" button. On the right, the "Language" buttons English, Français, Deutsch, Italiano, Español switch the language of the demo and the component for the session (`Demo_language`); the next startup is English again.
-
-At the bottom of each example, a black box in Menlo explains its code, read from `Resources/<language>.lproj/explain/<example>.txt` (fallback: `Resources/explain/`, English).
-
-Tests: the "Automatic test (SelfTest)" button runs `Demo_SelfTest` (13 checks, result `SelfTest_result.json`); `Demo_SmokeAll` runs 35 checks across the examples (`Smoke_result.json`). Component unit tests: run `AJUI_Tip_unitTests` in `Project/AJUI_Tip.4DProject`; expected result 36 passed, 0 failed in `AJUI_Tip_unit_result.json` (headless: `--startup-method AJUI_Tip_unitTests_quit`).
-
-
-**API**: `cs.AJUI_Tip.Tip` (configured by object with flat keys, chainable: `configure`, `theme`, `style`, `position`, `at`, `withTitle`, `withIcon`, `withActions`, `fade`, `blink`, `jump`, `showFor`, `on`, `show`, `hide`, `toggle`, `render`, `svg`, `export`), `cs.AJUI_Tip.TipGroup`, `cs.AJUI_Tip.TipTour`, `cs.AJUI_Tip.TipThemes.me`. Shared methods are unchanged: `New AJUI_Tip` (1.8 API, all 54 functions), `AJUI_Tip`, `AJUI_Tip_info`, `AJUI_Tip_clearCache`, `AJUI_Tip_loadTemplates`.
-
-**Breaking changes**: 4D SVG is no longer used; the host method `AJUI_Tip_getSubFormSize` is no longer created and host-form content is experimental and untested; no more workers or `Storage` (animations use the subform timer); the close box is now top-right; a missing `AJUI_Tip_sf` object throws a 4D error instead of an alert; `New AJUI_Tip` returns a class instance (read access to `global`, `text`... still works).
-
-**Performance** (Mac mini, interpreted, 200 renders): plain tip 87–89 ms (1.8.1) vs 72–94 ms (2.0); with shadow, close box and curved arrow 147–155 ms vs 91–110 ms; cached re-render 7 ms.
-
-**Tests**: `AJUI_Tip_unitTests` (36 checks, headless), `Demo_SelfTest` (13 checks in a real form) and `Demo_SmokeAll` (35 checks across the 11 examples, with screenshots). Clicks and hovers are simulated; a manual mouse test is still required.
