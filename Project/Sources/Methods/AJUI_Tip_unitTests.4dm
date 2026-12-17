@@ -1,4 +1,8 @@
 //%attributes = {"invisible":true}
+// ----------------------------------------------------
+// Réécriture 2.0 pour 4D 21 R4 : Grok Bot (Codesky), sous la supervision de Maurice Inzirillo — 17.12.2026
+// Licence : MIT (voir le fichier « license » à la racine du dépôt)
+// ----------------------------------------------------
 #DECLARE($quit : Boolean)
 // Tests unitaires du composant, sans formulaire : rendu, positions, flèches, texte riche, modèles, API 1.8, animations,
 // + rendus PNG (unit_renders/) et mesure (200 rendus). Résultat : AJUI_Tip_unit_result.json (dossier du projet).

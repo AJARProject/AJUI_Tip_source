@@ -1,3 +1,7 @@
+// ----------------------------------------------------
+// Réécriture 2.0 pour 4D 21 R4 : Grok Bot (Codesky), sous la supervision de Maurice Inzirillo — 17.12.2026
+// Licence : MIT (voir le fichier « license » à la racine du dépôt)
+// ----------------------------------------------------
 // TipRegistry — noms automatiques et bulles visibles du process (pour AJUI_Tip_clearCache / hideAll).
 // Ne garde que les bulles affichées : une bulle cachée n'est plus référencée (pas de fuite, contrairement
 // à <>AJUI_Tip_Storage en 1.8).

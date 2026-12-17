@@ -1,4 +1,8 @@
 //%attributes = {"invisible":true}
+// ----------------------------------------------------
+// AJUI_Tip 2.0 pour 4D 21 R4 (projet d'exemples) : Grok Bot (Codesky), sous la supervision de Maurice Inzirillo — 17.12.2026
+// Licence : MIT (voir le fichier « license » à la racine du dépôt)
+// ----------------------------------------------------
 // test automatique : exécute le script Form.smoke.steps du formulaire courant, une étape par tick de minuteur
 // étape = {name; do: Formula; check: Formula -> Boolean; wait: ticks supplémentaires avant le contrôle}
 var $s : Object

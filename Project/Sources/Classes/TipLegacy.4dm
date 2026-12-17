@@ -1,3 +1,7 @@
+// ----------------------------------------------------
+// Réécriture 2.0 pour 4D 21 R4 : Grok Bot (Codesky), sous la supervision de Maurice Inzirillo — 17.12.2026
+// Licence : MIT (voir le fichier « license » à la racine du dépôt)
+// ----------------------------------------------------
 // TipLegacy — objet renvoyé par la méthode partagée « New AJUI_Tip » (API 1.8 à majuscules).
 // Enveloppe un cs.Tip (propriété tip) : chaque fonction 1.8 relaie vers l'accesseur 2.0 correspondant ;
 // sans paramètre elle renvoie la valeur. Les propriétés 1.8 (global, text, target, container, arrow,

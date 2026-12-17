@@ -1,3 +1,7 @@
+// ----------------------------------------------------
+// Réécriture 2.0 pour 4D 21 R4 : Grok Bot (Codesky), sous la supervision de Maurice Inzirillo — 17.12.2026
+// Licence : MIT (voir le fichier « license » à la racine du dépôt)
+// ----------------------------------------------------
 // cs.AJUI_Tip.TipGroup — un ensemble de bulles affichées ou cachées ensemble (mode « aide », légende...).
 //   $help:=cs.AJUI_Tip.TipGroup.new([{target: "name"; text: "Nom complet"}; {target: "email"; text: "..."}]; {theme: "info"})
 //   $help.toggle()

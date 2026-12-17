@@ -1,3 +1,7 @@
+// ----------------------------------------------------
+// Réécriture 2.0 pour 4D 21 R4 : Grok Bot (Codesky), sous la supervision de Maurice Inzirillo — 17.12.2026
+// Licence : MIT (voir le fichier « license » à la racine du dépôt)
+// ----------------------------------------------------
 // TipFonts — résout une liste de polices "Arial,Helvetica" vers la première police installée.
 // Singleton de process : FONT LIST n'est appelé qu'une fois par process (1.8 l'appelait deux fois par dessin).
 // https://developer.4d.com/docs/21-R4/Concepts/classes#singleton-classes

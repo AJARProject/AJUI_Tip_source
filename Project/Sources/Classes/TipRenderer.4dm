@@ -1,3 +1,7 @@
+// ----------------------------------------------------
+// Réécriture 2.0 pour 4D 21 R4 : Grok Bot (Codesky), sous la supervision de Maurice Inzirillo — 17.12.2026
+// Licence : MIT (voir le fichier « license » à la racine du dépôt)
+// ----------------------------------------------------
 // TipRenderer — dessine une bulle AJUI_Tip en SVG (texte), sans dépendance au composant 4D SVG.
 // Entrée : les options d'un cs.Tip (text, container, arrow, closeBox, subForm, icon, footer, debug, target.tipPosition).
 // Sortie : {svg; picture; width; height; side; body; content}. Classe pure : testable sans formulaire.
