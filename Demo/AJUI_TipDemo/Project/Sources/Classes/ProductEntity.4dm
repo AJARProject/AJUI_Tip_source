@@ -37,13 +37,56 @@ Function get displayDescription() : Text
 	return This._translated("desc"; This.description)
 	
 Function _translated($field : Text; $value : Text) : Text
-	var $keys : Object
+	// données de démonstration enregistrées en français -> clé XLIFF (pas de littéral objet : les clés accentuées ne compilent pas)
 	var $k : Text
-	$keys:={name: {"Câble USB-C": "p1_name"; "Hub 7 ports": "p2_name"; "Écran 27 pouces": "p3_name"; "Clavier suisse": "p4_name"; "Souris sans fil": "p5_name"; "Disque SSD 2 To": "p6_name"; "Webcam HD": "p7_name"; "Casque audio": "p8_name"}; \
-		cat: {Accessoires: "p1_cat"; "Écrans": "p3_cat"; "Périphériques": "p4_cat"; "Stockage": "p6_cat"; "Vidéo": "p7_cat"; "Audio": "p8_cat"}; \
-		desc: {"Câble tressé 1 m, 100 W.": "p1_desc"; "Hub USB 3.2 alimenté.": "p2_desc"; "Dalle IPS 2560 x 1440.": "p3_desc"; "Disposition CH-FR, rétroéclairé.": "p4_desc"; "Bluetooth, 3 appareils.": "p5_desc"; "NVMe PCIe 4.0.": "p6_desc"; "1080p, micro stéréo.": "p7_desc"; "Réduction de bruit active.": "p8_desc"}}
-	If ($keys[$field][$value]#Null)
-		$k:=$keys[$field][$value]
+	$k:=""
+	Case of 
+		: (($field="name") && ($value="Câble USB-C"))
+			$k:="p1_name"
+		: (($field="name") && ($value="Hub 7 ports"))
+			$k:="p2_name"
+		: (($field="name") && ($value="Écran 27 pouces"))
+			$k:="p3_name"
+		: (($field="name") && ($value="Clavier suisse"))
+			$k:="p4_name"
+		: (($field="name") && ($value="Souris sans fil"))
+			$k:="p5_name"
+		: (($field="name") && ($value="Disque SSD 2 To"))
+			$k:="p6_name"
+		: (($field="name") && ($value="Webcam HD"))
+			$k:="p7_name"
+		: (($field="name") && ($value="Casque audio"))
+			$k:="p8_name"
+		: (($field="cat") && ($value="Accessoires"))
+			$k:="p1_cat"
+		: (($field="cat") && ($value="Écrans"))
+			$k:="p3_cat"
+		: (($field="cat") && ($value="Périphériques"))
+			$k:="p4_cat"
+		: (($field="cat") && ($value="Stockage"))
+			$k:="p6_cat"
+		: (($field="cat") && ($value="Vidéo"))
+			$k:="p7_cat"
+		: (($field="cat") && ($value="Audio"))
+			$k:="p8_cat"
+		: (($field="desc") && ($value="Câble tressé 1 m, 100 W."))
+			$k:="p1_desc"
+		: (($field="desc") && ($value="Hub USB 3.2 alimenté."))
+			$k:="p2_desc"
+		: (($field="desc") && ($value="Dalle IPS 2560 x 1440."))
+			$k:="p3_desc"
+		: (($field="desc") && ($value="Disposition CH-FR, rétroéclairé."))
+			$k:="p4_desc"
+		: (($field="desc") && ($value="Bluetooth, 3 appareils."))
+			$k:="p5_desc"
+		: (($field="desc") && ($value="NVMe PCIe 4.0."))
+			$k:="p6_desc"
+		: (($field="desc") && ($value="1080p, micro stéréo."))
+			$k:="p7_desc"
+		: (($field="desc") && ($value="Réduction de bruit active."))
+			$k:="p8_desc"
+	End case 
+	If ($k#"")
 		return Demo_tr($k)
 	End if 
 	return $value  // produit ajouté par l'utilisateur : affiché tel quel
