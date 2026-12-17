@@ -1,3 +1,129 @@
+# AJUI Tip 2.0 analysis and rewrite (4D 21 R4)
+
+*[Version française ci-dessous](#analyse-et-réécriture-dajui-tip-20-4d-21-r4)*
+
+Rewrite carried out on 17.12.2026 by Codesky (Grok Bot) for Maurice Inzirillo, starting from 1.8.1 (commit 99cb4b0). The analysis of the 1.8.0 migration follows below.
+
+## Inventory of 1.8.1
+
+- 95 project methods (5 shared), one `Tip` class (914 lines, accessors to the `AJUI_Tip_set*` methods), one form `AJUI_Tip_container`.
+- `New AJUI_Tip` returns an object whose 54 members are `Formula`s pointing to methods (`AJUI_Tip_init_formulas`).
+- Drawing: `AJUI_Tip_drawTipbox` (629 lines) through the 4D SVG component (hundreds of DOM calls per tip), `FONT LIST` called twice per render.
+- Animations: one worker per animation (`CALL WORKER`, `DELAY PROCESS`, `CALL FORM`), shared state in `Storage.AJUI_Tip_Storage` and `<>AJUI_Tip_Storage`.
+
+## Weaknesses found
+
+- `<>AJUI_Tip_Storage` keeps every instance (never released).
+- `AJUI_Tip_init_methods` creates a method in the host (`CONFIRM` + `METHOD SET CODE`): intrusive, impossible in compiled mode.
+- First appearance: a process waits 2 ticks and then calls `CALL FORM` (display workaround).
+- Mandatory 4D SVG dependency.
+- Accessors with a double role depending on `Count parameters`, no configuration by object, no themes.
+- Old commands or commands to avoid: `Copy parameters` (inherited), `DELAY PROCESS` to animate, `CONFIRM`/`ALERT` in a component, `METHOD SET CODE`, interprocess variables.
+
+## Choices made for 2.0
+
+| Topic | 1.8.1 | 2.0 |
+| --- | --- | --- |
+| API | methods + object of `Formula`s | classes in `cs.AJUI_Tip` (`component_classStore_name`), configuration by object, chaining |
+| Drawing | 4D SVG (DOM) | SVG text written by `TipRenderer`, a single `DOM Parse XML variable` + `SVG EXPORT TO PICTURE`, render cache |
+| Animations | workers + `Storage` | subform timer (`SET TIMER`, `On Timer`); the tip is the bound value of the subform (`OBJECT SET VALUE` → `On Bound Variable Change`) |
+| Clicks inside the tip | object method | `SVG Find element ID by coordinates` then `CALL FORM` to the window (host form context) |
+| Errors | `ALERT` | `throw` (signature `AJTP`), `Try`/`Catch` around the XML |
+| Compatibility | — | `TipLegacy` (54 functions), 1.8 functions of `cs.Tip`, 1.8 JSON templates, 1.8 default values |
+| ORDA | — | used where it helps: example 6 (entity class that provides the text, custom `EntitySelection`); the component itself has no data |
+
+## Checks
+
+Mac mini, 4D 21 R4 (F0012140), dated copy `~/Developer/Codesky/AJUI_Tip-2026-12-17/`:
+- compilation of the component and of the demo: 0 errors, 0 warnings;
+- `AJUI_Tip_unitTests`: 36/36;
+- `Demo_SelfTest` (real form): 13/13;
+- `Demo_SmokeAll` (11 examples): 35/35, screenshots in `selftest/`.
+
+Not tested: real mouse clicks and hovers (simulated), Windows, "host form" content (`content()`), compiled component (demo license), 4D Server / client.
+
+---
+
+# AJUI Tip analysis (4D 21 R4 migration)
+
+4D component by AJAR SA. Repository `AJARProject/AJUI_Tip_source`. MIT license, `license` file. Version after migration: **1.8.0** (4D 21 R4); `AJUI_Tip_info` returns `AJUI_Tip (v21 R4) : 1.8.0`. Before the migration, the version was `1.7.2+Build47`, built with 4D 19 R7 (commit c39c02c "Build 1.7.2 with 19 R7", existing tags `1.7.0` and `1.7.2+Build47`).
+
+Done with Cursor / Grok Bot (Codesky) for Maurice Inzirillo.
+
+## What the component does
+
+AJUI Tip shows a help bubble next to a form object (the "target"). The bubble is drawn in SVG (4D SVG component) and then displayed either as a picture or in a duplicated subform (`AJUI_Tip_container`, `OBJECT DUPLICATE` + `OBJECT SET SUBFORM`).
+
+The host creates an instance with `New AJUI_Tip` (an object whose members are `Formula`s pointing to the `AJUI_Tip_set*` methods, which act both as setter and getter depending on `Count parameters`), or with the `cs.Tip` class returned by `AJUI_Tip`. Instances are referenced in the interprocess variable `<>AJUI_Tip_Storage` and in `Storage.AJUI_Tip_Storage`. Animations (blink, jump, fade, duration) run in workers (`CALL WORKER`, `KILL WORKER`) and redraw the form through `CALL FORM`.
+
+## Structure
+
+| Location | Role |
+| --- | --- |
+| `Project/AJUI_Tip.4DProject` | Component project. Before migration: only the 4D comment. Now `compatibilityVersion` 2140 and `tokenizedText` false. |
+| `Project/Sources/Methods` | 95 project methods. |
+| `Project/Sources/Classes/Tip.4dm` | `Tip` class (setters/getters that call the `AJUI_Tip_set*` methods). |
+| `Project/Sources/Forms` | `AJUI_Tip_container` (tip subform). The five `zz_*` test forms were removed (see Cleanup). |
+| `Project/Sources/dependencies.json` | **New.** Declares 4D SVG (`github: 4d/4D-SVG`). |
+| `Settings/buildApp.4DSettings` | **New.** Component build (`BuildComponent` True, name `AJUI_Tip`). The `.gitignore` ignored this file; the line was removed. |
+| `Documentation/Methods` | Markdown reference pages of the 5 shared methods. |
+
+## Shared API
+
+Methods with `"shared":true`: `New AJUI_Tip`, `AJUI_Tip` (returns `cs.Tip`), `AJUI_Tip_info`, `AJUI_Tip_clearCache`, `AJUI_Tip_loadTemplates`. Names, attributes (`shared`, `invisible`) and behavior are unchanged.
+
+## Dependencies
+
+- **4D SVG**: `SVG_New`, `SVG_New_path`, `SVG_PATH_LINE_TO`, `SVG_PATH_CURVE`, `SVG_PATH_ARC`, `SVG_SET_OPACITY`, `SVG_New_textArea`, `SVG_Define_filter`, `SVG_Filter_*`, `SVG_Export_to_picture`, etc. In 4D 21 R4, without a declaration in `dependencies.json`, these calls do not compile. With the declaration, compilation succeeds, and a host that only declares AJUI_Tip receives 4D SVG automatically (verified: 4D SVG 21.10 downloaded from GitHub).
+- **Plug-ins**: none.
+- No tables.
+
+## 4D 21 R4 migration
+
+With `compatibilityVersion` 2140, the first compilation attempt produced 1,539 errors and 209 warnings: undeclared local variables, `$0`/`$1` parameters outside a prototype, obsolete `C_*` directives. Before that, with the old project file, compilation succeeded with 384 warnings.
+
+What was done:
+
+1. **Tokens removed.** The `:C` (commands) and `:K` (constants) suffixes were removed from the code (not from strings or comments), as in AJUI_Animate.
+2. **`var`.** The directives `C_TEXT`, `C_LONGINT`, `C_REAL`, `C_OBJECT`, `C_BOOLEAN`, `C_COLLECTION`, `C_PICTURE`, `C_TIME` ([Variables](https://developer.4d.com/docs/21-R4/Concepts/variables)) are replaced by `var`. Undeclared local variables are typed with **the type the compiler already gave them** (compiler symbols, `generateSymbols` option of `Compile project`): for example, an undeclared numeric local variable stays `Real`. The compiled code therefore keeps the same types.
+3. **`#DECLARE`.** In methods, `$1`, `$2`… become `$param1`, `$param2`… and `$0` becomes `$result` (or `$return` when `$result` already existed), declared by `#DECLARE(...) -> $result : Type` ([Parameters](https://developer.4d.com/docs/21-R4/Concepts/parameters)). `Count parameters` still counts the parameters actually passed: the setters/getters called through `Formula` (no parameter = read, with a parameter = write) keep their behavior.
+4. **`Tip` class.** Parameters declared in the prototypes (`Function tipDuration($param1 : Real) -> $result : Real`, `Class constructor($param1 : Object)`). Properties declared ([Classes](https://developer.4d.com/docs/21-R4/Concepts/classes)): `property animation; arrow; closeBox; container; debug; global; pu; subForm; target; text : Object` and `property failImport : Boolean`.
+5. **Interprocess variable.** `var` does not declare interprocess variables (Variables documentation). `C_OBJECT(<>AJUI_Tip_Storage)` is kept in `AJUI_Tip_init_attributes`, surrounded by `//%W-551.2` / `//%W+551.2` ([locally disabling a warning](https://developer.4d.com/docs/21-R4/Project/compiler)).
+6. **Version.** `AJUI_Tip_info`: `"1.8.0"  // 22 Nov 2026 (4D 21 R4)`, return value `AJUI_Tip (v21 R4) : 1.8.0`. The `Documentation/Methods/AJUI_Tip_info.md` page is updated.
+7. **Build.** `Settings/buildApp.4DSettings` added (same template as AJUI_Animate). `AJUI_BuildComponent` looked for `+Build` and `GMT` + CR in `AJUI_Tip_info` to increment the build number; with the new format it would have rewritten the method incorrectly. The increment is now only done if the old format is present; `BUILD APPLICATION` is still called on `Settings/buildApp.4DSettings`.
+
+## Checks (Mac mini, 4D 21 R4 build 21R4.100185)
+
+- `Compile project` (targets `x86_64_generic` and `arm64_macOS_lib`): **success, 0 errors, 0 warnings**.
+- `BUILD APPLICATION`: OK=1, `AJUI_Tip.4dbase` with `AJUI_Tip.4DZ` and `Libraries/lib4d-arm64.dylib`, `codesign -v` valid.
+- Test host project (compiled component declared in `dependencies.json`): loaded components `4D SVG` and `AJUI_Tip`; `AJUI_Tip_info` = `AJUI_Tip (v21 R4) : 1.8.0`; `New AJUI_Tip` creates the instance; `TipName`, `CornerRadius`, `TipPosition`, `TextLabel`, `TargetCoordinates` work for writing and reading.
+
+## Risks and untested points
+
+1. **Display not tested.** The test runs without an interface (`--headless`): `Show`, `Hide`, SVG drawing, animations and workers were not executed. Compilation guarantees types and calls, not rendering.
+2. `This.failImport` in the `cs.Tip` constructor: fixed (see below).
+3. `menus.json` no longer references `dial_AnotherTipLab` or `unit_EXECUTE_ALL` (fixed after the cleanup). The File/Edit menus 32000 and 32004 are still present but not linked to a menu bar. Menu bar 2 now only contains the Mode menu.
+
+
+## failImport fix
+
+In the `Tip` class constructor, `This.failImport` was read but never set: the result of `AJUI_Tip_templateImport` lives on `$template_obj.failImport` (`True` if the file is missing or empty, `False` if the import succeeded). The constructor now initializes `This.failImport` to `False`, then copies the flag from `$template_obj.failImport` (when a template is requested) before deciding whether to apply the template. Same meaning as `New AJUI_Tip`. The property was already declared: `property failImport : Boolean`.
+
+## Cleanup
+
+Unused files removed, each one checked as not referenced in the production sources (`Project/Sources`: methods, class, remaining forms, `menus.json`, `folders.json`, settings, `Settings/buildApp.4DSettings`, README):
+
+- `Components/AJ_Tools_4D_Doc.4dbase` (13 files): old binary documentation component, never called. The two "TODO" comments that referred to it (`AJUI_Tip_objectToShared`, `AJUI_Tip_collectionToShared`) were removed; the methods remain.
+- `Components/Cache` (2), `Logs/` (3), `Resources/Cache` (4), `Resources/Preferences` (2: old `Backup.xml` / `BuildApp.xml`; the current build setting is `Settings/buildApp.4DSettings`), `Project/DerivedData` (100: 19 R7 compiled code committed at the time).
+- Test forms `zz_fakeCalendar`, `zz_subformContentTest`, `zz_test_GI`, `zz_test_GI_main`, `zz_test_Tip` (84 files): absent from `menus.json` and `folders.json`, not mentioned by the methods, the class or `AJUI_Tip_container`. They only referred to each other.
+- `.gitignore`: `/Components/Cache/` and `/Resources/Cache/` added. `DerivedData`, `/Logs/*`, `userPreferences.*` and `.DS_Store` were already there.
+
+Kept: `Settings/buildApp.4DSettings`, `Project/Sources/dependencies.json`, the `AJUI_Tip_container` form.
+
+- `menus.json`: removed the leftover lab/test items "Another Tip Lab / Launch..." (`dial_AnotherTipLab`) and "Menu 4 / Item 1" (`unit_EXECUTE_ALL`), already missing at the first commit; the now-empty menus and their links in bars 2, 3 and 4 were dropped. Menu Bar #1 (File / Edit / Mode) is unchanged.
+
+---
+
 # Analyse et réécriture d'AJUI Tip 2.0 (4D 21 R4)
 
 Réécriture réalisée le 17.12.2026 par Codesky (Grok Bot) pour Maurice Inzirillo, à partir de la 1.8.1 (commit 99cb4b0). L'analyse de la migration 1.8.0 suit plus bas.
